@@ -1,0 +1,2831 @@
+{
+  "description": "Selected original GitHub files. SKILL.md is stored as UPSTREAM.md. Each blob identifies the exact bytes. Local adapters, tests, and documentation are separate.",
+  "files": [
+    {
+      "id": "antv",
+      "repo": "antvis/Infographic",
+      "sha": "5e456896e2c9731c5f031a9a6b50c36eb856f585",
+      "path": "LICENSE",
+      "blob": "d52dc4b1325f6fef156f544eff1d12cf5cd863bc",
+      "size": 1061,
+      "rel": "references/antv/LICENSE"
+    },
+    {
+      "id": "antv",
+      "repo": "antvis/Infographic",
+      "sha": "5e456896e2c9731c5f031a9a6b50c36eb856f585",
+      "path": "skills/infographic-creator/SKILL.md",
+      "blob": "cadecd788fc891869eeeec0de9d5a3ea1b3a551d",
+      "size": 15565,
+      "rel": "references/antv/UPSTREAM.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "LICENSE",
+      "blob": "9f2cc0d74570c5841f02b639593d12a70dc7dc65",
+      "size": 1064,
+      "rel": "references/baoyu/LICENSE"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/SKILL.md",
+      "blob": "5c6fc090b78cdd46a34ebff8468e2c5874664239",
+      "size": 15861,
+      "rel": "references/baoyu/UPSTREAM.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/references/analysis-framework.md",
+      "blob": "e6542a1c2f278b252f550653dac720f149255a3e",
+      "size": 6227,
+      "rel": "references/baoyu/references/analysis-framework.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/references/base-prompt.md",
+      "blob": "b65f972289d8e4588f9cbd22b23410fbfd85bd24",
+      "size": 1082,
+      "rel": "references/baoyu/references/base-prompt.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/references/codex-imagegen.md",
+      "blob": "3cc3c8331574537e6bb29fdf77f33dbfa0570986",
+      "size": 3707,
+      "rel": "references/baoyu/references/codex-imagegen.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/references/config/first-time-setup.md",
+      "blob": "2a3738f610c56a80105a32a64a5710fc23539438",
+      "size": 3472,
+      "rel": "references/baoyu/references/config/first-time-setup.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/references/config/preferences-schema.md",
+      "blob": "ba197cc202ba8f40761b5bc2954ce2fbbce47280",
+      "size": 3443,
+      "rel": "references/baoyu/references/config/preferences-schema.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/references/layouts/bento-grid.md",
+      "blob": "8ce8bb890a467f921d17783bb4c2b1ca69ad4769",
+      "size": 851,
+      "rel": "references/baoyu/references/layouts/bento-grid.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/references/layouts/binary-comparison.md",
+      "blob": "cf06980b065162d34c3d12ae8eb08340f86598ab",
+      "size": 1278,
+      "rel": "references/baoyu/references/layouts/binary-comparison.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/references/layouts/bridge.md",
+      "blob": "116bf97f213fd68d86916634dfdd81bb18a008e0",
+      "size": 907,
+      "rel": "references/baoyu/references/layouts/bridge.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/references/layouts/circular-flow.md",
+      "blob": "068c5fd79d56bccf07549d2e23d8d0a97767fffe",
+      "size": 759,
+      "rel": "references/baoyu/references/layouts/circular-flow.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/references/layouts/comic-strip.md",
+      "blob": "b760f57a4fa2be67404d1b27df6025a4d06cf8d2",
+      "size": 847,
+      "rel": "references/baoyu/references/layouts/comic-strip.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/references/layouts/comparison-matrix.md",
+      "blob": "16606281f7641d48adcc500db8f441996041f691",
+      "size": 893,
+      "rel": "references/baoyu/references/layouts/comparison-matrix.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/references/layouts/dashboard.md",
+      "blob": "70635ae1c97e0da43b73cdc1fd6c05ae82cbe681",
+      "size": 776,
+      "rel": "references/baoyu/references/layouts/dashboard.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/references/layouts/dense-modules.md",
+      "blob": "a2153c478d259f994f0b2c09f89126fcbdf936c2",
+      "size": 3766,
+      "rel": "references/baoyu/references/layouts/dense-modules.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/references/layouts/funnel.md",
+      "blob": "9c5eb6dff3f4bec3346e5eaa23955e4cf1596284",
+      "size": 821,
+      "rel": "references/baoyu/references/layouts/funnel.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/references/layouts/hierarchical-layers.md",
+      "blob": "dfa5da83577dfa0e0f8865356e9340c767b3a52e",
+      "size": 1180,
+      "rel": "references/baoyu/references/layouts/hierarchical-layers.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/references/layouts/hub-spoke.md",
+      "blob": "372e53e07811723466e01387a15c67902c1cd344",
+      "size": 865,
+      "rel": "references/baoyu/references/layouts/hub-spoke.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/references/layouts/iceberg.md",
+      "blob": "237c53ff8bf219cfd4424f5756b4be93b8584153",
+      "size": 884,
+      "rel": "references/baoyu/references/layouts/iceberg.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/references/layouts/isometric-map.md",
+      "blob": "f8c3a8e517456f29027bf96cb8024d949beba12f",
+      "size": 833,
+      "rel": "references/baoyu/references/layouts/isometric-map.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/references/layouts/jigsaw.md",
+      "blob": "7ea6e35413b00013a8aea6136c2aca2f059cf9b7",
+      "size": 844,
+      "rel": "references/baoyu/references/layouts/jigsaw.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/references/layouts/linear-progression.md",
+      "blob": "427cb52a83e82b535ea0b705cbad645caaad4f12",
+      "size": 1238,
+      "rel": "references/baoyu/references/layouts/linear-progression.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/references/layouts/periodic-table.md",
+      "blob": "7287d111df090b9f0e799a16b75ebf4c964ad127",
+      "size": 774,
+      "rel": "references/baoyu/references/layouts/periodic-table.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/references/layouts/story-mountain.md",
+      "blob": "ac28521970fe4664d280a641ae65fff9e1d417c1",
+      "size": 815,
+      "rel": "references/baoyu/references/layouts/story-mountain.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/references/layouts/structural-breakdown.md",
+      "blob": "86f01a690248c97c3f09939b0c082a61ae54ed62",
+      "size": 1118,
+      "rel": "references/baoyu/references/layouts/structural-breakdown.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/references/layouts/tree-branching.md",
+      "blob": "520ef3bef7808063137b7c48cd53009bac3285ee",
+      "size": 913,
+      "rel": "references/baoyu/references/layouts/tree-branching.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/references/layouts/venn-diagram.md",
+      "blob": "9b3e0a8a7c42e4ec3fa7b9411bd74818b5d4d10d",
+      "size": 825,
+      "rel": "references/baoyu/references/layouts/venn-diagram.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/references/layouts/winding-roadmap.md",
+      "blob": "aad5543ad97218fb5fc4f45e30ddea105c230bf2",
+      "size": 799,
+      "rel": "references/baoyu/references/layouts/winding-roadmap.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/references/structured-content-template.md",
+      "blob": "530b22858f1ee5ec49d9fb429e8eba0f5d105e50",
+      "size": 4017,
+      "rel": "references/baoyu/references/structured-content-template.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/references/styles/aged-academia.md",
+      "blob": "d2094ccd45f95f208849d62fc8ff720160037765",
+      "size": 990,
+      "rel": "references/baoyu/references/styles/aged-academia.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/references/styles/bold-graphic.md",
+      "blob": "3f94bf600b64cfc42a60210de76d99df20383ef2",
+      "size": 920,
+      "rel": "references/baoyu/references/styles/bold-graphic.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/references/styles/chalkboard.md",
+      "blob": "96b91b43f7c4713587b2b0cfbd99cba1b497926c",
+      "size": 2204,
+      "rel": "references/baoyu/references/styles/chalkboard.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/references/styles/claymation.md",
+      "blob": "d9c2b7e5f0ace017bc2ab3a6e0191d1be41b1fcf",
+      "size": 654,
+      "rel": "references/baoyu/references/styles/claymation.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/references/styles/corporate-memphis.md",
+      "blob": "1e7d58748528f8ad7bd213befa493d441a036f11",
+      "size": 612,
+      "rel": "references/baoyu/references/styles/corporate-memphis.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/references/styles/craft-handmade.md",
+      "blob": "86354111a57d1a10be80dc7cd4970312cc883713",
+      "size": 1429,
+      "rel": "references/baoyu/references/styles/craft-handmade.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/references/styles/cyberpunk-neon.md",
+      "blob": "5a8681355ef203d394e4eb18d698dadfacc360de",
+      "size": 625,
+      "rel": "references/baoyu/references/styles/cyberpunk-neon.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/references/styles/hand-drawn-edu.md",
+      "blob": "64cdf7eb37bc896a0a8f325b257b3a0f17066158",
+      "size": 2648,
+      "rel": "references/baoyu/references/styles/hand-drawn-edu.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/references/styles/ikea-manual.md",
+      "blob": "d859828d14322744673b18357bb4b861e0b888cb",
+      "size": 572,
+      "rel": "references/baoyu/references/styles/ikea-manual.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/references/styles/kawaii.md",
+      "blob": "a7531a614b64fb42bad94b11c5ca698dc9e876c0",
+      "size": 653,
+      "rel": "references/baoyu/references/styles/kawaii.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/references/styles/knolling.md",
+      "blob": "cd55c99377c5f6348947aaa7d5ca9f88d51ef368",
+      "size": 584,
+      "rel": "references/baoyu/references/styles/knolling.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/references/styles/lego-brick.md",
+      "blob": "582cc654aadb2fe26c19bfc9b8f5bd90600cc170",
+      "size": 574,
+      "rel": "references/baoyu/references/styles/lego-brick.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/references/styles/morandi-journal.md",
+      "blob": "951f725b102abb0a15fee04ca38bdfc91fe878d0",
+      "size": 2233,
+      "rel": "references/baoyu/references/styles/morandi-journal.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/references/styles/origami.md",
+      "blob": "7a0bf5e22015f75d02f3bbaf8622c503b5e14a97",
+      "size": 607,
+      "rel": "references/baoyu/references/styles/origami.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/references/styles/pixel-art.md",
+      "blob": "1fab41848764387a02192090d2d130aa754304cd",
+      "size": 562,
+      "rel": "references/baoyu/references/styles/pixel-art.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/references/styles/pop-laboratory.md",
+      "blob": "f53014dd96ac1ddfa879156605bc4df40ac94d56",
+      "size": 2174,
+      "rel": "references/baoyu/references/styles/pop-laboratory.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/references/styles/retro-pop-grid.md",
+      "blob": "08c34d358bf60e47b2984e8d152be7390483088c",
+      "size": 2106,
+      "rel": "references/baoyu/references/styles/retro-pop-grid.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/references/styles/retro-popup-pop.md",
+      "blob": "26ca62222727d91cfc332abf276fa76c3a168780",
+      "size": 2901,
+      "rel": "references/baoyu/references/styles/retro-popup-pop.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/references/styles/storybook-watercolor.md",
+      "blob": "01828f3baad0a69d35e963e2edc72b9e71045c36",
+      "size": 703,
+      "rel": "references/baoyu/references/styles/storybook-watercolor.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/references/styles/subway-map.md",
+      "blob": "de908576474238ec3f8caeaf797d13b2b735aa01",
+      "size": 591,
+      "rel": "references/baoyu/references/styles/subway-map.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/references/styles/technical-schematic.md",
+      "blob": "5de34c576e9b151163325fd8b4866a50f89f66fd",
+      "size": 983,
+      "rel": "references/baoyu/references/styles/technical-schematic.md"
+    },
+    {
+      "id": "baoyu",
+      "repo": "JimLiu/baoyu-skills",
+      "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "path": "skills/baoyu-infographic/references/styles/ui-wireframe.md",
+      "blob": "397a436ff75208f31a41478044f0eb730e000d6f",
+      "size": 596,
+      "rel": "references/baoyu/references/styles/ui-wireframe.md"
+    },
+    {
+      "id": "arabic-editorial",
+      "repo": "elmarakpy/arabic-editorial-infographic",
+      "sha": "101da88b0faa156d3df1c39e2df70ef40154e880",
+      "path": "LICENSE",
+      "blob": "fe30dc87bd1bd5694ddfbbf36f9635811bf35ed5",
+      "size": 1072,
+      "rel": "references/arabic-editorial/LICENSE"
+    },
+    {
+      "id": "arabic-editorial",
+      "repo": "elmarakpy/arabic-editorial-infographic",
+      "sha": "101da88b0faa156d3df1c39e2df70ef40154e880",
+      "path": "SKILL.md",
+      "blob": "6ea95299c71035db993feda91914821fcb479657",
+      "size": 8313,
+      "rel": "references/arabic-editorial/UPSTREAM.md"
+    },
+    {
+      "id": "arabic-editorial",
+      "repo": "elmarakpy/arabic-editorial-infographic",
+      "sha": "101da88b0faa156d3df1c39e2df70ef40154e880",
+      "path": "references/design-system.md",
+      "blob": "cd6a85c5639d1254db909b3f80942ad9d01bc6c5",
+      "size": 10889,
+      "rel": "references/arabic-editorial/references/design-system.md"
+    },
+    {
+      "id": "arabic-editorial",
+      "repo": "elmarakpy/arabic-editorial-infographic",
+      "sha": "101da88b0faa156d3df1c39e2df70ef40154e880",
+      "path": "references/prompt-template.md",
+      "blob": "11d28174a7b7845e9f89bbabb20f6cb7805fc985",
+      "size": 9671,
+      "rel": "references/arabic-editorial/references/prompt-template.md"
+    },
+    {
+      "id": "rtl",
+      "repo": "ibadwi/arabic-rtl-fixer-ai-skill",
+      "sha": "015b98f5434580ae439db5c30f1864b64085c872",
+      "path": "LICENSE",
+      "blob": "325e415ac35ed338599205428635ec663c0fb412",
+      "size": 1071,
+      "rel": "references/rtl/LICENSE"
+    },
+    {
+      "id": "rtl",
+      "repo": "ibadwi/arabic-rtl-fixer-ai-skill",
+      "sha": "015b98f5434580ae439db5c30f1864b64085c872",
+      "path": "SKILL.md",
+      "blob": "3ca02a4483b004947fcbed2b17d0774206709757",
+      "size": 3860,
+      "rel": "references/rtl/UPSTREAM.md"
+    },
+    {
+      "id": "rtl",
+      "repo": "ibadwi/arabic-rtl-fixer-ai-skill",
+      "sha": "015b98f5434580ae439db5c30f1864b64085c872",
+      "path": "THIRD_PARTY_LICENSE.md",
+      "blob": "844bbe9a8268e50878f6c4a95948482298342210",
+      "size": 1230,
+      "rel": "references/rtl/THIRD_PARTY_LICENSE.md"
+    },
+    {
+      "id": "rtl",
+      "repo": "ibadwi/arabic-rtl-fixer-ai-skill",
+      "sha": "015b98f5434580ae439db5c30f1864b64085c872",
+      "path": "references/digital-formats.md",
+      "blob": "61773fc4f3a734823bcf9216569466c51ce3aa8e",
+      "size": 1397,
+      "rel": "references/rtl/references/digital-formats.md"
+    },
+    {
+      "id": "rtl",
+      "repo": "ibadwi/arabic-rtl-fixer-ai-skill",
+      "sha": "015b98f5434580ae439db5c30f1864b64085c872",
+      "path": "references/documents-and-pdf.md",
+      "blob": "6b0e22589bbebfdff7cad6dd31522b3eb83cac07",
+      "size": 2015,
+      "rel": "references/rtl/references/documents-and-pdf.md"
+    },
+    {
+      "id": "rtl",
+      "repo": "ibadwi/arabic-rtl-fixer-ai-skill",
+      "sha": "015b98f5434580ae439db5c30f1864b64085c872",
+      "path": "references/presentations.md",
+      "blob": "a4bfe817e316c0f68e0c5a4298fb755c285b2c8f",
+      "size": 1533,
+      "rel": "references/rtl/references/presentations.md"
+    },
+    {
+      "id": "rtl",
+      "repo": "ibadwi/arabic-rtl-fixer-ai-skill",
+      "sha": "015b98f5434580ae439db5c30f1864b64085c872",
+      "path": "references/qa.md",
+      "blob": "eca10cf47f31d1e1617ef0a6d2d0d16ea050d561",
+      "size": 1306,
+      "rel": "references/rtl/references/qa.md"
+    },
+    {
+      "id": "rtl",
+      "repo": "ibadwi/arabic-rtl-fixer-ai-skill",
+      "sha": "015b98f5434580ae439db5c30f1864b64085c872",
+      "path": "references/unicode-and-writing.md",
+      "blob": "c621332d53cc9b2c4b9bf5a6fbbaea19268948ec",
+      "size": 1607,
+      "rel": "references/rtl/references/unicode-and-writing.md"
+    },
+    {
+      "id": "rtl",
+      "repo": "ibadwi/arabic-rtl-fixer-ai-skill",
+      "sha": "015b98f5434580ae439db5c30f1864b64085c872",
+      "path": "scripts/arabic_docx.py",
+      "blob": "503c780de1c0a99378dc3d83ea14b7fbe15a6b3f",
+      "size": 15255,
+      "rel": "references/rtl/scripts/arabic_docx.py"
+    },
+    {
+      "id": "rtl",
+      "repo": "ibadwi/arabic-rtl-fixer-ai-skill",
+      "sha": "015b98f5434580ae439db5c30f1864b64085c872",
+      "path": "scripts/arabic_pptx.py",
+      "blob": "cba2b3cee94f80b08e11f862b8c2ec0ab86549b2",
+      "size": 25331,
+      "rel": "references/rtl/scripts/arabic_pptx.py"
+    },
+    {
+      "id": "studyforge",
+      "repo": "zeta-loop/studyforge",
+      "sha": "f85bd39f01d4193318fb297208a947f844ec87d5",
+      "path": "LICENSE",
+      "blob": "b8fb43494070f0c953014433848c2bd705b29776",
+      "size": 1066,
+      "rel": "references/studyforge/LICENSE"
+    },
+    {
+      "id": "studyforge",
+      "repo": "zeta-loop/studyforge",
+      "sha": "f85bd39f01d4193318fb297208a947f844ec87d5",
+      "path": "skills/studyforge/SKILL.md",
+      "blob": "87aefa1dd31607d5e0365d597ca6e44ea506c7cf",
+      "size": 10556,
+      "rel": "references/studyforge/UPSTREAM.md"
+    },
+    {
+      "id": "napkin",
+      "repo": "tunmin11/claude-plugin-napkin",
+      "sha": "04c1418f6431520cbae55e1789d91799b4e55626",
+      "path": "LICENSE",
+      "blob": "24dad6cb9dbf1f85cf884083c23302c3aa00e4c3",
+      "size": 1065,
+      "rel": "references/napkin/LICENSE"
+    },
+    {
+      "id": "napkin",
+      "repo": "tunmin11/claude-plugin-napkin",
+      "sha": "04c1418f6431520cbae55e1789d91799b4e55626",
+      "path": "skills/napkin/SKILL.md",
+      "blob": "43764ac11b0a453be51eb8bed1195687540e0a83",
+      "size": 6716,
+      "rel": "references/napkin/UPSTREAM.md"
+    },
+    {
+      "id": "napkin",
+      "repo": "tunmin11/claude-plugin-napkin",
+      "sha": "04c1418f6431520cbae55e1789d91799b4e55626",
+      "path": "skills/napkin/references/napkin-css.md",
+      "blob": "4a211bdd2e988af8100e1244be90be91274579cf",
+      "size": 6298,
+      "rel": "references/napkin/references/napkin-css.md"
+    },
+    {
+      "id": "napkin",
+      "repo": "tunmin11/claude-plugin-napkin",
+      "sha": "04c1418f6431520cbae55e1789d91799b4e55626",
+      "path": "skills/napkin/references/page-shell.md",
+      "blob": "b9d8d06e79acbbbba5681cd6cb05919dae920649",
+      "size": 5412,
+      "rel": "references/napkin/references/page-shell.md"
+    },
+    {
+      "id": "napkin",
+      "repo": "tunmin11/claude-plugin-napkin",
+      "sha": "04c1418f6431520cbae55e1789d91799b4e55626",
+      "path": "skills/napkin/references/shapes.md",
+      "blob": "126322ad3886cbe1ce39df6d1c11cca439846116",
+      "size": 4194,
+      "rel": "references/napkin/references/shapes.md"
+    },
+    {
+      "id": "napkin",
+      "repo": "tunmin11/claude-plugin-napkin",
+      "sha": "04c1418f6431520cbae55e1789d91799b4e55626",
+      "path": "skills/napkin/references/shell-template.md",
+      "blob": "3d73f0fdd2cd6bedd6c608e642476af8e1b0f4d3",
+      "size": 2762,
+      "rel": "references/napkin/references/shell-template.md"
+    },
+    {
+      "id": "napkin",
+      "repo": "tunmin11/claude-plugin-napkin",
+      "sha": "04c1418f6431520cbae55e1789d91799b4e55626",
+      "path": "skills/napkin/references/sketchbook.md",
+      "blob": "31038d4601021f132d3e733f5d4b6027b55fd5a2",
+      "size": 3821,
+      "rel": "references/napkin/references/sketchbook.md"
+    },
+    {
+      "id": "diagram",
+      "repo": "garrytan/gskills",
+      "sha": "1e6ef0a997b6ab501d942b913b1214242917a885",
+      "path": "LICENSE",
+      "blob": "35029511144443297cad2d26e4bac17d0e352f93",
+      "size": 1066,
+      "rel": "references/diagram/LICENSE"
+    },
+    {
+      "id": "diagram",
+      "repo": "garrytan/gskills",
+      "sha": "1e6ef0a997b6ab501d942b913b1214242917a885",
+      "path": "lib/browser.mjs",
+      "blob": "9f385f132bba7b6845e0577b2eaf9efa3793ef0b",
+      "size": 11119,
+      "rel": "references/diagram/lib/browser.mjs"
+    },
+    {
+      "id": "diagram",
+      "repo": "garrytan/gskills",
+      "sha": "1e6ef0a997b6ab501d942b913b1214242917a885",
+      "path": "lib/css-audit.mjs",
+      "blob": "92122023af51ccb2fc9b5e16544b30a63cfbbff0",
+      "size": 75001,
+      "rel": "references/diagram/lib/css-audit.mjs"
+    },
+    {
+      "id": "diagram",
+      "repo": "garrytan/gskills",
+      "sha": "1e6ef0a997b6ab501d942b913b1214242917a885",
+      "path": "lib/env.mjs",
+      "blob": "22cbb57c754ce4d0f5d6302b0713f29fad2d3423",
+      "size": 2472,
+      "rel": "references/diagram/lib/env.mjs"
+    },
+    {
+      "id": "diagram",
+      "repo": "garrytan/gskills",
+      "sha": "1e6ef0a997b6ab501d942b913b1214242917a885",
+      "path": "lib/fetch-page.mjs",
+      "blob": "185c966201c4713e213499f9a03cd721837e4cfb",
+      "size": 18584,
+      "rel": "references/diagram/lib/fetch-page.mjs"
+    },
+    {
+      "id": "diagram",
+      "repo": "garrytan/gskills",
+      "sha": "1e6ef0a997b6ab501d942b913b1214242917a885",
+      "path": "lib/privacy-check.mjs",
+      "blob": "67fe0667a0c03f6f7103948a68ad12e2031c474f",
+      "size": 5240,
+      "rel": "references/diagram/lib/privacy-check.mjs"
+    },
+    {
+      "id": "diagram",
+      "repo": "garrytan/gskills",
+      "sha": "1e6ef0a997b6ab501d942b913b1214242917a885",
+      "path": "lib/skill-cli.mjs",
+      "blob": "524b4164044ae1a3fa537ff89e7a272b58a5cb14",
+      "size": 39918,
+      "rel": "references/diagram/lib/skill-cli.mjs"
+    },
+    {
+      "id": "diagram",
+      "repo": "garrytan/gskills",
+      "sha": "1e6ef0a997b6ab501d942b913b1214242917a885",
+      "path": "skills/diagram-design/ERRORS.md",
+      "blob": "c343aa29024e199cda3b81f32bb057120f7ba7be",
+      "size": 3036,
+      "rel": "references/diagram/skills/diagram-design/ERRORS.md"
+    },
+    {
+      "id": "diagram",
+      "repo": "garrytan/gskills",
+      "sha": "1e6ef0a997b6ab501d942b913b1214242917a885",
+      "path": "skills/diagram-design/SKILL.md",
+      "blob": "f1d0d68d15920928af3fdcc5741fd75523bf1a62",
+      "size": 2988,
+      "rel": "references/diagram/skills/diagram-design/UPSTREAM.md"
+    },
+    {
+      "id": "diagram",
+      "repo": "garrytan/gskills",
+      "sha": "1e6ef0a997b6ab501d942b913b1214242917a885",
+      "path": "skills/diagram-design/examples/compare.json",
+      "blob": "e9a35fce89936a3639dcd7aac54a11f4d11723f5",
+      "size": 618,
+      "rel": "references/diagram/skills/diagram-design/examples/compare.json"
+    },
+    {
+      "id": "diagram",
+      "repo": "garrytan/gskills",
+      "sha": "1e6ef0a997b6ab501d942b913b1214242917a885",
+      "path": "skills/diagram-design/examples/cycle.json",
+      "blob": "69712edfaefa7a26fafac6513df698234bd89baf",
+      "size": 432,
+      "rel": "references/diagram/skills/diagram-design/examples/cycle.json"
+    },
+    {
+      "id": "diagram",
+      "repo": "garrytan/gskills",
+      "sha": "1e6ef0a997b6ab501d942b913b1214242917a885",
+      "path": "skills/diagram-design/examples/flow.json",
+      "blob": "0bb347e7cc6ec8b753344364a04f28168b94c462",
+      "size": 573,
+      "rel": "references/diagram/skills/diagram-design/examples/flow.json"
+    },
+    {
+      "id": "diagram",
+      "repo": "garrytan/gskills",
+      "sha": "1e6ef0a997b6ab501d942b913b1214242917a885",
+      "path": "skills/diagram-design/examples/graph.json",
+      "blob": "2b0eb4804de5eb4f9f35333cf34259b5b42a8dec",
+      "size": 1075,
+      "rel": "references/diagram/skills/diagram-design/examples/graph.json"
+    },
+    {
+      "id": "diagram",
+      "repo": "garrytan/gskills",
+      "sha": "1e6ef0a997b6ab501d942b913b1214242917a885",
+      "path": "skills/diagram-design/examples/layers.json",
+      "blob": "66aedce2eb13f9aafebcecbe4e637b965c36844a",
+      "size": 636,
+      "rel": "references/diagram/skills/diagram-design/examples/layers.json"
+    },
+    {
+      "id": "diagram",
+      "repo": "garrytan/gskills",
+      "sha": "1e6ef0a997b6ab501d942b913b1214242917a885",
+      "path": "skills/diagram-design/examples/timeline.json",
+      "blob": "b6bd8b94a8d59ccc630913fe08131464ad5be42c",
+      "size": 496,
+      "rel": "references/diagram/skills/diagram-design/examples/timeline.json"
+    },
+    {
+      "id": "diagram",
+      "repo": "garrytan/gskills",
+      "sha": "1e6ef0a997b6ab501d942b913b1214242917a885",
+      "path": "skills/diagram-design/scripts/diagram.mjs",
+      "blob": "34e5edb364371fcde53be69b114d7f52edba15f6",
+      "size": 40586,
+      "rel": "references/diagram/skills/diagram-design/scripts/diagram.mjs"
+    },
+    {
+      "id": "diagram",
+      "repo": "garrytan/gskills",
+      "sha": "1e6ef0a997b6ab501d942b913b1214242917a885",
+      "path": "skills/diagram-design/scripts/svg-audit.mjs",
+      "blob": "603497783cca6ab3428e7b327fb53231d272dc5b",
+      "size": 52422,
+      "rel": "references/diagram/skills/diagram-design/scripts/svg-audit.mjs"
+    },
+    {
+      "id": "diagram",
+      "repo": "garrytan/gskills",
+      "sha": "1e6ef0a997b6ab501d942b913b1214242917a885",
+      "path": "skills/excalidraw/SKILL.md",
+      "blob": "9333d0539ddf31791ec629498b6ec4dd57ed5622",
+      "size": 5861,
+      "rel": "references/diagram/skills/excalidraw/UPSTREAM.md"
+    },
+    {
+      "id": "diagram",
+      "repo": "garrytan/gskills",
+      "sha": "1e6ef0a997b6ab501d942b913b1214242917a885",
+      "path": "skills/excalidraw/scripts/render.mjs",
+      "blob": "7b004e760bbfdbddbd94b381a2110075f27b73e8",
+      "size": 22109,
+      "rel": "references/diagram/skills/excalidraw/scripts/render.mjs"
+    },
+    {
+      "id": "explainer",
+      "repo": "overment/skills",
+      "path": "skills/explainer/SKILL.md",
+      "sha": "8c6ea248cfadea782b5345397704cfc9e49fbe77",
+      "blob": "c991e61b9ba5207ef031e19741318b66b07ad51e",
+      "size": 13769,
+      "rel": "references/explainer/UPSTREAM.md"
+    },
+    {
+      "id": "explainer",
+      "repo": "overment/skills",
+      "path": "LICENSE",
+      "sha": "8c6ea248cfadea782b5345397704cfc9e49fbe77",
+      "blob": "dd464529f8c276ea3c829c4d83c2ab8016e37ad6",
+      "size": 1065,
+      "rel": "references/explainer/LICENSE"
+    },
+    {
+      "id": "explainer",
+      "repo": "overment/skills",
+      "path": "skills/explainer/references/writing.md",
+      "sha": "8c6ea248cfadea782b5345397704cfc9e49fbe77",
+      "blob": "c857e6465f4c4143a49f8c94e8f192ba7804b405",
+      "size": 8913,
+      "rel": "references/explainer/references/writing.md"
+    },
+    {
+      "id": "explainer",
+      "repo": "overment/skills",
+      "path": "skills/explainer/references/format.md",
+      "sha": "8c6ea248cfadea782b5345397704cfc9e49fbe77",
+      "blob": "e4d371eff44841ff0d766d83c8306358757bdbb2",
+      "size": 20335,
+      "rel": "references/explainer/references/format.md"
+    },
+    {
+      "id": "explainer",
+      "repo": "overment/skills",
+      "path": "skills/explainer/references/layouts.md",
+      "sha": "8c6ea248cfadea782b5345397704cfc9e49fbe77",
+      "blob": "a0cc79f54bf2144f027cc09d44d8b713d6b373de",
+      "size": 13205,
+      "rel": "references/explainer/references/layouts.md"
+    },
+    {
+      "id": "explainer",
+      "repo": "overment/skills",
+      "path": "skills/explainer/themes/default.json",
+      "sha": "8c6ea248cfadea782b5345397704cfc9e49fbe77",
+      "blob": "5fcff7082cf990e697a053044f8a7188e17a7b73",
+      "size": 3729,
+      "rel": "references/explainer/themes/default.json"
+    },
+    {
+      "id": "schematic",
+      "repo": "lgwrightlab/schematic-figure",
+      "path": ".claude/skills/schematic-figure/SKILL.md",
+      "sha": "09d8b6e98d04b91de6e8b6632b3356b9fc237417",
+      "blob": "aadcef4d0148e6e9e54af401abcf4fb6474cffda",
+      "size": 8528,
+      "rel": "references/schematic/UPSTREAM.md"
+    },
+    {
+      "id": "schematic",
+      "repo": "lgwrightlab/schematic-figure",
+      "path": "LICENSE",
+      "sha": "09d8b6e98d04b91de6e8b6632b3356b9fc237417",
+      "blob": "e1e0e41adf0fd953cb70deb6486fef310f551012",
+      "size": 1110,
+      "rel": "references/schematic/LICENSE"
+    },
+    {
+      "id": "schematic",
+      "repo": "lgwrightlab/schematic-figure",
+      "path": ".claude/skills/schematic-figure/reference/lib-api.md",
+      "sha": "09d8b6e98d04b91de6e8b6632b3356b9fc237417",
+      "blob": "51ab67e7fd97c3a612e59aaac298de9bb515b19c",
+      "size": 50429,
+      "rel": "references/schematic/reference/lib-api.md"
+    },
+    {
+      "id": "schematic",
+      "repo": "lgwrightlab/schematic-figure",
+      "path": ".claude/skills/schematic-figure/reference/style.md",
+      "sha": "09d8b6e98d04b91de6e8b6632b3356b9fc237417",
+      "blob": "a9e89ea1b2a13bca1bc7a509111bfd46d7bf7149",
+      "size": 2992,
+      "rel": "references/schematic/reference/style.md"
+    },
+    {
+      "id": "schematic",
+      "repo": "lgwrightlab/schematic-figure",
+      "path": ".claude/skills/schematic-figure/reference/principles.md",
+      "sha": "09d8b6e98d04b91de6e8b6632b3356b9fc237417",
+      "blob": "05a168df866f2f5f535f15a3026f78c131384240",
+      "size": 26238,
+      "rel": "references/schematic/reference/principles.md"
+    },
+    {
+      "id": "schematic",
+      "repo": "lgwrightlab/schematic-figure",
+      "path": ".claude/skills/schematic-figure/reference/modes.md",
+      "sha": "09d8b6e98d04b91de6e8b6632b3356b9fc237417",
+      "blob": "3e395897dd2ea6853cbeed8ef16bcda7b4d5e7ca",
+      "size": 2086,
+      "rel": "references/schematic/reference/modes.md"
+    },
+    {
+      "id": "schematic",
+      "repo": "lgwrightlab/schematic-figure",
+      "path": ".claude/skills/schematic-figure/reference/process.md",
+      "sha": "09d8b6e98d04b91de6e8b6632b3356b9fc237417",
+      "blob": "17b90b9ffb6e1d820401b862fea1a44f01089afd",
+      "size": 24301,
+      "rel": "references/schematic/reference/process.md"
+    },
+    {
+      "id": "schematic",
+      "repo": "lgwrightlab/schematic-figure",
+      "path": ".claude/skills/schematic-figure/foundation/engine/core.js",
+      "sha": "09d8b6e98d04b91de6e8b6632b3356b9fc237417",
+      "blob": "7c1664536580347204f5468df88bd5d84141dc26",
+      "size": 15565,
+      "rel": "references/schematic/foundation/engine/core.js"
+    },
+    {
+      "id": "schematic",
+      "repo": "lgwrightlab/schematic-figure",
+      "path": ".claude/skills/schematic-figure/foundation/engine/draw.js",
+      "sha": "09d8b6e98d04b91de6e8b6632b3356b9fc237417",
+      "blob": "85e410abb04362228d8206d9d416564706f7d961",
+      "size": 18178,
+      "rel": "references/schematic/foundation/engine/draw.js"
+    },
+    {
+      "id": "schematic",
+      "repo": "lgwrightlab/schematic-figure",
+      "path": ".claude/skills/schematic-figure/foundation/engine/style.js",
+      "sha": "09d8b6e98d04b91de6e8b6632b3356b9fc237417",
+      "blob": "aa518ac58bec50867e2c5afe4f3360a3145bc6c3",
+      "size": 7507,
+      "rel": "references/schematic/foundation/engine/style.js"
+    },
+    {
+      "id": "schematic",
+      "repo": "lgwrightlab/schematic-figure",
+      "path": ".claude/skills/schematic-figure/foundation/engine/signals.js",
+      "sha": "09d8b6e98d04b91de6e8b6632b3356b9fc237417",
+      "blob": "50bb85ce8e40ca749472eb337ec24f1ab6c83dfa",
+      "size": 11563,
+      "rel": "references/schematic/foundation/engine/signals.js"
+    },
+    {
+      "id": "schematic",
+      "repo": "lgwrightlab/schematic-figure",
+      "path": ".claude/skills/schematic-figure/foundation/engine/blocks.js",
+      "sha": "09d8b6e98d04b91de6e8b6632b3356b9fc237417",
+      "blob": "8b4991e886ab9266bab6f025e611eb9964943c09",
+      "size": 8890,
+      "rel": "references/schematic/foundation/engine/blocks.js"
+    },
+    {
+      "id": "lucide",
+      "repo": "lucide-icons/lucide",
+      "sha": "800d7ece06c5849706e449a2de95437cdc769bf8",
+      "path": "LICENSE",
+      "blob": "718bb3f0e44153809972abed31839375804bf652",
+      "rel": "references/lucide/LICENSE",
+      "size": 3208
+    },
+    {
+      "id": "lucide",
+      "repo": "lucide-icons/lucide",
+      "sha": "800d7ece06c5849706e449a2de95437cdc769bf8",
+      "path": "icons/brain-circuit.svg",
+      "blob": "f8a557444c146131f9fdf15fbe3adcaf35433677",
+      "rel": "references/lucide/icons/brain-circuit.svg",
+      "size": 750
+    },
+    {
+      "id": "lucide",
+      "repo": "lucide-icons/lucide",
+      "sha": "800d7ece06c5849706e449a2de95437cdc769bf8",
+      "path": "icons/database.svg",
+      "blob": "b4afbb0372ae1764d9e49a089fe5bd903ee2b68d",
+      "rel": "references/lucide/icons/database.svg",
+      "size": 327
+    },
+    {
+      "id": "lucide",
+      "repo": "lucide-icons/lucide",
+      "sha": "800d7ece06c5849706e449a2de95437cdc769bf8",
+      "path": "icons/house.svg",
+      "blob": "10e4097e290fdb2f1f919b264bf4e3095348de7c",
+      "rel": "references/lucide/icons/house.svg",
+      "size": 383
+    },
+    {
+      "id": "lucide",
+      "repo": "lucide-icons/lucide",
+      "sha": "800d7ece06c5849706e449a2de95437cdc769bf8",
+      "path": "icons/ruler.svg",
+      "blob": "1eb52e3c528c3fd9cc2f785558c8e359744e2dd0",
+      "rel": "references/lucide/icons/ruler.svg",
+      "size": 461
+    },
+    {
+      "id": "lucide",
+      "repo": "lucide-icons/lucide",
+      "sha": "800d7ece06c5849706e449a2de95437cdc769bf8",
+      "path": "icons/bed-double.svg",
+      "blob": "e47647db88db6a9c1f07aae8776f8b5a2785db37",
+      "rel": "references/lucide/icons/bed-double.svg",
+      "size": 368
+    },
+    {
+      "id": "lucide",
+      "repo": "lucide-icons/lucide",
+      "sha": "800d7ece06c5849706e449a2de95437cdc769bf8",
+      "path": "icons/map-pin.svg",
+      "blob": "5d73fbd48b1e663493efaa4523b6c105f996146b",
+      "rel": "references/lucide/icons/map-pin.svg",
+      "size": 359
+    },
+    {
+      "id": "lucide",
+      "repo": "lucide-icons/lucide",
+      "sha": "800d7ece06c5849706e449a2de95437cdc769bf8",
+      "path": "icons/target.svg",
+      "blob": "260624a5ee0f349737e6ec1c823996fcad8420f5",
+      "rel": "references/lucide/icons/target.svg",
+      "size": 314
+    },
+    {
+      "id": "lucide",
+      "repo": "lucide-icons/lucide",
+      "sha": "800d7ece06c5849706e449a2de95437cdc769bf8",
+      "path": "icons/settings-2.svg",
+      "blob": "0a9d29d77781e7d2f7f6db6a8fe4371ae6ff4f84",
+      "rel": "references/lucide/icons/settings-2.svg",
+      "size": 324
+    },
+    {
+      "id": "lucide",
+      "repo": "lucide-icons/lucide",
+      "sha": "800d7ece06c5849706e449a2de95437cdc769bf8",
+      "path": "icons/rotate-cw.svg",
+      "blob": "6795f15767d8ae1b56f669aa7a3fe2e99adae6f1",
+      "rel": "references/lucide/icons/rotate-cw.svg",
+      "size": 299
+    },
+    {
+      "id": "lucide",
+      "repo": "lucide-icons/lucide",
+      "sha": "800d7ece06c5849706e449a2de95437cdc769bf8",
+      "path": "icons/calculator.svg",
+      "blob": "2089728e818ab78fa693b599d0307bff009c328f",
+      "rel": "references/lucide/icons/calculator.svg",
+      "size": 523
+    },
+    {
+      "id": "lucide",
+      "repo": "lucide-icons/lucide",
+      "sha": "800d7ece06c5849706e449a2de95437cdc769bf8",
+      "path": "icons/circle-check.svg",
+      "blob": "14e45c58c9ece47f2204e89d19d8463f485325a0",
+      "rel": "references/lucide/icons/circle-check.svg",
+      "size": 278
+    },
+    {
+      "id": "lucide",
+      "repo": "lucide-icons/lucide",
+      "sha": "800d7ece06c5849706e449a2de95437cdc769bf8",
+      "path": "icons/scan-search.svg",
+      "blob": "bb2f67fa45c1a249e69c1cde908aa2621c73b883",
+      "rel": "references/lucide/icons/scan-search.svg",
+      "size": 431
+    },
+    {
+      "id": "lucide",
+      "repo": "lucide-icons/lucide",
+      "sha": "800d7ece06c5849706e449a2de95437cdc769bf8",
+      "path": "icons/chart-no-axes-combined.svg",
+      "blob": "ca3fabf753c5a9c55a2094c8214b7e40c212bfc7",
+      "rel": "references/lucide/icons/chart-no-axes-combined.svg",
+      "size": 432
+    },
+    {
+      "id": "lucide",
+      "repo": "lucide-icons/lucide",
+      "sha": "800d7ece06c5849706e449a2de95437cdc769bf8",
+      "path": "icons/graduation-cap.svg",
+      "blob": "1c0009b6661eea7e9593fa76ec266bfadd922e66",
+      "rel": "references/lucide/icons/graduation-cap.svg",
+      "size": 412
+    },
+    {
+      "id": "lucide",
+      "repo": "lucide-icons/lucide",
+      "sha": "800d7ece06c5849706e449a2de95437cdc769bf8",
+      "path": "icons/lock-keyhole.svg",
+      "blob": "97fcbd189d5f5d855d26bb1698680367cf3d9391",
+      "rel": "references/lucide/icons/lock-keyhole.svg",
+      "size": 337
+    },
+    {
+      "id": "lucide",
+      "repo": "lucide-icons/lucide",
+      "sha": "800d7ece06c5849706e449a2de95437cdc769bf8",
+      "path": "icons/arrow-right-left.svg",
+      "blob": "150693cb16bccc8e2a8807f921b31c73c2c52ce6",
+      "rel": "references/lucide/icons/arrow-right-left.svg",
+      "size": 313
+    },
+    {
+      "id": "lucide",
+      "repo": "lucide-icons/lucide",
+      "sha": "800d7ece06c5849706e449a2de95437cdc769bf8",
+      "path": "icons/layers.svg",
+      "blob": "a3b69ae319a8d3036bb5b26f92195bfe337e17bf",
+      "rel": "references/lucide/icons/layers.svg",
+      "size": 510
+    },
+    {
+      "id": "lucide",
+      "repo": "lucide-icons/lucide",
+      "sha": "800d7ece06c5849706e449a2de95437cdc769bf8",
+      "path": "icons/network.svg",
+      "blob": "e166b3535ca33f9ceee49d2215dd78374689865e",
+      "rel": "references/lucide/icons/network.svg",
+      "size": 445
+    },
+    {
+      "id": "lucide",
+      "repo": "lucide-icons/lucide",
+      "sha": "800d7ece06c5849706e449a2de95437cdc769bf8",
+      "path": "icons/git-branch.svg",
+      "blob": "06398f448481cb8276a9afa449b81ca13bae39d2",
+      "rel": "references/lucide/icons/git-branch.svg",
+      "size": 313
+    },
+    {
+      "id": "lucide",
+      "repo": "lucide-icons/lucide",
+      "sha": "800d7ece06c5849706e449a2de95437cdc769bf8",
+      "path": "icons/lightbulb.svg",
+      "blob": "3f4e40913a27ed3362721dc71aef68be66757b6a",
+      "rel": "references/lucide/icons/lightbulb.svg",
+      "size": 371
+    },
+    {
+      "id": "lucide",
+      "repo": "lucide-icons/lucide",
+      "sha": "800d7ece06c5849706e449a2de95437cdc769bf8",
+      "path": "icons/repeat-2.svg",
+      "blob": "63a3d0ceb6844c7affcfe812fb101fcca627e9d1",
+      "rel": "references/lucide/icons/repeat-2.svg",
+      "size": 346
+    },
+    {
+      "id": "lucide",
+      "repo": "lucide-icons/lucide",
+      "sha": "800d7ece06c5849706e449a2de95437cdc769bf8",
+      "path": "icons/sliders-horizontal.svg",
+      "blob": "819f80c1f0cc7fade2088fb776030e348657a486",
+      "rel": "references/lucide/icons/sliders-horizontal.svg",
+      "size": 422
+    },
+    {
+      "id": "lucide",
+      "repo": "lucide-icons/lucide",
+      "sha": "800d7ece06c5849706e449a2de95437cdc769bf8",
+      "path": "icons/binary.svg",
+      "blob": "078b7c5218ff3f4e4f207b61e8d2cdc44b84b497",
+      "rel": "references/lucide/icons/binary.svg",
+      "size": 409
+    },
+    {
+      "id": "lucide",
+      "repo": "lucide-icons/lucide",
+      "sha": "800d7ece06c5849706e449a2de95437cdc769bf8",
+      "path": "icons/sigma.svg",
+      "blob": "20a3ef5f9c7309d7b012cb7243e2276a6f341e10",
+      "rel": "references/lucide/icons/sigma.svg",
+      "size": 330
+    },
+    {
+      "id": "lucide",
+      "repo": "lucide-icons/lucide",
+      "sha": "800d7ece06c5849706e449a2de95437cdc769bf8",
+      "path": "icons/gauge.svg",
+      "blob": "340b9327e30b8a6f4043349d5c575949c54568a2",
+      "rel": "references/lucide/icons/gauge.svg",
+      "size": 278
+    },
+    {
+      "id": "lucide",
+      "repo": "lucide-icons/lucide",
+      "sha": "800d7ece06c5849706e449a2de95437cdc769bf8",
+      "path": "icons/scale.svg",
+      "blob": "4a92a0b9f8730171d734ba3df3f27ce56315892d",
+      "rel": "references/lucide/icons/scale.svg",
+      "size": 395
+    },
+    {
+      "id": "lucide",
+      "repo": "lucide-icons/lucide",
+      "sha": "800d7ece06c5849706e449a2de95437cdc769bf8",
+      "path": "icons/shuffle.svg",
+      "blob": "0abb32419f56fbc4f55e8b67470132413b86721a",
+      "rel": "references/lucide/icons/shuffle.svg",
+      "size": 444
+    },
+    {
+      "id": "lucide",
+      "repo": "lucide-icons/lucide",
+      "sha": "800d7ece06c5849706e449a2de95437cdc769bf8",
+      "path": "icons/book-open.svg",
+      "blob": "7291abe4b04d0966f2736c8048158d5a1a806a6b",
+      "rel": "references/lucide/icons/book-open.svg",
+      "size": 400
+    },
+    {
+      "id": "lucide",
+      "repo": "lucide-icons/lucide",
+      "sha": "800d7ece06c5849706e449a2de95437cdc769bf8",
+      "path": "icons/square-check.svg",
+      "blob": "92e3ad37ae7280d182da05c13ceef0c54b992636",
+      "rel": "references/lucide/icons/square-check.svg",
+      "size": 295
+    },
+    {
+      "id": "lucide",
+      "repo": "lucide-icons/lucide",
+      "sha": "800d7ece06c5849706e449a2de95437cdc769bf8",
+      "path": "icons/cpu.svg",
+      "blob": "0307c0e4ad2406f68158978dd183fd38d7b80dd4",
+      "rel": "references/lucide/icons/cpu.svg",
+      "size": 590
+    },
+    {
+      "id": "lucide",
+      "repo": "lucide-icons/lucide",
+      "sha": "800d7ece06c5849706e449a2de95437cdc769bf8",
+      "path": "icons/chart-line.svg",
+      "blob": "e5fc87c5480da9dbd42c800057a90f0f595648c1",
+      "rel": "references/lucide/icons/chart-line.svg",
+      "size": 281
+    },
+    {
+      "id": "lucide",
+      "repo": "lucide-icons/lucide",
+      "sha": "800d7ece06c5849706e449a2de95437cdc769bf8",
+      "path": "icons/circle-dot.svg",
+      "blob": "880029dbd5b6967e29b0c57865af2ec3db11d03b",
+      "rel": "references/lucide/icons/circle-dot.svg",
+      "size": 279
+    },
+    {
+      "id": "lucide",
+      "repo": "lucide-icons/lucide",
+      "sha": "800d7ece06c5849706e449a2de95437cdc769bf8",
+      "path": "icons/pencil.svg",
+      "blob": "7384498e8679ff3c60effccb5723ed1672544e27",
+      "rel": "references/lucide/icons/pencil.svg",
+      "size": 377
+    },
+    {
+      "id": "lucide",
+      "repo": "lucide-icons/lucide",
+      "sha": "800d7ece06c5849706e449a2de95437cdc769bf8",
+      "path": "icons/eye.svg",
+      "blob": "e5e78706b2be5dd6510cbcf20f6207486c037c34",
+      "rel": "references/lucide/icons/eye.svg",
+      "size": 360
+    },
+    {
+      "repo": "rossyao2022/editable-html-slides",
+      "id": "edit",
+      "sha": "772b000e9113ca73c11ecb7aa2b690b26148a137",
+      "path": "LICENSE",
+      "rel": "references/edit/LICENSE",
+      "blob": "17dd25fbc7440d37ef148219557fa2bdd6b05345",
+      "size": 1068
+    },
+    {
+      "repo": "rossyao2022/editable-html-slides",
+      "id": "edit",
+      "sha": "772b000e9113ca73c11ecb7aa2b690b26148a137",
+      "path": "SKILL.md",
+      "rel": "references/edit/UPSTREAM.md",
+      "blob": "723f698405a00b3e662432769b66240fd6d20a0c",
+      "size": 5728
+    },
+    {
+      "repo": "rossyao2022/editable-html-slides",
+      "id": "edit",
+      "sha": "772b000e9113ca73c11ecb7aa2b690b26148a137",
+      "path": "assets/editor.js",
+      "rel": "references/edit/assets/editor.js",
+      "blob": "db085ca8c351a9318c168de98d8560848ff08e1f",
+      "size": 19311
+    },
+    {
+      "repo": "rossyao2022/editable-html-slides",
+      "id": "edit",
+      "sha": "772b000e9113ca73c11ecb7aa2b690b26148a137",
+      "path": "assets/editor.css",
+      "rel": "references/edit/assets/editor.css",
+      "blob": "a9a67c6bcb527ba67d9e88a18cb3c3a15d467200",
+      "size": 5427
+    },
+    {
+      "repo": "rossyao2022/editable-html-slides",
+      "id": "edit",
+      "sha": "772b000e9113ca73c11ecb7aa2b690b26148a137",
+      "path": "references/runtime-notes.md",
+      "rel": "references/edit/references/runtime-notes.md",
+      "blob": "aa73e48c5646b1854e6525fbb3eca05fffe8d183",
+      "size": 3945
+    },
+    {
+      "repo": "Stuk/jszip",
+      "id": "jszip",
+      "sha": "0f2f1e4d0509514417db83fe5b86bde90e0ffe8d",
+      "path": "LICENSE.markdown",
+      "rel": "references/jszip/LICENSE.markdown",
+      "blob": "f8250b37a61862ea61ea9a93d5d423cad395a364",
+      "size": 33753
+    },
+    {
+      "repo": "luffy666code/diagram-design-skill",
+      "id": "layout",
+      "sha": "82562d5b9f0a0240def81a3b77a4c2bbe9549b54",
+      "path": "LICENSE",
+      "rel": "references/layout/LICENSE",
+      "blob": "1ebccf8caf1575c6a63e4f81284c9ed92ad77fd4",
+      "size": 1090
+    },
+    {
+      "repo": "luffy666code/diagram-design-skill",
+      "id": "layout",
+      "sha": "82562d5b9f0a0240def81a3b77a4c2bbe9549b54",
+      "path": "SKILL.md",
+      "rel": "references/layout/UPSTREAM.md",
+      "blob": "f0579e0447acfe4b7ba7020b12f45fd8ac6b9bbd",
+      "size": 40140
+    },
+    {
+      "repo": "luffy666code/diagram-design-skill",
+      "id": "layout",
+      "sha": "82562d5b9f0a0240def81a3b77a4c2bbe9549b54",
+      "path": "references/style-guide.md",
+      "rel": "references/layout/references/style-guide.md",
+      "blob": "811124a98dd9112dc673ab27fb90682fb7c43eac",
+      "size": 13719
+    },
+    {
+      "repo": "luffy666code/diagram-design-skill",
+      "id": "layout",
+      "sha": "82562d5b9f0a0240def81a3b77a4c2bbe9549b54",
+      "path": "references/semantic-patterns.md",
+      "rel": "references/layout/references/semantic-patterns.md",
+      "blob": "4508a9480d94cfde8cc9ac8df56a1297923f0c69",
+      "size": 14677
+    },
+    {
+      "repo": "luffy666code/diagram-design-skill",
+      "id": "layout",
+      "sha": "82562d5b9f0a0240def81a3b77a4c2bbe9549b54",
+      "path": "references/type-architecture.md",
+      "rel": "references/layout/references/type-architecture.md",
+      "blob": "e33dc3f0e90f1e5ea08c2fd8f536bf212e7ddfd6",
+      "size": 5001
+    },
+    {
+      "repo": "luffy666code/diagram-design-skill",
+      "id": "layout",
+      "sha": "82562d5b9f0a0240def81a3b77a4c2bbe9549b54",
+      "path": "references/type-it-state.md",
+      "rel": "references/layout/references/type-it-state.md",
+      "blob": "9d874520c56467b8ddf878e8e4602d8e47d19a77",
+      "size": 29683
+    },
+    {
+      "repo": "luffy666code/diagram-design-skill",
+      "id": "layout",
+      "sha": "82562d5b9f0a0240def81a3b77a4c2bbe9549b54",
+      "path": "references/type-flowchart.md",
+      "rel": "references/layout/references/type-flowchart.md",
+      "blob": "1042be73817e1196da5106b5ff41766c132ba817",
+      "size": 1079
+    },
+    {
+      "repo": "luffy666code/diagram-design-skill",
+      "id": "layout",
+      "sha": "82562d5b9f0a0240def81a3b77a4c2bbe9549b54",
+      "path": "references/type-sequence.md",
+      "rel": "references/layout/references/type-sequence.md",
+      "blob": "782160577a797b038cbffed0c0d58bf0ae6ee596",
+      "size": 6686
+    },
+    {
+      "repo": "luffy666code/diagram-design-skill",
+      "id": "layout",
+      "sha": "82562d5b9f0a0240def81a3b77a4c2bbe9549b54",
+      "path": "references/type-state.md",
+      "rel": "references/layout/references/type-state.md",
+      "blob": "c5fe97a69196d4172d41226a9c5895ef5182c8c0",
+      "size": 1112
+    },
+    {
+      "repo": "luffy666code/diagram-design-skill",
+      "id": "layout",
+      "sha": "82562d5b9f0a0240def81a3b77a4c2bbe9549b54",
+      "path": "references/type-er.md",
+      "rel": "references/layout/references/type-er.md",
+      "blob": "5def3a71fd785fabe2b0657496920fbeca4e85ee",
+      "size": 1495
+    },
+    {
+      "repo": "luffy666code/diagram-design-skill",
+      "id": "layout",
+      "sha": "82562d5b9f0a0240def81a3b77a4c2bbe9549b54",
+      "path": "references/type-timeline.md",
+      "rel": "references/layout/references/type-timeline.md",
+      "blob": "29eb92fec07f133a6dfaa84c4937670cf6ab5c2a",
+      "size": 1065
+    },
+    {
+      "repo": "luffy666code/diagram-design-skill",
+      "id": "layout",
+      "sha": "82562d5b9f0a0240def81a3b77a4c2bbe9549b54",
+      "path": "references/type-swimlane.md",
+      "rel": "references/layout/references/type-swimlane.md",
+      "blob": "93f78e10d1a29cbed762de1693e22b62ed1bf670",
+      "size": 991
+    },
+    {
+      "repo": "luffy666code/diagram-design-skill",
+      "id": "layout",
+      "sha": "82562d5b9f0a0240def81a3b77a4c2bbe9549b54",
+      "path": "references/type-quadrant.md",
+      "rel": "references/layout/references/type-quadrant.md",
+      "blob": "d7c04d4bddb70c7c1a280fb212a48cf7336c5262",
+      "size": 6254
+    },
+    {
+      "repo": "luffy666code/diagram-design-skill",
+      "id": "layout",
+      "sha": "82562d5b9f0a0240def81a3b77a4c2bbe9549b54",
+      "path": "references/type-radar.md",
+      "rel": "references/layout/references/type-radar.md",
+      "blob": "291664792feca1141b9c8b58208376ba84affb76",
+      "size": 5592
+    },
+    {
+      "repo": "luffy666code/diagram-design-skill",
+      "id": "layout",
+      "sha": "82562d5b9f0a0240def81a3b77a4c2bbe9549b54",
+      "path": "references/type-polar.md",
+      "rel": "references/layout/references/type-polar.md",
+      "blob": "600f2427f128227d6876bbcfbcc870c87977400a",
+      "size": 7751
+    },
+    {
+      "repo": "luffy666code/diagram-design-skill",
+      "id": "layout",
+      "sha": "82562d5b9f0a0240def81a3b77a4c2bbe9549b54",
+      "path": "references/type-loop.md",
+      "rel": "references/layout/references/type-loop.md",
+      "blob": "aaf2bce0d906cf4d02472f28bb290c75e63d067d",
+      "size": 12609
+    },
+    {
+      "repo": "luffy666code/diagram-design-skill",
+      "id": "layout",
+      "sha": "82562d5b9f0a0240def81a3b77a4c2bbe9549b54",
+      "path": "references/type-nested.md",
+      "rel": "references/layout/references/type-nested.md",
+      "blob": "e13134f2168c682db38f7797c0f5587ca401bad4",
+      "size": 1392
+    },
+    {
+      "repo": "luffy666code/diagram-design-skill",
+      "id": "layout",
+      "sha": "82562d5b9f0a0240def81a3b77a4c2bbe9549b54",
+      "path": "references/type-tree.md",
+      "rel": "references/layout/references/type-tree.md",
+      "blob": "e0fd644c4aa9ddae3020346b99c5b896bb632379",
+      "size": 1510
+    },
+    {
+      "repo": "luffy666code/diagram-design-skill",
+      "id": "layout",
+      "sha": "82562d5b9f0a0240def81a3b77a4c2bbe9549b54",
+      "path": "references/type-org-chart.md",
+      "rel": "references/layout/references/type-org-chart.md",
+      "blob": "03b0d18bf4f816b5734e9b9ce394feeace8568f4",
+      "size": 3082
+    },
+    {
+      "repo": "luffy666code/diagram-design-skill",
+      "id": "layout",
+      "sha": "82562d5b9f0a0240def81a3b77a4c2bbe9549b54",
+      "path": "references/type-layers.md",
+      "rel": "references/layout/references/type-layers.md",
+      "blob": "98185b168335ad379ca27611232c8b8713bd1d0b",
+      "size": 1535
+    },
+    {
+      "repo": "luffy666code/diagram-design-skill",
+      "id": "layout",
+      "sha": "82562d5b9f0a0240def81a3b77a4c2bbe9549b54",
+      "path": "references/type-venn.md",
+      "rel": "references/layout/references/type-venn.md",
+      "blob": "0d3922887cd6736f92faac680ce38c951e80f30b",
+      "size": 1654
+    },
+    {
+      "repo": "luffy666code/diagram-design-skill",
+      "id": "layout",
+      "sha": "82562d5b9f0a0240def81a3b77a4c2bbe9549b54",
+      "path": "references/type-pyramid.md",
+      "rel": "references/layout/references/type-pyramid.md",
+      "blob": "f3f98ef35267bd927a654c08f1e9b1cce5ecf978",
+      "size": 1783
+    },
+    {
+      "repo": "luffy666code/diagram-design-skill",
+      "id": "layout",
+      "sha": "82562d5b9f0a0240def81a3b77a4c2bbe9549b54",
+      "path": "references/type-bar.md",
+      "rel": "references/layout/references/type-bar.md",
+      "blob": "bca091d7e38d0acf809b3faa1b6b40e216565211",
+      "size": 13576
+    },
+    {
+      "repo": "luffy666code/diagram-design-skill",
+      "id": "layout",
+      "sha": "82562d5b9f0a0240def81a3b77a4c2bbe9549b54",
+      "path": "references/type-waterfall.md",
+      "rel": "references/layout/references/type-waterfall.md",
+      "blob": "76c69590fbbfcad8d7b28c6f4c487f6859169ec7",
+      "size": 8718
+    },
+    {
+      "repo": "luffy666code/diagram-design-skill",
+      "id": "layout",
+      "sha": "82562d5b9f0a0240def81a3b77a4c2bbe9549b54",
+      "path": "references/type-treemap.md",
+      "rel": "references/layout/references/type-treemap.md",
+      "blob": "353585df69c16529d37b866380439eca7ee0fc52",
+      "size": 8613
+    },
+    {
+      "repo": "luffy666code/diagram-design-skill",
+      "id": "layout",
+      "sha": "82562d5b9f0a0240def81a3b77a4c2bbe9549b54",
+      "path": "references/type-line.md",
+      "rel": "references/layout/references/type-line.md",
+      "blob": "f0b287b51a9aa6646fec783d92946dec8a2f69ff",
+      "size": 33842
+    },
+    {
+      "repo": "luffy666code/diagram-design-skill",
+      "id": "layout",
+      "sha": "82562d5b9f0a0240def81a3b77a4c2bbe9549b54",
+      "path": "references/type-gantt.md",
+      "rel": "references/layout/references/type-gantt.md",
+      "blob": "1791220888d6cad176e2bc3883c9dbfef9008378",
+      "size": 2468
+    },
+    {
+      "repo": "luffy666code/diagram-design-skill",
+      "id": "layout",
+      "sha": "82562d5b9f0a0240def81a3b77a4c2bbe9549b54",
+      "path": "references/type-scatter.md",
+      "rel": "references/layout/references/type-scatter.md",
+      "blob": "a73d419848c23441a7ec33bdef21a4bf1a1b2cdc",
+      "size": 20245
+    },
+    {
+      "repo": "luffy666code/diagram-design-skill",
+      "id": "layout",
+      "sha": "82562d5b9f0a0240def81a3b77a4c2bbe9549b54",
+      "path": "references/type-high-level.md",
+      "rel": "references/layout/references/type-high-level.md",
+      "blob": "5c483a050ae0e066dee7685d56ca0e4cf3d23dd8",
+      "size": 26685
+    },
+    {
+      "repo": "luffy666code/diagram-design-skill",
+      "id": "layout",
+      "sha": "82562d5b9f0a0240def81a3b77a4c2bbe9549b54",
+      "path": "references/type-process.md",
+      "rel": "references/layout/references/type-process.md",
+      "blob": "8447d0652bcf5925f203bd1d4b0e1908718ef42c",
+      "size": 27820
+    },
+    {
+      "repo": "luffy666code/diagram-design-skill",
+      "id": "layout",
+      "sha": "82562d5b9f0a0240def81a3b77a4c2bbe9549b54",
+      "path": "references/type-medallion.md",
+      "rel": "references/layout/references/type-medallion.md",
+      "blob": "63afec9a4da3e509e7574d123a49f1fd9644bea2",
+      "size": 22226
+    },
+    {
+      "repo": "luffy666code/diagram-design-skill",
+      "id": "layout",
+      "sha": "82562d5b9f0a0240def81a3b77a4c2bbe9549b54",
+      "path": "references/type-data-flow.md",
+      "rel": "references/layout/references/type-data-flow.md",
+      "blob": "dab7447ed6c64dd348350516f74a1a1ee8903096",
+      "size": 20858
+    },
+    {
+      "repo": "luffy666code/diagram-design-skill",
+      "id": "layout",
+      "sha": "82562d5b9f0a0240def81a3b77a4c2bbe9549b54",
+      "path": "references/type-dp-integration.md",
+      "rel": "references/layout/references/type-dp-integration.md",
+      "blob": "347de4832c526e764e83112f875c8b01ad7e00b9",
+      "size": 21854
+    },
+    {
+      "repo": "luffy666code/diagram-design-skill",
+      "id": "layout",
+      "sha": "82562d5b9f0a0240def81a3b77a4c2bbe9549b54",
+      "path": "references/type-dp-security-matrix.md",
+      "rel": "references/layout/references/type-dp-security-matrix.md",
+      "blob": "4b099ec3853544e8518644871e15fd8db532374b",
+      "size": 19086
+    },
+    {
+      "repo": "luffy666code/diagram-design-skill",
+      "id": "layout",
+      "sha": "82562d5b9f0a0240def81a3b77a4c2bbe9549b54",
+      "path": "references/type-sankey.md",
+      "rel": "references/layout/references/type-sankey.md",
+      "blob": "f76c0b99604f7d014cf4e6339f4c5808fe84e3fb",
+      "size": 8952
+    },
+    {
+      "repo": "luffy666code/diagram-design-skill",
+      "id": "layout",
+      "sha": "82562d5b9f0a0240def81a3b77a4c2bbe9549b54",
+      "path": "references/type-fishbone.md",
+      "rel": "references/layout/references/type-fishbone.md",
+      "blob": "f4a0a4c61b4c0ede6d01d3ea2aa75395295b3694",
+      "size": 5710
+    },
+    {
+      "repo": "luffy666code/diagram-design-skill",
+      "id": "layout",
+      "sha": "82562d5b9f0a0240def81a3b77a4c2bbe9549b54",
+      "path": "references/type-wardley.md",
+      "rel": "references/layout/references/type-wardley.md",
+      "blob": "c0a44232492e22d389a0ab26453ddc7877b1a73c",
+      "size": 5748
+    },
+    {
+      "repo": "luffy666code/diagram-design-skill",
+      "id": "layout",
+      "sha": "82562d5b9f0a0240def81a3b77a4c2bbe9549b54",
+      "path": "references/type-kanban.md",
+      "rel": "references/layout/references/type-kanban.md",
+      "blob": "400dafc5f65d31a1a9058c6fa3927d7758bc0929",
+      "size": 4302
+    },
+    {
+      "repo": "luffy666code/diagram-design-skill",
+      "id": "layout",
+      "sha": "82562d5b9f0a0240def81a3b77a4c2bbe9549b54",
+      "path": "references/type-journey.md",
+      "rel": "references/layout/references/type-journey.md",
+      "blob": "a53101b1b9bc91089cc90d6de5092404bca4a07f",
+      "size": 5075
+    },
+    {
+      "repo": "luffy666code/diagram-design-skill",
+      "id": "layout",
+      "sha": "82562d5b9f0a0240def81a3b77a4c2bbe9549b54",
+      "path": "references/type-deployment.md",
+      "rel": "references/layout/references/type-deployment.md",
+      "blob": "8907ccba12207a26514e8866c1e805b4cd906e75",
+      "size": 4184
+    },
+    {
+      "repo": "luffy666code/diagram-design-skill",
+      "id": "layout",
+      "sha": "82562d5b9f0a0240def81a3b77a4c2bbe9549b54",
+      "path": "references/type-dependency.md",
+      "rel": "references/layout/references/type-dependency.md",
+      "blob": "249ec8f20d08d641f49a65d1b6999c7e837004ce",
+      "size": 4187
+    },
+    {
+      "repo": "luffy666code/diagram-design-skill",
+      "id": "layout",
+      "sha": "82562d5b9f0a0240def81a3b77a4c2bbe9549b54",
+      "path": "references/type-uml-class.md",
+      "rel": "references/layout/references/type-uml-class.md",
+      "blob": "d9c3bdb1eaaddd5b54ad533b30c1e72d850e4727",
+      "size": 4857
+    },
+    {
+      "repo": "luffy666code/diagram-design-skill",
+      "id": "layout",
+      "sha": "82562d5b9f0a0240def81a3b77a4c2bbe9549b54",
+      "path": "references/type-story-map.md",
+      "rel": "references/layout/references/type-story-map.md",
+      "blob": "08fbccd9a6edde1827e078f4f7b1d5fc9c125f0c",
+      "size": 4827
+    },
+    {
+      "repo": "luffy666code/diagram-design-skill",
+      "id": "layout",
+      "sha": "82562d5b9f0a0240def81a3b77a4c2bbe9549b54",
+      "path": "references/type-db-schema.md",
+      "rel": "references/layout/references/type-db-schema.md",
+      "blob": "0f0a8150ad10e6f234cf04cdd17de0df4c9624a4",
+      "size": 4865
+    },
+    {
+      "repo": "JamieJustTang/svg2pptx-skill",
+      "id": "native",
+      "sha": "876c188e34fefc3c4e24919494c752edf25d1ae9",
+      "path": "LICENSE",
+      "rel": "references/native/LICENSE",
+      "blob": "cf9b12cf883de1d52d0a15cbe5459a2ba40a483c",
+      "size": 1591
+    },
+    {
+      "repo": "JamieJustTang/svg2pptx-skill",
+      "id": "native",
+      "sha": "876c188e34fefc3c4e24919494c752edf25d1ae9",
+      "path": "SKILL.md",
+      "rel": "references/native/UPSTREAM.md",
+      "blob": "5f44089b3c22fabf6d4fda8783e2eac82aa8f16e",
+      "size": 4742
+    },
+    {
+      "repo": "JamieJustTang/svg2pptx-skill",
+      "id": "native",
+      "sha": "876c188e34fefc3c4e24919494c752edf25d1ae9",
+      "path": "references/shared-standards.md",
+      "rel": "references/native/references/shared-standards.md",
+      "blob": "b440f90c0f4e09b9a36328782d367ecb4c573e27",
+      "size": 6932
+    },
+    {
+      "repo": "JamieJustTang/svg2pptx-skill",
+      "id": "native",
+      "sha": "876c188e34fefc3c4e24919494c752edf25d1ae9",
+      "path": "scripts/svg_to_pptx/drawingml_converter.py",
+      "rel": "references/native/scripts/svg_to_pptx/drawingml_converter.py",
+      "blob": "b58245b3a90d6a26667b45806bb971873c8df5dc",
+      "size": 22039
+    },
+    {
+      "repo": "JamieJustTang/svg2pptx-skill",
+      "id": "native",
+      "sha": "876c188e34fefc3c4e24919494c752edf25d1ae9",
+      "path": "scripts/svg_to_pptx/drawingml_utils.py",
+      "rel": "references/native/scripts/svg_to_pptx/drawingml_utils.py",
+      "blob": "ceabd3a37c7644da3c8112808abc43caad095c54",
+      "size": 16481
+    },
+    {
+      "repo": "JamieJustTang/svg2pptx-skill",
+      "id": "native",
+      "sha": "876c188e34fefc3c4e24919494c752edf25d1ae9",
+      "path": "scripts/svg_to_pptx/drawingml_elements.py",
+      "rel": "references/native/scripts/svg_to_pptx/drawingml_elements.py",
+      "blob": "cd4d98eb44efa4c91d8d58447c135fba6212cc7a",
+      "size": 70807
+    },
+    {
+      "repo": "JamieJustTang/svg2pptx-skill",
+      "id": "native",
+      "sha": "876c188e34fefc3c4e24919494c752edf25d1ae9",
+      "path": "scripts/svg_to_pptx/drawingml_context.py",
+      "rel": "references/native/scripts/svg_to_pptx/drawingml_context.py",
+      "blob": "373cb3b59fc9b40f74fa268e9089459375ab559c",
+      "size": 6426
+    },
+    {
+      "repo": "JamieJustTang/svg2pptx-skill",
+      "id": "native",
+      "sha": "876c188e34fefc3c4e24919494c752edf25d1ae9",
+      "path": "scripts/svg_to_pptx/drawingml_styles.py",
+      "rel": "references/native/scripts/svg_to_pptx/drawingml_styles.py",
+      "blob": "4693afeeb3dd79cb40fca3d02855d7c531ba95fb",
+      "size": 21922
+    },
+    {
+      "repo": "nodeca/pako",
+      "id": "pako",
+      "sha": "a718e4f6e5ce87b0964d8f84541d92a23263365b",
+      "path": "LICENSE",
+      "rel": "references/pako/LICENSE",
+      "blob": "a934ef8db478453e38b2f29af67610916fa9fc99",
+      "size": 1104
+    },
+    {
+      "repo": "gitbrent/PptxGenJS",
+      "id": "pptx",
+      "sha": "3c9ec1b687c174952166f6a34b5e87ebf69fa469",
+      "path": "LICENSE",
+      "rel": "references/pptx/LICENSE",
+      "blob": "0b21750ad94fcfc08e723c81d337fd66e5b35964",
+      "size": 1081
+    },
+    {
+      "repo": "gitbrent/PptxGenJS",
+      "id": "pptx",
+      "sha": "3c9ec1b687c174952166f6a34b5e87ebf69fa469",
+      "path": "dist/pptxgen.bundle.js",
+      "rel": "references/pptx/dist/pptxgen.bundle.js",
+      "blob": "c20c9445033558f594d28a2178e8c60d22d14870",
+      "size": 460889
+    },
+    {
+      "repo": "fontello/svgpath",
+      "id": "spath",
+      "sha": "7482e7311d58ddba53ffae32f436c1fa7a4a32f6",
+      "path": "LICENSE",
+      "rel": "references/spath/LICENSE",
+      "blob": "38b8a5aca648f5bd41694278a0bab9bd23d230f5",
+      "size": 1085
+    },
+    {
+      "repo": "fontello/svgpath",
+      "id": "spath",
+      "sha": "7482e7311d58ddba53ffae32f436c1fa7a4a32f6",
+      "path": "index.js",
+      "rel": "references/spath/index.js",
+      "blob": "2f8e1aeda45b9d4df8fa1a6ae321e49351300862",
+      "size": 58
+    },
+    {
+      "repo": "fontello/svgpath",
+      "id": "spath",
+      "sha": "7482e7311d58ddba53ffae32f436c1fa7a4a32f6",
+      "path": "lib/svgpath.js",
+      "rel": "references/spath/lib/svgpath.js",
+      "blob": "5d47f0327d6cec0bcd8834588d656c8a25c8323d",
+      "size": 15856
+    },
+    {
+      "repo": "fontello/svgpath",
+      "id": "spath",
+      "sha": "7482e7311d58ddba53ffae32f436c1fa7a4a32f6",
+      "path": "lib/path_parse.js",
+      "rel": "references/spath/lib/path_parse.js",
+      "blob": "0ed43042c8bcf815cc704a8185f914791caf85e9",
+      "size": 6898
+    },
+    {
+      "repo": "fontello/svgpath",
+      "id": "spath",
+      "sha": "7482e7311d58ddba53ffae32f436c1fa7a4a32f6",
+      "path": "lib/a2c.js",
+      "rel": "references/spath/lib/a2c.js",
+      "blob": "9f64779a7a42c9bfc5b5e19bfe0d5802c2028129",
+      "size": 4775
+    },
+    {
+      "repo": "fontello/svgpath",
+      "id": "spath",
+      "sha": "7482e7311d58ddba53ffae32f436c1fa7a4a32f6",
+      "path": "lib/ellipse.js",
+      "rel": "references/spath/lib/ellipse.js",
+      "blob": "5cda051c294d6d32f5ea6a7c0f390bd7be639d1d",
+      "size": 2776
+    },
+    {
+      "repo": "fontello/svgpath",
+      "id": "spath",
+      "sha": "7482e7311d58ddba53ffae32f436c1fa7a4a32f6",
+      "path": "lib/matrix.js",
+      "rel": "references/spath/lib/matrix.js",
+      "blob": "e80723a2a1e84e2bf990fb4c29d178c393569d19",
+      "size": 2898
+    },
+    {
+      "repo": "fontello/svgpath",
+      "id": "spath",
+      "sha": "7482e7311d58ddba53ffae32f436c1fa7a4a32f6",
+      "path": "lib/transform_parse.js",
+      "rel": "references/spath/lib/transform_parse.js",
+      "blob": "7ba3c95f04b79bdc9c691c2c935c5827f589fcdf",
+      "size": 2000
+    },
+    {
+      "repo": "Rich627/slides-skill",
+      "id": "styles",
+      "sha": "db697da83e97c4498e9ea1d2abbab7869308534c",
+      "path": "LICENSE",
+      "rel": "references/styles/LICENSE",
+      "blob": "b2957c18f5c8f8c2f86b9fb1fe211fc06508c3da",
+      "size": 1065
+    },
+    {
+      "repo": "Rich627/slides-skill",
+      "id": "styles",
+      "sha": "db697da83e97c4498e9ea1d2abbab7869308534c",
+      "path": "SKILL.md",
+      "rel": "references/styles/UPSTREAM.md",
+      "blob": "939e77fb6fdcf85cae0a53d3be9fb9244186b616",
+      "size": 5460
+    },
+    {
+      "repo": "Rich627/slides-skill",
+      "id": "styles",
+      "sha": "db697da83e97c4498e9ea1d2abbab7869308534c",
+      "path": "scripts/build_deck.js",
+      "rel": "references/styles/scripts/build_deck.js",
+      "blob": "3c5382d1ae6ac39b6b7aac8b260ede0bd95256c6",
+      "size": 31728
+    },
+    {
+      "repo": "Rich627/slides-skill",
+      "id": "styles",
+      "sha": "db697da83e97c4498e9ea1d2abbab7869308534c",
+      "path": "references/design-system.md",
+      "rel": "references/styles/references/design-system.md",
+      "blob": "0aa3943a759162a03719889ac054c015a3c87c00",
+      "size": 3510
+    },
+    {
+      "repo": "Rich627/slides-skill",
+      "id": "styles",
+      "sha": "db697da83e97c4498e9ea1d2abbab7869308534c",
+      "path": "references/storylines.md",
+      "rel": "references/styles/references/storylines.md",
+      "blob": "1099dff2f6b30c4feb05413a6467884ecf59b81d",
+      "size": 2476
+    },
+    {
+      "repo": "Rich627/slides-skill",
+      "id": "styles",
+      "sha": "db697da83e97c4498e9ea1d2abbab7869308534c",
+      "path": "references/slide-types.md",
+      "rel": "references/styles/references/slide-types.md",
+      "blob": "4cb2b333f1699712cd8355df1892aa61a050733d",
+      "size": 5934
+    },
+    {
+      "repo": "google/fonts",
+      "id": "cairo",
+      "sha": "ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9",
+      "path": "ofl/cairo/OFL.txt",
+      "blob": "f6e87d489b3f459dde4e0f457fdd63e1f39bfe67",
+      "rel": "references/cairo/ofl/cairo/OFL.txt",
+      "size": 4473
+    },
+    {
+      "repo": "google/fonts",
+      "id": "cairo",
+      "sha": "ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9",
+      "path": "ofl/cairo/Cairo[slnt,wght].ttf",
+      "blob": "25641b1c828857698457bcd9f5a102616b4e8033",
+      "rel": "references/cairo/ofl/cairo/Cairo[slnt,wght].ttf",
+      "size": 599548
+    },
+    {
+      "repo": "google/fonts",
+      "id": "cairo",
+      "sha": "ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9",
+      "path": "ofl/cairo/METADATA.pb",
+      "blob": "573d7882954dadee42bd37ae0dedc2b3f5766972",
+      "rel": "references/cairo/ofl/cairo/METADATA.pb",
+      "size": 980
+    },
+    {
+      "repo": "Program120/interactive-diagram",
+      "id": "dagSkill",
+      "sha": "b610b63f185fba28546b962bd1e008c218f9320f",
+      "path": "LICENSE",
+      "blob": "66aafba0c686441e0ab022417603ae41733f329d",
+      "rel": "references/dagSkill/LICENSE",
+      "size": 1067
+    },
+    {
+      "repo": "Program120/interactive-diagram",
+      "id": "dagSkill",
+      "sha": "b610b63f185fba28546b962bd1e008c218f9320f",
+      "path": "SKILL.md",
+      "blob": "ed0b31e68f96daba80f850b14fa3aa9b6ce14e69",
+      "rel": "references/dagSkill/UPSTREAM.md",
+      "size": 16883
+    },
+    {
+      "repo": "Program120/interactive-diagram",
+      "id": "dagSkill",
+      "sha": "b610b63f185fba28546b962bd1e008c218f9320f",
+      "path": "assets/template.html",
+      "blob": "17f333b281247862a9f3e054271c8966f3017acd",
+      "rel": "references/dagSkill/assets/template.html",
+      "size": 60642
+    },
+    {
+      "repo": "dagrejs/dagre",
+      "id": "dagre",
+      "sha": "f56edb1abbb8530e532158f7cbd403228f5b0018",
+      "path": "LICENSE",
+      "blob": "7d7dd94248124266417a4438f2e8900578b637a8",
+      "rel": "references/dagre/LICENSE",
+      "size": 1062
+    },
+    {
+      "repo": "dagrejs/dagre",
+      "id": "dagre",
+      "sha": "f56edb1abbb8530e532158f7cbd403228f5b0018",
+      "path": "dist/dagre.min.js",
+      "blob": "c1e1b462db849db26c13243edc93cccf8a80b4c2",
+      "rel": "references/dagre/dist/dagre.min.js",
+      "size": 283803
+    },
+    {
+      "repo": "iconify/icon-sets",
+      "id": "data",
+      "sha": "961fabc4657f855acb3533e45a52a77ee5c3197b",
+      "path": "json/lucide.json",
+      "blob": "1a5336e041852fe3d466b80bdc38f3128757f476",
+      "rel": "references/data/json/lucide.json",
+      "size": 726463
+    },
+    {
+      "repo": "fontello/ttf2eot",
+      "id": "eot",
+      "sha": "eb3081d2402c4f6a04271b006e234a212f442f18",
+      "path": "LICENSE",
+      "blob": "7f5d59f84cd996bc623c3832af1477e192fc7a11",
+      "rel": "references/eot/LICENSE",
+      "size": 1085
+    },
+    {
+      "repo": "fontello/ttf2eot",
+      "id": "eot",
+      "sha": "eb3081d2402c4f6a04271b006e234a212f442f18",
+      "path": "index.js",
+      "blob": "322499a10753fb3ca2c56e932ab5f5ad71059ca8",
+      "rel": "references/eot/index.js",
+      "size": 5989
+    },
+    {
+      "repo": "dagrejs/graphlib",
+      "id": "gLib",
+      "sha": "64375bb8d96bce0d906d238853c2b5afa2f2c231",
+      "path": "LICENSE",
+      "blob": "7d7dd94248124266417a4438f2e8900578b637a8",
+      "rel": "references/gLib/LICENSE",
+      "size": 1062
+    },
+    {
+      "repo": "ongjin/handdrawn-diagrams",
+      "id": "hand",
+      "sha": "a6dfd443be14993afc4ed8d742c8ef5629e8e62f",
+      "path": "LICENSE",
+      "blob": "984cee2cfafb88a4ce590f4b84404363e2dc74a0",
+      "rel": "references/hand/LICENSE",
+      "size": 1075
+    },
+    {
+      "repo": "ongjin/handdrawn-diagrams",
+      "id": "hand",
+      "sha": "a6dfd443be14993afc4ed8d742c8ef5629e8e62f",
+      "path": "skills/handdrawn-diagrams/SKILL.md",
+      "blob": "6992ec122d3390828f784eb4a99cd4828d80911f",
+      "rel": "references/hand/skills/handdrawn-diagrams/UPSTREAM.md",
+      "size": 5391
+    },
+    {
+      "repo": "ongjin/handdrawn-diagrams",
+      "id": "hand",
+      "sha": "a6dfd443be14993afc4ed8d742c8ef5629e8e62f",
+      "path": "skills/handdrawn-diagrams/template.html",
+      "blob": "95317033e1dabbbe9a26251bdf2d7587f9f71de5",
+      "rel": "references/hand/skills/handdrawn-diagrams/template.html",
+      "size": 10868
+    },
+    {
+      "repo": "lucide-icons/lucide",
+      "id": "ico",
+      "sha": "800d7ece06c5849706e449a2de95437cdc769bf8",
+      "path": "LICENSE",
+      "blob": "718bb3f0e44153809972abed31839375804bf652",
+      "rel": "references/ico/LICENSE",
+      "size": 3208
+    },
+    {
+      "repo": "MrBongoC/ai-iso-skill",
+      "id": "iso",
+      "sha": "44b4da7714148eef547cc1b102e433472dfe3531",
+      "path": "LICENSE",
+      "blob": "db110310a318ff9a6dd39d76873e565c6b65b70d",
+      "rel": "references/iso/LICENSE",
+      "size": 1068
+    },
+    {
+      "repo": "MrBongoC/ai-iso-skill",
+      "id": "iso",
+      "sha": "44b4da7714148eef547cc1b102e433472dfe3531",
+      "path": "skills/iso-figure/SKILL.md",
+      "blob": "a73a43ae9d1d98cc04ae9aa3a9ee28f7feb5d871",
+      "rel": "references/iso/skills/iso-figure/UPSTREAM.md",
+      "size": 9041
+    },
+    {
+      "repo": "lodash/lodash",
+      "id": "lo",
+      "sha": "f299b52f39486275a9e6483b60a410e06520c538",
+      "path": "LICENSE",
+      "blob": "77c42f1408a38a0609cac12c887616cb21bfb736",
+      "rel": "references/lo/LICENSE",
+      "size": 1952
+    },
+    {
+      "repo": "sandi763009/lucide-icons-skill",
+      "id": "luc",
+      "sha": "cf345c364af85c88a271a6e99ea2743493d35fdd",
+      "path": "LICENSE",
+      "blob": "2f4a4206e2842ebbab2b98781d93a0a745717e01",
+      "rel": "references/luc/LICENSE",
+      "size": 1666
+    },
+    {
+      "repo": "sandi763009/lucide-icons-skill",
+      "id": "luc",
+      "sha": "cf345c364af85c88a271a6e99ea2743493d35fdd",
+      "path": "SKILL.md",
+      "blob": "e9fe1f5df68df7d2944f4284b348dc370f80ca54",
+      "rel": "references/luc/UPSTREAM.md",
+      "size": 19993
+    },
+    {
+      "repo": "sandi763009/lucide-icons-skill",
+      "id": "luc",
+      "sha": "cf345c364af85c88a271a6e99ea2743493d35fdd",
+      "path": "references/icon-index.md",
+      "blob": "e6364cdce97fa8efcaf3be3d01d2e72d542b967c",
+      "rel": "references/luc/references/icon-index.md",
+      "size": 168974
+    },
+    {
+      "repo": "sandi763009/lucide-icons-skill",
+      "id": "luc",
+      "sha": "cf345c364af85c88a271a6e99ea2743493d35fdd",
+      "path": "scripts/build-index.mjs",
+      "blob": "ca02bde0fbbd24ee163be801c31a19558e871358",
+      "rel": "references/luc/scripts/build-index.mjs",
+      "size": 6351
+    },
+    {
+      "repo": "0x-man/mindmap-skill",
+      "id": "m0",
+      "sha": "00d8ae1bf78b75765f9a3b511a0a9c48d671f598",
+      "path": "LICENSE",
+      "blob": "3940c22bd6af95f87994e9112bed62153bb7c96b",
+      "rel": "references/m0/LICENSE",
+      "size": 1063
+    },
+    {
+      "repo": "0x-man/mindmap-skill",
+      "id": "m0",
+      "sha": "00d8ae1bf78b75765f9a3b511a0a9c48d671f598",
+      "path": "skills/mindmap/SKILL.md",
+      "blob": "791ac5f68a7d80cd191b39042d4c2a316bdbf1d7",
+      "rel": "references/m0/skills/mindmap/UPSTREAM.md",
+      "size": 15214
+    },
+    {
+      "repo": "0x-man/mindmap-skill",
+      "id": "m0",
+      "sha": "00d8ae1bf78b75765f9a3b511a0a9c48d671f598",
+      "path": "skills/mindmap/references/markmap.md",
+      "blob": "6736ae66758ea73f39b868ebb1c66fb985ec0004",
+      "rel": "references/m0/skills/mindmap/references/markmap.md",
+      "size": 1430
+    },
+    {
+      "repo": "0x-man/mindmap-skill",
+      "id": "m0",
+      "sha": "00d8ae1bf78b75765f9a3b511a0a9c48d671f598",
+      "path": "skills/mindmap/references/judge-panel.md",
+      "blob": "c764c5fd5eefa95ab75e8c4586490d43dae56385",
+      "rel": "references/m0/skills/mindmap/references/judge-panel.md",
+      "size": 5240
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "LICENSE",
+      "blob": "b9f797a554507fc5fc1d7e79d819d3348099f4ad",
+      "rel": "references/met/LICENSE",
+      "size": 1063
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "SKILL.md",
+      "blob": "c65b700e4e61b2d05056bc2c57955dd3ce264b57",
+      "rel": "references/met/UPSTREAM.md",
+      "size": 5625
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "package.json",
+      "blob": "cb84aad75e9f45960db92278a713c46eeab40076",
+      "rel": "references/met/package.json",
+      "size": 541
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/index.js",
+      "blob": "194ebfea1d7db6632df26776f80887f1bdef01a5",
+      "rel": "references/met/library/index.js",
+      "size": 2302
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "palettes/index.json",
+      "blob": "4e58d2a15d961a25d770aeaeab7e0c86362cba2f",
+      "rel": "references/met/palettes/index.json",
+      "size": 2687
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/funnel-3d/template.js",
+      "blob": "39da934179d60777644d38a8e16901468b8e31c7",
+      "rel": "references/met/library/funnel-3d/template.js",
+      "size": 6057
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/funnel-3d/meta.json",
+      "blob": "35d673c75cb730fa4c0da76576083581060645bc",
+      "rel": "references/met/library/funnel-3d/meta.json",
+      "size": 765
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/funnel-3d/data.example.json",
+      "blob": "876284fdd17b6cec32658e029dcdd0b5a3f5ce42",
+      "rel": "references/met/library/funnel-3d/data.example.json",
+      "size": 576
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/donut-3d/template.js",
+      "blob": "3ddb84ef4e6bab9b21411b0014dbfc4698fab71d",
+      "rel": "references/met/library/donut-3d/template.js",
+      "size": 4973
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/donut-3d/meta.json",
+      "blob": "ccf9e0adf3f64d8242e2373d24836c7890e48bf6",
+      "rel": "references/met/library/donut-3d/meta.json",
+      "size": 640
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/donut-3d/data.example.json",
+      "blob": "7d39a36c279e1fd590a88aa5b97e0a96e9dda208",
+      "rel": "references/met/library/donut-3d/data.example.json",
+      "size": 452
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/people-ratio/template.js",
+      "blob": "620f7b33c3ce9136963703b32acaaa6a4256e5a3",
+      "rel": "references/met/library/people-ratio/template.js",
+      "size": 3380
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/people-ratio/meta.json",
+      "blob": "a3bb50682bd351b0fc72b59c43e1e9abd7f70716",
+      "rel": "references/met/library/people-ratio/meta.json",
+      "size": 639
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/people-ratio/data.example.json",
+      "blob": "d7acd7b6d9d308cab651afae0ac1167f48c2ea9e",
+      "rel": "references/met/library/people-ratio/data.example.json",
+      "size": 246
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/trend-3d/template.js",
+      "blob": "7fdf3a15ad08fcb8b7caa4a55d5c50551dff8ad3",
+      "rel": "references/met/library/trend-3d/template.js",
+      "size": 6381
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/trend-3d/meta.json",
+      "blob": "8dfb7291b41e637f2535b72c40a2ca2b3226fda3",
+      "rel": "references/met/library/trend-3d/meta.json",
+      "size": 663
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/trend-3d/data.example.json",
+      "blob": "1a528b150e1641361a427ba2e0345711d5786707",
+      "rel": "references/met/library/trend-3d/data.example.json",
+      "size": 966
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/bar-3d/template.js",
+      "blob": "4f948d717bed4a6fb3b0fcb0447c8f520a9dc196",
+      "rel": "references/met/library/bar-3d/template.js",
+      "size": 3530
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/bar-3d/meta.json",
+      "blob": "b9caca753cf5ccc7328acea50ee6cc9c222d05e7",
+      "rel": "references/met/library/bar-3d/meta.json",
+      "size": 612
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/bar-3d/data.example.json",
+      "blob": "0a8353f6128ec60f3837e6a5851d9c74135611ac",
+      "rel": "references/met/library/bar-3d/data.example.json",
+      "size": 406
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/compare/template.js",
+      "blob": "80f9229a8a6243af23e315bc3545f20217faab1c",
+      "rel": "references/met/library/compare/template.js",
+      "size": 4372
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/compare/meta.json",
+      "blob": "88714354775c947ebc16c332e34cb66e39fa566e",
+      "rel": "references/met/library/compare/meta.json",
+      "size": 735
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/compare/data.example.json",
+      "blob": "53b9af717b96c567610c225d4a6b18d38a306282",
+      "rel": "references/met/library/compare/data.example.json",
+      "size": 1222
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/cycle-3d/template.js",
+      "blob": "5dfa678ddee3400e80ece9317a201b613c76677a",
+      "rel": "references/met/library/cycle-3d/template.js",
+      "size": 4554
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/cycle-3d/meta.json",
+      "blob": "75ab6fc1e77e2c2fc654596425a120eaa4cd6a81",
+      "rel": "references/met/library/cycle-3d/meta.json",
+      "size": 622
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/cycle-3d/data.example.json",
+      "blob": "b19d9a261b466e98110faf291ac8a83f85dc0468",
+      "rel": "references/met/library/cycle-3d/data.example.json",
+      "size": 531
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/timeline-3d/template.js",
+      "blob": "496804c29e85d8ae5734654a27e60dc9efba87c6",
+      "rel": "references/met/library/timeline-3d/template.js",
+      "size": 3342
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/timeline-3d/meta.json",
+      "blob": "3e2a1a0c768aaf42c070a4a2cc77b0feb399658d",
+      "rel": "references/met/library/timeline-3d/meta.json",
+      "size": 622
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/timeline-3d/data.example.json",
+      "blob": "f51d193a54454395da7c6f8af894c2224fa7c06d",
+      "rel": "references/met/library/timeline-3d/data.example.json",
+      "size": 522
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/steps-3d/template.js",
+      "blob": "b732ba65c5c0a0bd97d0d602394ff017323146ce",
+      "rel": "references/met/library/steps-3d/template.js",
+      "size": 2658
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/steps-3d/meta.json",
+      "blob": "2990cc50f9c5694165d418b26d9ad46ae618449d",
+      "rel": "references/met/library/steps-3d/meta.json",
+      "size": 524
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/steps-3d/data.example.json",
+      "blob": "258a388e9fa09c07e9c3032571886b65109c75be",
+      "rel": "references/met/library/steps-3d/data.example.json",
+      "size": 396
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/roadmap/template.js",
+      "blob": "38730719b7068c83b5167783da49c9762d2d37e6",
+      "rel": "references/met/library/roadmap/template.js",
+      "size": 4614
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/roadmap/meta.json",
+      "blob": "46b48c3f3f68757768d6982979a544f1c917a1bc",
+      "rel": "references/met/library/roadmap/meta.json",
+      "size": 646
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/roadmap/data.example.json",
+      "blob": "f3a1c069a944a603d11f3da966f8a618d57c4603",
+      "rel": "references/met/library/roadmap/data.example.json",
+      "size": 601
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/pyramid-3d/template.js",
+      "blob": "7dafbb495e9493bb1a3d465e9000930c95e7590e",
+      "rel": "references/met/library/pyramid-3d/template.js",
+      "size": 5009
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/pyramid-3d/meta.json",
+      "blob": "caaf249201b92d4bb2c77f7b71a5c331dade5dfc",
+      "rel": "references/met/library/pyramid-3d/meta.json",
+      "size": 726
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/pyramid-3d/data.example.json",
+      "blob": "efe99632461374c7e8d91eafdfb1d749c2edad61",
+      "rel": "references/met/library/pyramid-3d/data.example.json",
+      "size": 579
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/org-tree/template.js",
+      "blob": "feed9e7708263202c821d6cde9fbba7bfac2b40c",
+      "rel": "references/met/library/org-tree/template.js",
+      "size": 3958
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/org-tree/meta.json",
+      "blob": "97cd51196a94992ecaa270b50b9c89f01b33f9ea",
+      "rel": "references/met/library/org-tree/meta.json",
+      "size": 657
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/org-tree/data.example.json",
+      "blob": "1f61c43036b55c11d4b9b7a710c8ac8847cc25d3",
+      "rel": "references/met/library/org-tree/data.example.json",
+      "size": 795
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/matrix-2x2/template.js",
+      "blob": "60a672c8b702efff7fc95482cab5b4f2843b5ae7",
+      "rel": "references/met/library/matrix-2x2/template.js",
+      "size": 3666
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/matrix-2x2/meta.json",
+      "blob": "04158c636dd9279719cb2416bcc711a1832df19a",
+      "rel": "references/met/library/matrix-2x2/meta.json",
+      "size": 763
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/matrix-2x2/data.example.json",
+      "blob": "13b96da51f4f6009ad6eca42f080b06b4bcf1e05",
+      "rel": "references/met/library/matrix-2x2/data.example.json",
+      "size": 838
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/swot/template.js",
+      "blob": "a55ab1bd3bafca8ebe061cc1bd815e2c8c4f8114",
+      "rel": "references/met/library/swot/template.js",
+      "size": 3081
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/swot/meta.json",
+      "blob": "89d20febcae4ecec87cc6df8c035f96b11463705",
+      "rel": "references/met/library/swot/meta.json",
+      "size": 647
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/swot/data.example.json",
+      "blob": "b9f8a98565b6e02694355fe05fc27ed88ae8432d",
+      "rel": "references/met/library/swot/data.example.json",
+      "size": 542
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/kpi-cards/template.js",
+      "blob": "3d577dca3ea3724bc3e8833208e00abc517fb728",
+      "rel": "references/met/library/kpi-cards/template.js",
+      "size": 3909
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/kpi-cards/meta.json",
+      "blob": "12fefda3a59cbf861eaa69dea6c990b37240b739",
+      "rel": "references/met/library/kpi-cards/meta.json",
+      "size": 756
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/kpi-cards/data.example.json",
+      "blob": "91ac3aed817b1d60e5a041393512151952efa341",
+      "rel": "references/met/library/kpi-cards/data.example.json",
+      "size": 662
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/gantt/template.js",
+      "blob": "e4ff1dc83330f201d9eb3d716ca50c6c5eb42ae4",
+      "rel": "references/met/library/gantt/template.js",
+      "size": 4734
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/gantt/meta.json",
+      "blob": "bf6bdc8d8a1eaf59926e49e3c2f6f8ac78799cb7",
+      "rel": "references/met/library/gantt/meta.json",
+      "size": 686
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/gantt/data.example.json",
+      "blob": "0aea8fb88c658c6e18c37e9f44fec2c4c4c1daae",
+      "rel": "references/met/library/gantt/data.example.json",
+      "size": 826
+    },
+    {
+      "repo": "jqu224/infographic-slides",
+      "id": "met",
+      "sha": "b55422831bad62b0051628a89a90ccd9a2be8d3b",
+      "path": "library/_shared/svg.mjs",
+      "blob": "11340512e807f7dd5cefc777674e6969454e413a",
+      "rel": "references/met/library/_shared/svg.mjs",
+      "size": 16722
+    },
+    {
+      "repo": "nhatmobile1/color-palette-skill",
+      "id": "pals",
+      "sha": "f38a366931415e8bfcfb253f063fc71431ace566",
+      "path": "LICENSE",
+      "blob": "8139ad9d1c5b4f87336da5d5cc792fc4f189fdf3",
+      "rel": "references/pals/LICENSE",
+      "size": 1066
+    },
+    {
+      "repo": "nhatmobile1/color-palette-skill",
+      "id": "pals",
+      "sha": "f38a366931415e8bfcfb253f063fc71431ace566",
+      "path": "SKILL.md",
+      "blob": "a8464ef08e97733cadbd321730510a6d55aacfc5",
+      "rel": "references/pals/UPSTREAM.md",
+      "size": 14410
+    },
+    {
+      "repo": "nhatmobile1/color-palette-skill",
+      "id": "pals",
+      "sha": "f38a366931415e8bfcfb253f063fc71431ace566",
+      "path": "scripts/check_contrast.py",
+      "blob": "0e42c4ba58aa3bdfb2dc441f8ef85b89cd6c8784",
+      "rel": "references/pals/scripts/check_contrast.py",
+      "size": 2901
+    },
+    {
+      "repo": "nhatmobile1/color-palette-skill",
+      "id": "pals",
+      "sha": "f38a366931415e8bfcfb253f063fc71431ace566",
+      "path": "scripts/generate_palette.py",
+      "blob": "8083d784f7833d44f10757275e614bcadeb4aeae",
+      "rel": "references/pals/scripts/generate_palette.py",
+      "size": 5772
+    },
+    {
+      "repo": "rough-stuff/rough",
+      "id": "rough",
+      "sha": "56a2762171b1294d643501e8d14f120db6b27bd7",
+      "path": "LICENSE",
+      "blob": "8861089702095a79c71c21facc053cd679496bf1",
+      "rel": "references/rough/LICENSE",
+      "size": 1068
+    },
+    {
+      "repo": "rough-stuff/rough",
+      "id": "rough",
+      "sha": "56a2762171b1294d643501e8d14f120db6b27bd7",
+      "path": "src/renderer.ts",
+      "blob": "23712dc0cd0f3ab7379bd6ebea12cdcf619bda56",
+      "rel": "references/rough/src/renderer.ts",
+      "size": 18207
+    },
+    {
+      "repo": "rough-stuff/rough",
+      "id": "rough",
+      "sha": "56a2762171b1294d643501e8d14f120db6b27bd7",
+      "path": "src/math.ts",
+      "blob": "e740815622b8e36675ffe3d9e348b2be0bffd2f9",
+      "rel": "references/rough/src/math.ts",
+      "size": 368
+    },
+    {
+      "repo": "liu-anan/scientific-color-skill",
+      "id": "scient",
+      "sha": "9ebd2a32682a15b1685bb37c4519b6f1117bd0d0",
+      "path": "LICENSE",
+      "blob": "14fac913ccf80234b1848540089a3bbcb6e5283d",
+      "rel": "references/scient/LICENSE",
+      "size": 1056
+    },
+    {
+      "repo": "liu-anan/scientific-color-skill",
+      "id": "scient",
+      "sha": "9ebd2a32682a15b1685bb37c4519b6f1117bd0d0",
+      "path": "scientific-color/SKILL.md",
+      "blob": "ab95c20b3db551d98ef891ca50ae92a6dd5dea42",
+      "rel": "references/scient/scientific-color/UPSTREAM.md",
+      "size": 7025
+    },
+    {
+      "repo": "liu-anan/scientific-color-skill",
+      "id": "scient",
+      "sha": "9ebd2a32682a15b1685bb37c4519b6f1117bd0d0",
+      "path": "scientific-color/references/palettes.md",
+      "blob": "acaafe5bb292220645fb1077a74510007903fc29",
+      "rel": "references/scient/scientific-color/references/palettes.md",
+      "size": 11213
+    }
+  ]
+}

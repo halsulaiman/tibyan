@@ -1,0 +1,351 @@
+{
+  "title": "Study habits",
+  "source": "Example data · four short exercises",
+  "intro": "Try Visual and English notes. Use Recall to answer each question before revealing the explanation.",
+  "views": [
+    {
+      "section": "Practice data",
+      "label": "Study time",
+      "ar": "قارن أطوال الأعمدة. يوم الجمعة له أطول عمود، وحتى لو اختلفت المذاكرة يومًا بيوم، محور القياس واحد.",
+      "recall": "Which session lasted the longest?",
+      "check": {
+        "options": [
+          "Monday",
+          "Friday",
+          "Tuesday"
+        ],
+        "answer": 1,
+        "why": "يوم الجمعة كان أطول جلسة، ومدتها 20 دقيقة."
+      },
+      "figure": {
+        "kind": "bars",
+        "items": [
+          {
+            "name": "Monday",
+            "value": 8
+          },
+          {
+            "name": "Tuesday",
+            "value": 12
+          },
+          {
+            "name": "Friday",
+            "value": 20
+          }
+        ],
+        "unit": " min",
+        "tip": "Read the scale in minutes. Friday was the longest session."
+      },
+      "spec": {
+        "type": "compare",
+        "theme": "light",
+        "accent": "#00766c",
+        "direction": "right",
+        "title": "Minutes by day",
+        "kicker": "Example 1",
+        "caption": "Read the scale in minutes. Friday was the longest session.",
+        "alt": "Minutes by day. Read the scale in minutes. Friday was the longest session.",
+        "columns": [
+          {
+            "title": "Monday",
+            "points": [
+              "8 minutes"
+            ]
+          },
+          {
+            "title": "Tuesday",
+            "points": [
+              "12 minutes"
+            ]
+          },
+          {
+            "title": "Friday",
+            "points": [
+              "20 minutes"
+            ]
+          }
+        ]
+      },
+      "layout": "figure",
+      "slideAr": "قارن أطوال الأعمدة."
+    },
+    {
+      "section": "Practice data",
+      "label": "Recall over time",
+      "ar": "المحور الأفقي يمثل أيام التدريب والرأسي يمثل عدد الإجابات الصحيحة. ما يعني ارتباط التحسّن بالزمن أن الوقت وحده هو السبب.",
+      "recall": "Which day produced 8 correct answers?",
+      "check": {
+        "options": [
+          "Day 1",
+          "Day 5",
+          "Day 3"
+        ],
+        "answer": 2,
+        "why": "النقطة فوق اليوم الثالث عند 8 إجابات صحيحة."
+      },
+      "figure": {
+        "kind": "line",
+        "points": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            5,
+            9
+          ]
+        ],
+        "x": "Day",
+        "y": "Correct answers",
+        "tip": "Practice data. The score fell on day 4 and reached its highest point on day 5."
+      },
+      "spec": {
+        "type": "flow",
+        "theme": "light",
+        "accent": "#00766c",
+        "direction": "right",
+        "title": "Correct answers out of ten",
+        "kicker": "Example 2",
+        "caption": "Practice data. The score fell on day 4 and reached its highest point on day 5.",
+        "alt": "Correct answers out of ten. Practice data. The score fell on day 4 and reached its highest point on day 5.",
+        "steps": [
+          {
+            "label": "Day 1",
+            "detail": "4 / 10"
+          },
+          {
+            "label": "Day 2",
+            "detail": "6 / 10"
+          },
+          {
+            "label": "Day 3",
+            "detail": "8 / 10"
+          },
+          {
+            "label": "Day 4",
+            "detail": "7 / 10"
+          },
+          {
+            "label": "Day 5",
+            "detail": "9 / 10"
+          }
+        ]
+      },
+      "layout": "focus",
+      "slideAr": "المحور الأفقي يمثل أيام التدريب والرأسي يمثل عدد الإجابات الصحيحة."
+    },
+    {
+      "section": "One-hour routine",
+      "label": "Time allocation",
+      "ar": "نقرأ مساحة كل جزء كنسبة من الساعة كاملة. القراءة أخذت نصف الوقت، والمراجعة ثلثه، والاختبار الذاتي سدسه.",
+      "recall": "What fraction went to review?",
+      "check": {
+        "options": [
+          "One third",
+          "One half",
+          "One quarter"
+        ],
+        "answer": 0,
+        "why": "المراجعة أخذت 20 دقيقة من أصل 60. تقسيم 20 على 60 يعطينا ثلثًا."
+      },
+      "figure": {
+        "kind": "shares",
+        "parts": [
+          {
+            "name": "Read",
+            "detail": "Learn new material",
+            "value": 30,
+            "icon": "book-open"
+          },
+          {
+            "name": "Review",
+            "detail": "Retrieve concepts",
+            "value": 20,
+            "icon": "rotate-cw"
+          },
+          {
+            "name": "Test",
+            "detail": "Check accuracy",
+            "value": 10,
+            "icon": "square-check"
+          }
+        ],
+        "unit": " min",
+        "tip": "30 + 20 + 10 = 60 minutes. The three sections cover a full hour."
+      },
+      "spec": {
+        "type": "flow",
+        "theme": "light",
+        "accent": "#00766c",
+        "direction": "right",
+        "title": "How did the hour split?",
+        "kicker": "Example 3",
+        "caption": "30 + 20 + 10 = 60 minutes. The three sections cover a full hour.",
+        "alt": "How did the hour split?. 30 + 20 + 10 = 60 minutes. The three sections cover a full hour.",
+        "steps": [
+          {
+            "label": "Read",
+            "detail": "30 minutes"
+          },
+          {
+            "label": "Review",
+            "detail": "20 minutes"
+          },
+          {
+            "label": "Test",
+            "detail": "10 minutes"
+          }
+        ]
+      },
+      "layout": "figure",
+      "slideAr": "نقرأ مساحة كل جزء كنسبة من الساعة كاملة."
+    },
+    {
+      "section": "One-hour routine",
+      "label": "Study routine",
+      "ar": "اقرأ الفكرة، ثم غطّ الشرح وحاول استرجاعها. ارجع للمصدر بعد المحاولة وحدّد الشيء اللي يحتاج مراجعة.",
+      "recall": "When should you try to retrieve an answer?",
+      "check": {
+        "options": [
+          "After checking",
+          "Before checking",
+          "Only when reading"
+        ],
+        "answer": 1,
+        "why": "استدعاء الإجابة من الذاكرة يتطلب محاولة قبل فتح الملاحظات."
+      },
+      "figure": {
+        "kind": "workflow",
+        "steps": [
+          [
+            "Read",
+            "book-open",
+            "Study a concept",
+            "Start with one definition."
+          ],
+          [
+            "Recall",
+            "brain-circuit",
+            "Try from memory",
+            "Cover the answer."
+          ],
+          [
+            "Check",
+            "square-check",
+            "Verify the answer",
+            "Compare with the source."
+          ]
+        ],
+        "loop": "Next practice set",
+        "tip": "Try to recall before looking at the solution."
+      },
+      "spec": {
+        "type": "flow",
+        "theme": "light",
+        "accent": "#00766c",
+        "direction": "right",
+        "title": "Build a practice loop",
+        "kicker": "Example 4",
+        "caption": "Try to recall before looking at the solution.",
+        "alt": "Build a practice loop. Try to recall before looking at the solution.",
+        "steps": [
+          {
+            "label": "Read",
+            "detail": "Study a concept"
+          },
+          {
+            "label": "Recall",
+            "detail": "Try from memory"
+          },
+          {
+            "label": "Check",
+            "detail": "Verify the answer"
+          }
+        ]
+      },
+      "slideAr": "اقرأ الفكرة، ثم غطّ الشرح وحاول استرجاعها.",
+      "mind": {
+        "label": "Study routine",
+        "children": [
+          {
+            "label": "Read",
+            "children": [
+              {
+                "label": "Study a concept"
+              }
+            ]
+          },
+          {
+            "label": "Recall",
+            "children": [
+              {
+                "label": "Try from memory"
+              }
+            ]
+          },
+          {
+            "label": "Check",
+            "children": [
+              {
+                "label": "Verify the answer"
+              }
+            ]
+          }
+        ]
+      },
+      "explainAs": "together",
+      "stepTitle": "Three study steps",
+      "guidance": {
+        "together": "تبيّن الخريطة هدف كل مرحلة، والدرجات ترتّب المراحل. اقرأ الفكرة واسترجعها من الذاكرة ثم تحقّق من إجابتك.",
+        "mind": "اربط كل مرحلة بهدفها. خصّص وقتًا للمحاولة من الذاكرة قبل مراجعة الإجابة.",
+        "infographic": "ابدأ بالقراءة، ثم أغلق الملاحظات وحاول الاسترجاع، وبعدها راجع الإجابة."
+      }
+    }
+  ],
+  "arTitle": "عادات المذاكرة",
+  "overview": true,
+  "shortTitle": "Study habits",
+  "illustrations": [
+    {
+      "view": 2,
+      "id": "donut-3d",
+      "style": "ocean",
+      "data": {
+        "title": "One hour of practice",
+        "subtitle": "Example data in minutes",
+        "totalLabel": "60 min",
+        "totalDesc": "Total",
+        "slices": [
+          {
+            "label": "Read",
+            "value": 30,
+            "desc": "Learn new material"
+          },
+          {
+            "label": "Review",
+            "value": 20,
+            "desc": "Retrieve concepts"
+          },
+          {
+            "label": "Test",
+            "value": 10,
+            "desc": "Check accuracy"
+          }
+        ]
+      }
+    }
+  ],
+  "explainAs": "auto"
+}

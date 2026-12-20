@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<!-- GitHub source licenses. The original modules are bundled with the tibyan skill.
+@@license@@
+-->
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src blob: data:; script-src 'unsafe-inline'; connect-src 'none'; font-src data:; base-uri 'none'; form-action 'none'">
+<title>@@title@@</title>
+<style>
+@@notebook@@
+@@paging@@
+:root{--hand:Georgia,'Times New Roman',serif;--body:system-ui,'Segoe UI',Arial,sans-serif;--paper:#f9f8f4;--grid:#ecebe5;--ink:#1f2a32;--accent:#126c60;--note:#fde38a;--note-ink:#332e23}
+main{max-width:1040px;padding:28px clamp(12px,4vw,42px) 48px;margin:auto}
+header,.controls,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid #a7b4ae;padding-bottom:15px;margin-bottom:16px}
+header b{display:flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.04em}
+.brand{color:#fff;background:var(--accent);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%}
+#source{font-size:13px;color:#535f62}
+h1{font-size:clamp(30px,5vw,49px);line-height:1.14;letter-spacing:-.035em}
+#intro{margin:10px 0 18px;max-width:75ch;font-size:16px;color:#39494e}
+#topicRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 12px}
+#topicRow label{color:var(--accent);font:700 13px var(--body);letter-spacing:.04em;text-transform:uppercase;margin-right:4px}
+#chapter{appearance:auto;min-width:0;max-width:100%;border-radius:8px;border:1px solid #adbbb6;color:#152f2a;padding:9px 12px;font:600 16px var(--body);height:44px;background:#fff;flex:1 1 220px;cursor:pointer}
+#topicRow button{height:44px;font-size:17px}
+nav{padding:6px 0 12px;background:none;border:none;max-width:100%;flex-wrap:wrap}
+button,.file{cursor:pointer;background:#fff;color:var(--ink);border:1px solid #bdc8c4;border-radius:7px;font:600 14px var(--body);padding:8px 13px;min-height:40px}
+button:hover,button:focus-visible,.file:hover{border-color:var(--accent);box-shadow:0 0 0 2px #126c6026}
+nav button{font:600 14px var(--body);padding:7px 16px;border-width:1px}
+button:disabled{opacity:.55;cursor:default}
+#practice{display:flex;justify-content:space-between;align-items:center;gap:16px;border:1px solid #d2c598;border-radius:9px;background:#fffae7;padding:10px 15px;margin:5px 0 12px}
+#practice p{font-weight:600;font-size:15px;line-height:1.5;margin:0}
+#blind{flex-shrink:0;color:#3f3419;background:#fffef6;border-color:#c6bb91;font-size:13px}
+@media(max-width:540px){#practice{flex-direction:column;align-items:flex-start;gap:8px}}
+figure{margin:0;background:#fbfaf7;border:1px solid #c7cec6;border-radius:12px;overflow:hidden;box-shadow:0 3px 1px #2b473914}
+#boardTools{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:12px 14px 0}
+#boardTitle{font-size:14px;font-weight:600;color:var(--accent);margin-right:auto}
+#boardTools button{font-size:13px}
+#scroll{overflow:auto;overscroll-behavior-x:contain}
+#picture{display:block;width:100%;height:auto}
+.controls{padding:11px 15px;background:white;border-top:1px solid var(--grid)}
+.controls>div,footer>div{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+#ar{display:flex;align-items:center;gap:9px;font:600 15px/1.6 Cairo,'Noto Sans Arabic',Arial,sans-serif}
+#ar input{width:19px;height:19px;accent-color:var(--accent)}
+#gloss{padding:14px 22px;background:#f0f7f4;color:#173f37;border-top:1px solid #d0e3da;white-space:pre-line;font:500 18px/1.95 Cairo,Arial,sans-serif}
+#gloss strong{display:block;font-weight:700;font-size:14px;color:var(--accent)}
+#gloss[hidden],[hidden]{display:none!important}
+#glossText{margin:0;unicode-bidi:plaintext}
+#color{cursor:pointer;width:28px;height:28px;border:0;background:none;padding:0}
+.tint{display:flex;gap:5px;align-items:center;font-size:13px;font-weight:600}
+footer{margin-top:15px}
+#save{background:var(--accent);color:white;border-color:var(--accent)}
+#editPanel{padding:16px;background:white;border-top:1px solid var(--grid)}
+#fields{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr))}
+#fields label{display:grid;gap:3px;font-size:13px;color:#34514e;font-weight:600}
+#fields textarea{font:16px/1.5 var(--body);width:100%;resize:vertical;min-height:44px;border:1px solid #b3c6be;border-radius:6px;padding:7px;color:var(--ink);background:white}
+#fields [lang="ar"]{font-family:Cairo,Arial,sans-serif}
+#fields .wide{grid-column:1/-1}
+#status{margin:5px 0;color:#854417;font-size:14px;min-height:22px}
+#hint{display:none;color:#526363;font-size:13px;margin:0 0 6px}
+@media(max-width:660px){#hint{display:block}#picture{min-width:620px}#scroll.fit #picture{min-width:0}header{gap:6px}main{padding-top:15px}#gloss{font-size:16px;padding:12px 14px}nav{gap:6px}nav button{font-size:13px;padding:6px 10px}.controls{padding:10px}.controls>div{width:100%}button{font-size:13px;padding:8px 10px}}
+@media print{body{background:white}main{padding:0}#boardTools,#blind,#topicRow,nav,.controls,footer,#editPanel,#hint,#status,header b{display:none!important}figure{box-shadow:none;break-inside:avoid}#picture{min-width:0;max-height:65vh;object-fit:contain}#scroll{overflow:visible}h1{font-size:24pt}#gloss{font-size:13pt}}
+#review{display:none}
+@media print{
+ body.allPages main{display:none!important}
+ body.allPages #review{display:block;color:#112f32}
+ #review article{break-after:page;page-break-inside:avoid;break-inside:avoid}
+ #review article:last-child{break-after:auto}
+ #review article>div{border-bottom:1px solid #85a19b;color:#0b665b;font-size:10pt;padding:6pt 0}
+ #review article img{width:100%;object-fit:contain;display:block;max-height:55vh;margin:8pt auto}
+ #review article p{margin:9pt 0;font-size:11pt}
+ #review article p[lang=ar]{border-top:1px solid #85a19b;padding-top:10pt;font:normal 13pt/1.8 Cairo,Arial,sans-serif}
+}
+body{background:#eff3f7;color:#142942;--accent:#00766c;--ink:#142942;--grid:#d9e4ea;--note:#142942;--note-ink:#fff}
+main{max-width:1150px;margin:0 auto;padding-top:18px}
+header{padding-bottom:12px;border-color:#cdd8e2;margin-bottom:10px}
+header b{font-weight:750;letter-spacing:.1em}.brand{background:#006F65}.wordmark{font-family:Cairo,Arial,sans-serif;font-size:18px;letter-spacing:normal;color:#006F65}
+h1{font-family:var(--body);font-size:clamp(22px,3.2vw,34px);letter-spacing:-.035em}
+#intro{font-size:14px;color:#53687a;margin:6px 0 11px;max-width:none}
+#top,.desk,.mode,#panel,#vary,#choices,.progress,.jump{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#top,.desk,.jump{justify-content:space-between}
+#find{font-size:14px;color:#16283e;border-radius:9px;border:1px solid #cbd5e0;height:40px;background:#fff;padding:5px 12px;max-width:100%}
+#results{margin:6px 0;display:grid;gap:4px;max-height:222px;overflow:auto}
+#results button{text-align:left}
+.progress{font-size:13px;font-weight:600;color:#455b72}
+progress{height:7px;width:104px;accent-color:var(--accent)}
+#topicRow{margin:8px 0 3px}
+#chapter{font-size:15px;max-width:490px;flex:1 1 232px}
+#topicRow button{font-size:14px;min-height:38px;height:auto}
+#strip{gap:5px;padding:5px 0;overflow:visible}
+#strip button{border:1px solid #c5d4de;background:white;border-radius:8px;color:var(--ink);font:600 14px var(--body);padding:7px 14px;transform:none}
+#strip button[aria-current=page]{color:white;background:#142942;border-color:#142942}
+#strip button[data-rated=yes]:after{content:" ✓";color:#00ab88}
+button,select{border-color:#c5d4de;font:600 14px var(--body);background:#fff;color:#17324c;border-radius:8px;cursor:pointer}
+#panel{border-bottom:1px solid #d4dfea;padding:9px 15px;justify-content:space-between;background:#f9fbfd}
+#panel button,#choices button,#fresh{min-height:34px;font-size:13px;padding:6px 10px}
+#panel button[aria-pressed=true],#choices button[aria-pressed=true]{background:#d8f1ec;color:#00605b;border-color:#70bcaf}
+#skin{padding:6px 9px;border:1px solid #c3d2df}
+#practice{padding:8px 14px;gap:12px;background:#fff9ec;border-color:#eddcb9;margin:8px 0}
+#practice p{font-weight:550;color:#493b2c;font-size:15px}
+#blind{background:#fff;color:#534331;border:1px solid #ccc0a6}
+#vary{padding:13px 19px;background:#f7fafc;border-block:1px solid var(--grid);justify-content:center;gap:12px}
+#varName{font-size:14px;font-weight:700}
+#range{flex:1 0 115px;max-width:395px;min-width:70px;accent-color:#00766c;cursor:pointer}
+#val{display:inline-block;font-weight:600;font-size:15px;min-width:88px;color:var(--accent);font-variant-numeric:tabular-nums}
+#explain{font-size:14px;color:#142942;text-align:center}
+figure{border-color:#cddbe6;background:white;box-shadow:0 4px 13px #1637510c}
+#gloss{background:#eaf6f2;color:#183e35;padding:12px 23px;font:500 18px/1.9 Cairo,Arial,sans-serif}
+#gloss strong{font-family:inherit;font-weight:700}
+#gloss p{font-family:inherit}#editPanel{border-top:1px solid #dce5ed}
+#progressNote{color:#415770;font-size:13px}
+#pager{color:#53687a;font-size:14px;font-variant-numeric:tabular-nums}
+#nextPage,#backPage{font-size:15px;min-width:42px}
+#forward,#master{background:var(--accent);color:white;border-color:var(--accent)}
+#hint{padding:8px 12px}
+.jump{margin:11px 0 6px}
+.jump button[aria-pressed=true]{box-shadow:0 0 0 2px #8dccc2}
+.controls label{white-space:nowrap}
+footer{border-top:1px solid #bdcfdb;padding-top:12px}
+#warn{font-size:13px;color:#556a7d;line-height:1.4}
+@media(max-width:680px){#panel{padding:8px;gap:5px}#strip button{font-size:12px;padding:6px 8px}#strip{gap:4px}#picture{min-width:680px}#vary{padding:10px}#vary button{font-size:13px}#intro{display:none}#gloss{font-size:16px;padding:11px 15px}#practice{flex-direction:row;align-items:center}#practice p{font-size:14px;flex:1}#topicRow label{display:none}#topicRow{gap:5px}#chapter{flex:1 1 170px;font-size:13px}#find{width:100%}#source{font-size:12px}.progress{font-size:12px}h1{margin-bottom:8px}#practice button{font-size:12px}#choices{gap:4px}#choices button{padding:6px 8px}}
+@media print{body{background:white}main{padding:0}#top input,#results,#panel,#vary,.progress,.jump,#warn,#intro,.desk,#find{display:none!important}#gloss{font-size:13pt}#picture{min-width:0}#top h1{font-size:19pt}}
+#testBox{background:white;border:1px solid #cbd9df;padding:15px;border-radius:10px;margin:10px 0}
+#responses,#pinBox{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#responses button{min-width:160px;flex:1;line-height:1.5}
+#responses button:disabled{opacity:1}
+#responses .right{background:#d8f1e6;border-color:#57a790;color:#135548}
+#responses .wrong{background:#fff0df;border-color:#df804a;color:#903817}
+#rationale{margin:12px 0 0;font:16px/1.9 Cairo,Arial,sans-serif;color:#133d34}
+#feedback{margin:8px 0 0;font-weight:650;font-size:14px}
+#score{white-space:nowrap}
+#pinBox{border-bottom:1px solid #dae1e9;padding:10px 14px;background:#fffbef}
+#pinBox input[type=text]{font:15px var(--body);border:1px solid #cccfcd;border-radius:6px;padding:8px;min-width:170px;flex:1}
+#pinBox small{font-size:13px;color:#425261}
+#pinBox input[type=color]{width:32px;height:34px;border:none}
+#picture.marking{touch-action:none;cursor:crosshair}
+#exportAR{display:flex;align-items:center;gap:5px;font-size:14px}
+#exportAR input{width:17px;height:17px;accent-color:var(--accent)}
+#reveal{margin-top:8px}
+@media print{#testBox,#pinBox,.progress,#blind,#reveal{display:none!important}}
+@@editorCSS@@
+@@cairoCSS@@
+@@extraCSS@@
+</style></head>
+<body><main>
+<header><b><span class="brand" aria-hidden="true"><svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 6a9 9 0 0 0-9 9V3" />
+  <circle cx="18" cy="6" r="3" />
+  <circle cx="6" cy="18" r="3" />
+</svg></span> TIBYAN <span lang="ar" dir="rtl" class="wordmark">تِبيان</span></b><span id="source"></span></header>
+<div id="top"><h1 id="heading">@@title@@</h1><button id="posters">Infographics</button><button id="course" title="Open the whole course and jump to a topic">Course map</button><input id="find" type="search" placeholder="Find a concept  ·  ابحث" aria-label="Search lessons" dir="auto"></div><div id="results" hidden></div><p id="intro"></p>
+<div id="topicRow" hidden><label for="chapter">Topic</label><select id="chapter"></select>
+<button id="prev" aria-label="Previous topic" title="Previous topic">←</button><button id="next" aria-label="Next topic" title="Next topic">→</button></div>
+<div class="desk"><nav id="strip" aria-label="Concepts"></nav><div class="progress"><label id="quizMode"><input id="exam" type="checkbox"> Quiz mode</label><span id="score"></span><button id="backPage" aria-label="Previous concept">‹</button><span id="pager"></span><button id="nextPage" aria-label="Next concept">›</button></div></div>
+<div id="practice"  hidden><p id="question"></p><button id="blind" aria-pressed="false">Recall</button></div>
+<section id="testBox" hidden><div id="responses"></div><div id="feedback" role="status"></div><p id="rationale" lang="ar" dir="rtl" hidden></p><button id="reveal" hidden>See diagram</button></section>
+<div id="answer">
+<div id="hint"><button id="zoom">Enlarge</button> &nbsp; Tap to enlarge, then scroll across the diagram.</div>
+<figure>
+<div id="panel"><div class="mode"><button id="visual">Visual</button><button id="notes">English notes</button><button id="sketch">Board</button></div>
+<div class="mode"><label for="skin">Style</label><select id="skin"><option value="sea">Marine</option><option value="plum">Iris</option><option value="paper">Print</option><option value="gold">Gold</option><option value="navy">Navy</option><option value="forest">Forest</option><option value="coral">Coral</option><option value="violet">Violet</option><option value="sky">Sky</option><option value="mono">Mono</option></select>
+<button id="pin" hidden>Annotate</button><button id="scene" hidden>Save .excalidraw</button></div></div>
+<div id="teachBar" role="group" aria-label="Explanation style">
+ <button id="teachAuto">Auto</button><button id="teachMind">Mind map</button><button id="teachInfo">Infographic</button><button id="teachBoth">Together</button><button id="teachLive">Diagram</button>
+ <span id="methodNote" lang="ar" dir="rtl"></span>
+</div>
+<div id="designBar"><div class="mode"><button id="showLayouts">Layouts</button><button id="structure">Branches</button><button class="primary" id="openDesign">Edit elements</button><span id="layoutInfo"></span></div><div class="mode"><button id="pickPages">Choose slides</button><button id="downloadOne" title="Current visual as one editable slide">Slide .pptx</button><button id="downloadAll">PowerPoint · All</button></div></div>
+<div id="pinBox"  hidden><input id="mark" type="text" maxlength="36" placeholder="Your note  ·  ملاحظتك" aria-label="Note" dir="auto"><input id="ink" type="color" title="Note color" value="#183f86"><button id="unmark">Clear note</button><button id="closePin">Done</button><small>Click or drag on the visual to place your note.</small></div>
+<div id="edgeAlert" lang="ar" dir="rtl" hidden>أنت تجرّب شبكة معدّلة. الشرح العام وسؤال المراجعة يخصّان الشبكة الأصلية. لاستعادتها اختر Connections ثم Restore all ثم Apply.</div>
+<div id="scroll" class="fit" tabindex="0" aria-label="Diagram"><img alt="" id="picture"></div>
+<div id="vary" hidden><span id="varName"></span><div id="choices"></div><input id="range" aria-label="Explore values" type="range" min="0" step="1"><output id="val"></output><button id="fresh">Original value</button><div id="explain" aria-live="polite"></div></div>
+<figcaption id="gloss" lang="ar" dir="rtl"><strong id="glossLabel">الشرح بالعربي</strong><p id="glossText"></p><details id="moreExplanation" hidden><summary>شرح المثال بالتفصيل</summary><p id="originalAR"></p></details></figcaption>
+<div class="controls">
+<label id="ar" lang="ar" dir="rtl"><input type="checkbox" id="showArabic" checked> الشرح العربي</label>
+<div><label class="tint" id="tint"><input type="color" value="#126c60" id="color">Accent</label>
+<button id="edit" aria-expanded="false" aria-controls="editPanel">Edit notes</button><button id="reset">Reset edits</button></div>
+</div>
+<div id="editPanel" hidden><p>Edits update the notes and Arabic explanation. Visual data and graded questions stay fixed.</p><section id="fields"></section></div>
+</figure></div>
+<div class="jump"><div class="progress"><progress id="bar" value="0" max="1"></progress><span id="progressNote"></span></div>
+<div class="mode"><button id="again">Review later</button><button id="master">Got it</button><button id="repeat">Revisit</button><button id="forward">Next →</button></div></div>
+<footer><div><button id="save">Save editable HTML</button><button id="json">Source JSON</button></div>
+<div><label id="exportAR"><input id="withAR" type="checkbox" checked>Include Arabic</label><button id="svg">Diagram SVG</button><button id="png">Diagram PNG</button><button id="print">Print view</button><button id="printAll">Print all / PDF</button></div></footer>
+<p id="warn">Save editable HTML to keep your progress and edits. Recall scores your first attempt. Choose Include Arabic before saving SVG or PNG.</p><div id="status" role="status"></div>
+</main><section id="review"></section>
+@@dialogs@@
+@@extraPanel@@
+<script id="engine">@@engine@@</script>
+<script type="application/json" id="material">@@materials@@</script>
+<script type="application/json" id="payload">@@lesson@@</script>
+<script>
+'use strict';
+const graphics=(()=>{
+@@browser@@
+return raw=>renderSvg(validateSpec(raw));
+})();
+const el=(id)=>document.getElementById(id), book=JSON.parse(el('payload').textContent);
+const initial=structuredClone(book), pages=book.views;
+const {scenes,colors}=JSON.parse(el('material').textContent);
+const notices=@@requiredLicenses@@;
+let index=0,current,valid=true;
+const states=pages.map((v,i)=>{const old=book.state?.[i],s=scenes[i];
+ return {mind:old?.mind,disabledEdges:old?.disabledEdges||[],layout:old?.layout||v.layout,designs:old?.designs||{},frame:s?.frames?.[old?.frame]?Number(old.frame):(s?.start||0),mode:old?.mode==='visual'&&(s||kit.layers(v).length<=6)?'visual':old?.mode==='notes'?'notes':old?.mode==='sketch'&&v.boardPreview?'sketch':s?'visual':v.boardPreview?'sketch':v.layout?'visual':'notes',rated:old?.rated||'',first:old?.first,latest:old?.latest,mark:old?.mark}
+});
+let skin=Object.hasOwn(colors,book.skin)?book.skin:'sea';
+for(const id of Object.keys(colors))if(![...el('skin').children].some(o=>o.value===id)){const o=document.createElement('option');o.value=id;o.textContent=id.replace('art-','').replaceAll('-',' ').replace(/^./,l=>l.toUpperCase());el('skin').append(o)}
+el('skin').value=skin;
+const state=()=>states[index], frameOf=i=>scenes[i]?.frames[states[i].frame];
+const xmlSafe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+const withPin=(svg,i)=>{
+ const p=states[i].mark;
+ if(!p?.text?.trim())return svg;
+ const c=/^#[a-f0-9]{6}$/i.test(p.col)?p.col:'#183f86';
+ const w=Math.min(570,[...p.text].length*13+35),x=Math.max(w/2+5,Math.min(995-w/2,Number(p.x)||500)),y=Math.max(26,Math.min(446,Number(p.y)||104));
+ const ar=/[\u0600-\u06ff]/.test(p.text);
+ const note='<g><rect x="'+(x-w/2)+'" y="'+(y-20)+'" width="'+w+'" height="40" rx="9" fill="#fffae5" stroke="'+c+'" stroke-width="2"/><text font-family="Cairo, Arial" x="'+x+'" y="'+(y+6)+'" font-size="18" text-anchor="middle" font-weight="700" direction="'+(ar?'rtl':'ltr')+'" fill="'+c+'">'+xmlSafe(p.text)+'</text></g>';
+ return svg.replace('</svg>',()=>(ar?'<style>'+kit.fontCSS+'</style>':'')+note+'</svg>')
+};
+function renderAt(i){
+ const mode=states[i].mode;
+ if(mode==='sketch')return pages[i].boardPreview;
+ if(mode==='notes')return graphics(pages[i].spec).svg;
+ return drawMode(i)
+}
+function progress(){
+ const attempts=states.filter(s=>s.first!==undefined).length,correct=states.reduce((a,s,j)=>a+Number(s.first!==undefined&&s.first===pages[j].check?.answer),0);
+ el('score').textContent=attempts?'First try   '+correct+' / '+attempts:'';
+ const count=states.filter(s=>s.rated==='yes').length,again=states.filter(s=>s.rated==='later').length;
+ el('bar').max=pages.length;el('bar').value=count;
+ el('progressNote').textContent=count+' / '+pages.length+' learned   ·   '+again+' to revisit';
+ el('master').setAttribute('aria-pressed',String(state().rated==='yes'));
+ el('again').setAttribute('aria-pressed',String(state().rated==='later'));
+ el('repeat').disabled=again===0||!valid;
+ [...el('strip').children].forEach((el,j)=>el.setAttribute('data-rated',states[j].rated));
+}
+const rate=r=>{state().rated=state().rated===r?'':r;progress()};
+el('master').onclick=()=>rate('yes');el('again').onclick=()=>rate('later');
+el('repeat').onclick=()=>{for(let j=1;j<=pages.length;j++){const k=(index+j)%pages.length;if(states[k].rated==='later'){openView(k);cover(true);break}}};
+el('find').oninput=()=>{
+ const q=el('find').value.toLowerCase().trim(),out=el('results');out.replaceChildren();out.hidden=!q;
+ if(!q)return;
+ pages.forEach((v,i)=>{
+ const hay=[v.label,v.section,v.ar,v.recall,JSON.stringify(v.spec)].join(' ').toLowerCase();
+ if(!hay.includes(q))return;
+ const b=document.createElement('button');b.textContent=(i+1)+' · '+v.spec.title;
+ b.onclick=()=>{if(!valid)return;el('find').value='';out.replaceChildren();out.hidden=true;openView(i)};out.append(b)
+ });
+ if(!out.children.length)out.textContent='No matches'
+};
+function setMode(m){
+ if(!valid)return;
+ state().mode=m;
+ if(m!=='notes')showEditor(false);
+ update()
+}
+function changeFrame(i){
+ if(!scenes[index]?.frames[i])return;
+ state().frame=Number(i);update();
+}
+function controls(){
+ const s=scenes[index],o=state(),visible=o.mode==='visual'&&(s||kit.layers(pages[index]).length<=6);
+ for(const id of ['visual','notes','sketch']){
+  el(id).hidden=id==='visual'?!s&&kit.layers(pages[index]).length>6:id==='sketch'?!pages[index].boardPreview:false;
+  el(id).setAttribute('aria-pressed',String(id===o.mode));
+  el(id).disabled=!valid;
+ }
+ designControls();
+ el('skin').disabled=!visible;
+ el('pin').hidden=!visible;
+ if(!visible)closePin();
+ el('withAR').disabled=!el('showArabic').checked;
+ el('tint').hidden=o.mode!=='notes';
+ el('scene').hidden=!pages[index].boardPreview;
+ el('vary').hidden=!visible||!s||!kit.live(activeLayout(index))||s.frames.length<=1;el('choices').replaceChildren();
+ if(!el('vary').hidden){
+  const long=s.frames.length>6;
+  el('range').hidden=!long;el('choices').hidden=long;el('val').hidden=!long;
+  el('varName').textContent=s.name;el('range').max=s.frames.length-1;el('range').value=o.frame;
+  el('range').setAttribute('aria-label',s.name);
+  el('val').textContent=s.labels[o.frame];
+  if(!long)s.labels.forEach((l,i)=>{const b=document.createElement('button');b.textContent=l;b.setAttribute('aria-pressed',String(i===o.frame));b.onclick=()=>changeFrame(i);el('choices').append(b)});
+  el('explain').textContent=state().disabledEdges?.length?kit.digestGraph(pages[index],s,state()).note:frameOf(index).insight||'';el('explain').hidden=!el('explain').textContent;
+ }
+ el('pager').textContent=(index+1)+' / '+pages.length;
+ el('backPage').disabled=!valid||index===0;
+ el('nextPage').disabled=el('forward').disabled=!valid||index===pages.length-1;
+ el('find').disabled=!valid;progress()
+}
+for(const mode of ['visual','notes','sketch'])el(mode).onclick=()=>setMode(mode);
+el('range').oninput=e=>changeFrame(e.target.value);
+el('fresh').onclick=()=>changeFrame(scenes[index]?.start||0);
+el('skin').onchange=e=>{skin=e.target.value;update()};
+el('backPage').onclick=()=>{if(index>0)openView(index-1)};
+el('nextPage').onclick=el('forward').onclick=()=>{if(index+1<pages.length)openView(index+1)};
+el('source').textContent=book.source||'';
+el('intro').textContent=book.intro||'';
+const fileStem=()=> 'tibyan-'+(index+1)+'-'+pages[index].spec.type;
+function message(s){el('status').textContent=s}
+function update(){
+ const view=pages[index];
+ try{
+  if((view.check&&!view.recall?.trim())||!view.ar?.trim()||!view.spec.alt?.trim())throw new Error('Keep the question, Arabic explanation and image description.');
+  const fig=graphics(view.spec);
+  current=renderAt(index);
+  el('picture').src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(current);
+  el('picture').alt=state().mode==='sketch'?view.board.alt:state().mode==='visual'?[view.spec.title,frameOf(index)?.insight,view.figure?.tip].filter(Boolean).join(' · '):view.spec.alt;
+  el('glossText').textContent=explainArabic41(index);
+  el('moreExplanation').hidden=el('glossText').textContent===view.ar;
+  el('originalAR').textContent=view.ar;
+  el('question').textContent=view.recall||'';
+  el('practice').hidden=!view.recall;
+  el('gloss').hidden=!el('showArabic').checked;
+  el('color').value=view.spec.accent||'#b4381b';
+  valid=true;message('');
+ }catch(e){valid=false;message('Check this field before saving. '+e.message)}
+ controls();el('chapter').disabled=!valid;
+ el('prev').disabled=!valid||el('chapter').selectedIndex===0;
+ el('next').disabled=!valid||el('chapter').selectedIndex===sections.length-1;
+ for(const id of ['save','json','png','svg','print','printAll'])el(id).disabled=!valid;
+ for(const [k,b] of [...el('strip').children].entries())b.disabled=!valid&&k!==index;
+}
+function editFields(){
+ const root=el('fields');root.replaceChildren();
+ function field(obj,key,name,ar=false){
+   const label=document.createElement('label'),input=document.createElement('textarea');
+   label.textContent=name;input.value=obj[key]||'';input.rows=ar?3:(input.value.length>38?2:1);
+   if(ar){input.lang='ar';input.dir='rtl';label.className='wide'}
+   input.addEventListener('input',()=>{obj[key]=input.value;update()});
+   label.append(input);root.append(label)
+ }
+ function walk(obj,name=''){
+  for(const key of Object.keys(obj)){
+   const x=obj[key],title=(name+' '+(Array.isArray(obj)?Number(key)+1:key)).trim();
+   if(x&&typeof x==='object')walk(x,title);
+   else if(typeof x==='string'&&(Array.isArray(obj)||['title','kicker','label','detail','caption','when','center','alt'].includes(key)))field(obj,key,title)
+  }
+ }
+ walk(pages[index].spec);if(!pages[index].check&&pages[index].recall)field(pages[index],'recall','Recall question');field(pages[index],'slideAr','شرح مختصر لشريحة البوربوينت',true);field(pages[index],'ar','الشرح العربي',true);
+ const guides=pages[index].guidance||{};for(const key of Object.keys(guides))field(guides,key,'الشرح حسب التصميم · '+key,true);
+}
+const sections=[...new Set(pages.map(p=>p.section||''))];
+el('topicRow').hidden=sections.length<=1;
+sections.forEach((s,i)=>{const opt=document.createElement('option');opt.textContent=String(i+1).padStart(2,'0')+'   /   '+s;opt.value=String(i);el('chapter').append(opt)});
+function go(i){if(sections[i]!==undefined)openView(pages.findIndex(p=>(p.section||'')===sections[i]))}
+el('chapter').onchange=e=>go(e.target.selectedIndex);
+el('prev').onclick=()=>go(el('chapter').selectedIndex-1);
+el('next').onclick=()=>go(el('chapter').selectedIndex+1);
+function closePin(){el('pinBox').hidden=true;el('picture').className=''}
+el('pin').onclick=()=>{
+ if(!el('pinBox').hidden){closePin();return}
+ el('pinBox').hidden=false;el('picture').className='marking';
+ el('mark').value=state().mark?.text||'';el('ink').value=state().mark?.col||'#183f86'
+};
+el('closePin').onclick=closePin;
+el('mark').oninput=el('ink').oninput=()=>{
+ state().mark={x:500,y:109,...state().mark,text:el('mark').value,col:el('ink').value};
+ update()
+};
+el('unmark').onclick=()=>{delete state().mark;el('mark').value='';update()};
+function point(e){
+ if(el('pinBox').hidden||!state().mark?.text)return;
+ const r=el('picture').getBoundingClientRect();
+ state().mark.x=Math.round(1000*(e.clientX-r.left)/r.width);
+ state().mark.y=Math.round(480*(e.clientY-r.top)/r.height);update()
+}
+el('picture').onpointerdown=e=>{if(!el('pinBox').hidden){e.preventDefault();e.target.setPointerCapture?.(e.pointerId);point(e)}};
+el('picture').onpointermove=e=>{if(e.buttons===1)point(e)};
+function quiz(on){
+ const view=pages[index],q=view.check;
+ el('responses').replaceChildren();
+ el('testBox').hidden=!(q&&on);
+ el('rationale').hidden=el('reveal').hidden=true;
+ el('feedback').textContent='';
+ if(!q||!on)return;
+ q.options.forEach((option,i)=>{
+  const b=document.createElement('button');b.textContent='ABCDE'[i]+'   '+option;
+  b.onclick=()=>{
+    const right=q.answer===i;
+    state().first??=i;state().latest=i;
+    state().rated=right?'yes':'later';
+    [...el('responses').children].forEach((btn,k)=>{btn.disabled=true;btn.className=k===q.answer?'right':i===k?'wrong':''});
+    el('feedback').textContent=right?'Correct.':'Review again. The answer is '+q.options[q.answer]+'.';
+    el('rationale').textContent=q.why;
+    el('rationale').hidden=!el('showArabic').checked;el('reveal').hidden=false;progress();
+  };el('responses').append(b)
+ })
+}
+el('reveal').onclick=()=>cover(false);
+el('quizMode').hidden=!pages.some(v=>v.recall);
+el('exam').onchange=()=>cover(el('exam').checked);
+function cover(v){
+ if(!pages[index].recall)v=false;
+ quiz(v);
+ el('answer').hidden=v;el('blind').textContent=v?'Show answer':'Recall';el('blind').setAttribute('aria-pressed',String(v));
+}
+el('blind').onclick=()=>cover(!el('answer').hidden);
+function openView(i){
+ index=i;el('moreExplanation').open=false;closePin();cover(!!el('exam').checked);
+ showEditor(false);
+ el('chapter').selectedIndex=sections.indexOf(pages[i].section||'');
+ let seq=0;
+ [...el('strip').children].forEach((b,j)=>{
+  b.hidden=pages[j].section!==pages[i].section;
+  if(!b.hidden)b.textContent=(++seq)+' · '+pages[j].label;
+  j===i?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')
+ });
+ el('scroll').scrollLeft=0;
+ update();editFields();
+}
+pages.forEach((p,i)=>{const b=document.createElement('button');b.textContent=(i+1)+' · '+p.label;b.onclick=()=>openView(i);el('strip').append(b)});
+el('withAR').checked=book.includeArabic!==false;el('showArabic').checked=book.arabic!==false;
+el('showArabic').onchange=update;
+el('color').oninput=e=>{pages[index].spec.accent=e.target.value;update()};
+
+el('scene').onclick=()=>download(fileStem()+'.excalidraw',new Blob([JSON.stringify(pages[index].board.scene,null,2)],{type:'application/json'}));
+function showEditor(show){
+ el('editPanel').hidden=!show;el('edit').textContent=show?'Done':'Edit notes';el('edit').setAttribute('aria-expanded',String(show))
+}
+el('edit').onclick=()=>{if(el('editPanel').hidden){setMode('notes');showEditor(true)}else showEditor(false)};
+el('reset').onclick=()=>{pages[index]=structuredClone(initial.views[index]);state().mind=structuredClone(initial.state?.[index]?.mind);state().disabledEdges=structuredClone(initial.state?.[index]?.disabledEdges||[]);state().layout=initial.state?.[index]?.layout||pages[index].layout;state().designs=structuredClone(initial.state?.[index]?.designs||{});openView(index)};
+el('zoom').onclick=()=>{const fit=el('scroll').classList.toggle('fit');el('zoom').textContent=fit?'Enlarge':'Fit to screen'};
+function download(name,blob){
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+function exportImage(){
+ if(!el('withAR').checked||!el('showArabic').checked)return current;
+ const box=current.match(/viewBox="([-.0-9]+) ([-.0-9]+) ([.0-9]+) ([.0-9]+)"/);
+ if(!box)return current;
+ const [left,top,w,h]=box.slice(1).map(Number),size=Math.max(16,w*.022);
+ const rows=[''],measure=document.createElement('canvas').getContext('2d');
+ measure.font=size+'px Cairo, Arial, sans-serif';
+ for(const part of (state().disabledEdges?.length?'يعرض هذا الرسم شبكة معدلة بعد فصل بعض الوصلات.':explainArabic41(index)).split(/\s+/)){
+  const t=(rows.at(-1)+' '+part).trim();
+  if(measure.measureText(t).width>w*.845)rows.push(part);else rows[rows.length-1]=t;
+ }
+ const footer=Math.ceil(size*(rows.length*1.85+1.6));
+ const bottom=top+h;
+ const lines=rows.map((l,j)=>'<text x="'+(left+w*.95)+'" y="'+(bottom+size*(1.8+j*1.85))+'" fill="#183e35" font-family="Cairo, Arial, sans-serif" font-size="'+size+'" direction="rtl" text-anchor="start" xml:lang="ar">'+xmlSafe(l)+'</text>').join('');
+ return current.replace(box[0],'viewBox="'+[left,top,w,h+footer].join(' ')+'"').replace(/height="[.0-9]+"/,'height="'+(h+footer)+'"').replace('</svg>',()=>'<style>'+kit.fontCSS+'</style><rect x="'+left+'" y="'+bottom+'" width="'+w+'" height="'+footer+'" fill="#eaf6f2"/>'+lines+'</svg>')
+}
+el('svg').onclick=()=>download(fileStem()+'.svg',new Blob([exportImage().replace('</svg>',()=>'<metadata>'+notices.replaceAll('&','&amp;').replaceAll('<','&lt;')+'</metadata></svg>')],{type:'image/svg+xml;charset=utf-8'}));
+el('png').onclick=async()=>{
+ try{
+ const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(exportImage());await img.decode();
+ const c=document.createElement('canvas');c.width=img.naturalWidth*2;c.height=img.naturalHeight*2;
+ c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+ const blob=await new Promise(ok=>c.toBlob(ok,'image/png'));if(!blob)throw Error('No image');
+ download(fileStem()+'.png',blob)
+ }catch{message('PNG export unavailable. Save the SVG instead.')}
+};
+function clearReview(){document.body.classList.remove('allPages');el('review').replaceChildren()}
+el('print').onclick=()=>{clearReview();cover(false);window.print()};
+el('printAll').onclick=async()=>{
+ el('printAll').disabled=true;
+ try{
+  clearReview();
+  const targets=[];
+  pages.forEach((v,k)=>{
+   const item=document.createElement('article');
+   const line=(tag,content)=>{const n=document.createElement(tag);n.textContent=content;item.append(n);return n};
+   line('div',[(k+1)+' / '+pages.length,book.title,v.section,v.label,v.spec.kicker].filter(Boolean).join('   ·   '));
+   const img=document.createElement('img');
+   img.alt=v.boardPreview?v.board.alt:v.spec.alt;
+   img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(renderAt(k));
+   item.append(img);targets.push(img.decode());
+   if(v.recall)line('p',v.recall);
+   if(v.check)line('p',v.check.options.map((q,j)=>'ABCDE'[j]+') '+q).join('     ·     '));
+   if(el('showArabic').checked){const nt=line('p',explainArabic41(k));nt.dir='rtl';nt.lang='ar'}
+   el('review').append(item)
+  });
+  await Promise.all(targets);
+  document.body.classList.add('allPages');window.print();
+ }catch(e){clearReview();message('Could not prepare all views. '+e.message)}
+ finally{el('printAll').disabled=!valid}
+};
+if(typeof window!=='undefined')window.addEventListener('afterprint',clearReview);
+
+function snapshot(){return {...book,selected:index,skin,state:states,includeArabic:el('withAR').checked,arabic:el('showArabic').checked}}
+el('json').onclick=()=>download('tibyan.json',new Blob([JSON.stringify(snapshot(),(k,v)=>k==='boardPreview'?undefined:v,2)],{type:'application/json'}));
+el('save').onclick=()=>{
+ const copy=document.documentElement.cloneNode(true);
+ copy.querySelector('#payload').textContent=JSON.stringify(snapshot()).replace(/</g,'\\u003c');
+ for(const id of ['postList','postPalette','postData','atlasPage','atlasList','mapPreview','branch','branchParent','connectPreview','edgeGrid','iconTray','samples','sortSlides','art','layer','glyph','fields','strip','chapter','glossText','originalAR','question','status','choices','results'])copy.querySelector('#'+id).replaceChildren();
+ copy.querySelector('#posterArt').removeAttribute('src');copy.querySelector('#picture').removeAttribute('src');
+ copy.querySelector('#review').replaceChildren();copy.querySelector('#results').hidden=true;copy.querySelector('#responses').replaceChildren();
+ copy.querySelector('body').classList.remove('allPages');
+ copy.querySelector('#editPanel').hidden=true;
+ copy.querySelector('#edit').textContent='Edit notes';copy.querySelector('#edit').setAttribute('aria-expanded','false');
+ download('tibyan-edited.html',new Blob(['<!doctype html>\n',copy.outerHTML],{type:'text/html;charset=utf-8'}))
+};
+@@editor@@
+@@extraJS@@
+openView(Number.isInteger(book.selected)&&pages[book.selected]?book.selected:0);
+</script></body></html>

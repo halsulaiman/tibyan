@@ -1,0 +1,11 @@
+# Keep the exact bytes checked by the release manifest, including all upstream files.
+* -text
+references/** linguist-vendored
+fonts/** linguist-vendored
+*.ttf binary
+*.woff binary
+*.png binary
+*.docx binary
+Tibyan-Guide.html linguist-generated
+INSTALL-MANIFEST.json linguist-generated
+docs/demo.html linguist-generated

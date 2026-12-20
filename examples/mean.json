@@ -1,0 +1,169 @@
+{
+  "title": "From sum to mean",
+  "arTitle": "من المجموع إلى المتوسط",
+  "source": "Worked example",
+  "intro": "A student adds 2, 4 and 9 and reports 15 as the mean. Follow the four steps to find the missing operation.",
+  "explainAs": "auto",
+  "views": [
+    {
+      "section": "Arithmetic",
+      "label": "Arithmetic mean",
+      "ar": "لو جمعت الأعداد الثلاثة بيطلع معك ١٥. هذا المجموع. عشان تحصل على المتوسط، اقسمه على عدد القيم، فتكون النتيجة ٥. جرّب تغيّر آخر قيمة من ٩ إلى ١٢ واحسب المتوسط من جديد.",
+      "slideAr": "المجموع ١٥، وعدد القيم ٣. نقسم المجموع على عدد القيم فنحصل على متوسط يساوي ٥.",
+      "guidance": {
+        "mind": "تتبّع فرع التصحيح. قسمنا على ٣ لأن عندنا ثلاث قيم، حتى لو تغيّرت إحداها.",
+        "infographic": "ابدأ بمحاولة الحل، ثم راجع المجموع وعدد القيم. بعد التصحيح جرّب المثال الثاني بنفسك.",
+        "together": "عند الخطوة الثالثة قسمنا المجموع ١٥ على عدد القيم فكان المتوسط ٥. لما غيّرنا ٩ إلى ١٢، ارتفع المتوسط إلى ٦."
+      },
+      "recall": "What is the mean of 3, 5 and 10?",
+      "check": {
+        "options": [
+          "18",
+          "6",
+          "5"
+        ],
+        "answer": 1,
+        "why": "مجموع القيم ١٨. نقسمه على ٣ لأن عندنا ثلاث قيم، فيكون المتوسط ٦."
+      },
+      "figure": {
+        "kind": "workflow",
+        "steps": [
+          [
+            "Recall",
+            "brain-circuit",
+            "Try from memory",
+            "What is the mean of 2, 4 and 9?"
+          ],
+          [
+            "Check",
+            "square-check",
+            "Check the sum",
+            "Adding gives the total. Count the values too."
+          ],
+          [
+            "Correct",
+            "pencil",
+            "Divide by the count",
+            "Divide 15 by the three values."
+          ],
+          [
+            "Retry",
+            "rotate-cw",
+            "Change one value",
+            "Find the mean of 2, 4 and 12 from scratch."
+          ]
+        ],
+        "loop": "Try another set",
+        "tip": "The sum is 15. Dividing by the three values gives a mean of 5."
+      },
+      "spec": {
+        "type": "cycle",
+        "theme": "light",
+        "accent": "#00766C",
+        "title": "How a sum becomes a mean",
+        "kicker": "Worked example",
+        "caption": "The sum is 15. Dividing by the three values gives a mean of 5.",
+        "alt": "A four-step correction loop. For 2, 4 and 9, the sum is 15 and the mean is 5. Replacing 9 with 12 raises the mean to 6.",
+        "center": "Mean",
+        "steps": [
+          {
+            "label": "Recall",
+            "detail": "Try from memory"
+          },
+          {
+            "label": "Check",
+            "detail": "Check the sum"
+          },
+          {
+            "label": "Correct",
+            "detail": "Divide by the count"
+          },
+          {
+            "label": "Retry",
+            "detail": "Change one value"
+          }
+        ]
+      },
+      "mind": {
+        "label": "Mean",
+        "children": [
+          {
+            "label": "Recall",
+            "children": [
+              {
+                "label": "Data: 2, 4, 9"
+              },
+              {
+                "label": "First guess: 15"
+              }
+            ]
+          },
+          {
+            "label": "Check",
+            "children": [
+              {
+                "label": "2 + 4 + 9 = 15"
+              },
+              {
+                "label": "Count = 3"
+              }
+            ]
+          },
+          {
+            "label": "Correct",
+            "children": [
+              {
+                "label": "Mean = sum ÷ count"
+              },
+              {
+                "label": "15 ÷ 3 = 5"
+              }
+            ]
+          },
+          {
+            "label": "Retry",
+            "children": [
+              {
+                "label": "Data: 2, 4, 12"
+              },
+              {
+                "label": "18 ÷ 3 = 6"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "illustrations": [
+    {
+      "view": 0,
+      "id": "cycle-3d",
+      "style": "ocean",
+      "data": {
+        "title": "How a sum becomes a mean",
+        "subtitle": "A worked example with three values",
+        "center": "Mean",
+        "centerDesc": "Sum ÷ count",
+        "nodes": [
+          {
+            "label": "Recall",
+            "desc": "First guess: 15"
+          },
+          {
+            "label": "Check",
+            "desc": "Count = 3"
+          },
+          {
+            "label": "Correct",
+            "desc": "15 ÷ 3 = 5"
+          },
+          {
+            "label": "Retry",
+            "desc": "18 ÷ 3 = 6"
+          }
+        ]
+      }
+    }
+  ]
+}

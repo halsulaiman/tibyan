@@ -1,0 +1,133 @@
+{
+  "title": "Mean, median and mode",
+  "source": "Descriptive statistics  /  Worked example",
+  "intro": "Five study sessions lasted 2, 2, 4, 7 and 10 minutes. What does a typical session look like?",
+  "views": [
+    {
+      "label": "Compare",
+      "ar": "عندك خمس جلسات مذاكرة. المتوسط الحسابي يوزّع مجموع الدقائق بالتساوي، فيطلع 5 دقائق. الوسيط هو القيمة اللي في المنتصف بعد الترتيب، وهي 4. والمنوال هو الأكثر تكرارًا، وهو دقيقتان.",
+      "spec": {
+        "type": "compare",
+        "theme": "light",
+        "accent": "#126c60",
+        "kicker": "Five observations · minutes",
+        "title": "Three ways to describe the same data",
+        "columns": [
+          {
+            "title": "Mean  ·  5",
+            "points": [
+              "Use every value.",
+              "Add the five durations.",
+              "25 ÷ 5 = 5 min"
+            ]
+          },
+          {
+            "title": "Median  ·  4",
+            "points": [
+              "Sort the values first.",
+              "Find the middle position.",
+              "The third value is 4 min."
+            ]
+          },
+          {
+            "title": "Mode  ·  2",
+            "points": [
+              "Count the occurrences.",
+              "Find the highest count.",
+              "2 min occurs twice."
+            ]
+          }
+        ],
+        "highlight": 1,
+        "caption": "All three answers are correct. Each measure answers a different question.",
+        "alt": "Mean is 5 minutes, median is 4 minutes and mode is 2 minutes."
+      }
+    },
+    {
+      "label": "Choose a measure",
+      "ar": "ركّز على صيغة السؤال. إذا طلب التوزيع بالتساوي، استخدم المتوسط الحسابي. إذا سأل عن القيمة اللي بالنص بعد الترتيب، استخدم الوسيط. وإذا سأل عن الأكثر تكرارًا، استخدم المنوال.",
+      "spec": {
+        "type": "graph",
+        "theme": "light",
+        "accent": "#5b4d9a",
+        "kicker": "Question cues",
+        "title": "Which measure fits the question?",
+        "direction": "down",
+        "nodes": [
+          {
+            "id": "root",
+            "label": "Typical duration",
+            "detail": "What do you need?",
+            "emphasis": true
+          },
+          {
+            "id": "avg",
+            "label": "Mean",
+            "detail": "Equal shares · 5 min"
+          },
+          {
+            "id": "mid",
+            "label": "Median",
+            "detail": "Middle rank · 4 min"
+          },
+          {
+            "id": "freq",
+            "label": "Mode",
+            "detail": "Most frequent · 2 min"
+          }
+        ],
+        "edges": [
+          {
+            "from": "root",
+            "to": "avg",
+            "label": "Share"
+          },
+          {
+            "from": "root",
+            "to": "mid",
+            "label": "Middle"
+          },
+          {
+            "from": "root",
+            "to": "freq",
+            "label": "Frequency"
+          }
+        ],
+        "caption": "Look for the clue in the question before calculating.",
+        "alt": "Equal shares suggests mean, middle rank suggests median and most frequent suggests mode."
+      }
+    },
+    {
+      "label": "Work it out",
+      "ar": "جرّب تحلّها بنفسك قبل ما تطالع الناتج. لو تغيّرت آخر جلسة من 10 إلى 20 دقيقة، يزيد المجموع 10 دقائق. اقسم الزيادة على عدد الجلسات، فيرتفع المتوسط من 5 إلى 7. يبقى الوسيط 4 والمنوال 2.",
+      "spec": {
+        "type": "flow",
+        "theme": "light",
+        "accent": "#a44b25",
+        "kicker": "Practice · one change",
+        "title": "What if the last session doubles?",
+        "steps": [
+          {
+            "label": "Start",
+            "detail": "2, 2, 4, 7, 10 min. Total = 25 min."
+          },
+          {
+            "label": "Change one",
+            "detail": "Replace 10 with 20. Total = 35 min."
+          },
+          {
+            "label": "Recalculate",
+            "detail": "35 ÷ 5 = 7 min. The mean rises by 2.",
+            "emphasis": true
+          },
+          {
+            "label": "Check",
+            "detail": "The middle is still 4. Only 2 repeats."
+          }
+        ],
+        "caption": "Changing the largest value shifts the mean here. The middle position and most frequent value stay the same.",
+        "alt": "Doubling the last session from 10 to 20 gives mean 7, median 4 and mode 2 minutes."
+      }
+    }
+  ]
+}

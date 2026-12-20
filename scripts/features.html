@@ -1,0 +1,26 @@
+<dialog id="atlasDlg" aria-label="Course map">
+ <div class="mbar"><strong>Course map</strong><span dir="rtl" lang="ar">اضغط اسم أي مفهوم للانتقال إلى شرحه</span><div class="mode"><button id="saveAtlas">SVG</button><button id="courseMD">Mind map .md</button><button id="atlasClose">Close</button></div></div>
+ <div class="mapScroll"><div id="atlasPage"></div></div><div id="atlasList"></div>
+</dialog>
+<dialog id="mapDlg" aria-label="Edit branches">
+ <div class="mbar"><strong>Edit branches</strong><select id="orientation"><option value="map">Balanced</option><option value="horizontal">Right</option><option value="down">Top down</option></select><div class="mode"><button id="branchMd">Markmap .md</button><button id="mapCancel">Cancel</button><button class="primary" id="mapApply">Apply</button></div></div>
+ <div class="mapScroll"><div id="mapPreview"></div></div>
+ <div class="addbar"><select id="branch" aria-label="Branch"></select><input id="branchName" dir="auto" maxlength="60" aria-label="Branch name"><button id="branchAdd">Add child</button><button id="branchFold">Collapse</button><button id="branchRemove">Delete</button><button id="mapUndo">Undo</button><button id="mapReset">Original</button></div>
+ <div class="addbar"><label>Move under <select id="branchParent"></select></label><button id="reparent">Move branch</button><span id="mapIssue" role="status"></span></div>
+ <p dir="rtl" lang="ar">اضغط الفرع لتعديله. يعيد المحرّر توزيع الفروع مع كل تغيير. احفظ نسخة HTML بعد التطبيق. تعديل البنية يعيد بناء الرسوم الثلاثة للخريطة ويلغي تنسيقها اليدوي السابق.</p>
+</dialog>
+<dialog id="connections" aria-label="XOR connections">
+ <div class="mbar"><strong>Connection lab · XOR</strong><button id="connectClose">Close</button></div>
+ <div class="mapScroll"><div id="connectPreview"></div></div>
+ <div id="edgeGrid" class="addbar"></div>
+ <div class="addbar"><button id="allEdges">Restore all</button><button class="primary" id="keepEdges">Apply to visual</button><span id="edgeResult"></span></div>
+ <p lang="ar" dir="rtl">أزل وصلة وراقب كيف يتغيّر مجموع الخرج. هذه تجربة على شبكة المحاضرة، ويظل سؤال الاختبار مبنيًا على الوصلات الأصلية. التطبيق يعيد رسم عناصر هذه الشبكة.</p>
+</dialog>
+<dialog id="postDlg" aria-label="Infographics">
+ <div class="mbar"><strong>Infographics</strong><select id="postList" aria-label="Infographic"></select><select id="postPalette" aria-label="Palette"></select><div class="mode"><button id="postNext">Next →</button><button id="postSave" class="primary">SVG</button><button id="postClose">Close</button></div></div>
+ <div id="posterFrame"><img alt="" id="posterArt"></div><p dir="rtl" id="postNote" lang="ar"></p>
+ <details id="postToggle"><summary>Edit infographic data</summary>
+ <textarea id="postData" spellcheck="false" rows="9" aria-label="Infographic data in JSON"></textarea>
+ <div class="addbar"><button id="postApply">Apply data</button><button id="postOriginal">Original</button><span id="postMsg" role="status"></span></div>
+ <p lang="ar" dir="rtl">تعديلات هذه اللوحة تخص نسخة الإنفوجرافيك فقط. لحفظها مع الدرس، طبّق التعديل ثم احفظ نسخة HTML. تصدير البوربوينت يستخدم التصميم المختار من قائمة Layouts.</p></details>
+</dialog>

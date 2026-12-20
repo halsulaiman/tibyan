@@ -1,0 +1,20 @@
+<dialog id="chooser" aria-label="Compare layouts">
+ <div class="mbar"><strong>Layouts</strong><span id="which"></span><button id="allLooks">All layouts .pptx</button><button id="dismiss">Close</button></div>
+ <p lang="ar" dir="rtl">اختر ترتيب الفكرة. التخطيطات التي تحمل علامة Live تتغيّر مع القيم. بقية التخطيطات تعرض ملخص الفكرة.</p>
+ <div id="samples"></div>
+</dialog>
+<dialog id="designer" aria-label="Edit individual elements">
+ <div class="mbar"><strong>Edit elements</strong><span id="docName"></span><div class="mode"><button id="undo">Undo</button><button id="redo">Redo</button><button id="cancelDesign">Cancel</button><button id="apply" class="primary">Apply</button></div></div>
+ <div class="addbar"><b>Insert</b><button id="newText">Text</button><button id="newCircle">Circle</button><button id="newBox">Box</button><button id="newArrow">Arrow</button><button id="newLine">Line</button><input id="iconFind" type="search" placeholder="Find an icon" aria-label="Search icons"><select id="glyph" aria-label="Icon"></select><button id="newIcon">Add icon</button><button id="restoreShape">Restore layout</button></div><div id="iconTray"></div>
+ <div class="canvasWrap"><div id="art" tabindex="0" aria-label="Diagram. Drag to move. Shift-click for multiple elements."></div></div>
+ <div class="addbar"><label>Layer <select id="layer"></select></label><input id="caption" type="text" dir="auto" maxlength="160" placeholder="Label or نص عربي" aria-label="Edit label">
+ <label>Fill <input type="color" id="paint"></label><label>Stroke <input type="color" id="edge"></label>
+ <label>Size <input type="number" min="8" max="100" id="fontsize"></label><label><input type="checkbox" id="bold"> Bold</label></div>
+ <div class="addbar"><button id="smaller">− Size</button><button id="bigger">+ Size</button><button id="leftward">Align left</button><button id="centered">Center X</button><button id="upward">Align top</button><button id="sendBack">Send back</button><button id="bringFront">Bring front</button><button id="duplicate">Duplicate</button><button id="erase">Delete</button><span id="selection"></span></div>
+ <p dir="rtl" lang="ar">اسحب العنصر، أو حرّكه بالأسهم. استخدم Shift لتحديد عدة عناصر. اسحب المربع الأزرق لتغيير الحجم. التعديل يخصّ هذه النسخة من الرسم ويترك حسابات المحاضرة كما هي. اضغط Apply ثم Save editable HTML للاحتفاظ به.</p>
+</dialog>
+<dialog id="deckPicker" aria-label="Select and arrange slides">
+ <div class="mbar"><strong>Choose slides</strong><div class="mode"><button id="checkAll">All</button><button id="checkNone">None</button><button id="checkSection">This topic</button><label><input type="checkbox" id="includeCover"> Cover</label><button id="backPick">Cancel</button><button id="picked" class="primary">Export</button></div></div>
+ <p dir="rtl" lang="ar">اختر الشرائح ورتّبها بالسحب أو بالأسهم. لا يتغيّر ترتيب دروسك. أرقام القائمة تعود لترتيب الدرس الأصلي.</p>
+ <div id="sortSlides"></div>
+</dialog>

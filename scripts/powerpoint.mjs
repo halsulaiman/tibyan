@@ -1,0 +1,13 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {studio,palettes} from './studio.mjs';
+import {createKit} from './runtime.mjs';
+const [input,output,...flags]=process.argv.slice(2);
+if(!input||!output?.endsWith('.pptx')||flags.some(s=>!/^--(en|slide=\d+)$/.test(s)))throw Error('node powerpoint.mjs lesson.json new-file.pptx [--slide=3] [--en]');
+const book=JSON.parse(readFileSync(input,'utf8'));
+if(!book.views?.length||book.views.length>60)throw Error('Use 1–60 views');
+const k=createKit(),scenes=book.views.map(studio),n=flags.find(t=>t.startsWith('--slide='));
+const only=n?Number(n.slice(8))-1:null;
+if(only!==null&&!book.views[only])throw Error('No such concept');
+k.planLesson(book,scenes,k.styleBook(palettes()));
+const bin=await k.exportPPT(book,scenes,k.styleBook(palettes()),only,!flags.includes('--en')&&book.includeArabic!==false&&book.arabic!==false);
+writeFileSync(output,bin,{flag:'wx'});console.log(output,bin.length,'bytes');

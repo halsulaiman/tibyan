@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Diagram</title>
+<script src="https://unpkg.com/@antv/x6@2.19.2/dist/index.js"></script>
+<script src="https://unpkg.com/@antv/x6-plugin-selection@2.2.2/dist/index.js"></script>
+<script src="https://unpkg.com/@antv/x6-plugin-history@2.2.4/dist/index.js"></script>
+<script src="https://unpkg.com/@antv/x6-plugin-snapline@2.1.7/dist/index.js"></script>
+<script src="https://unpkg.com/@antv/x6-plugin-export@2.1.6/dist/index.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dagre@0.8.5/dist/dagre.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f0f2f5;overflow:hidden;height:100vh;width:100vw}
+.toolbar{position:fixed;top:0;left:0;right:0;height:48px;background:#fff;border-bottom:1px solid #e8e8e8;display:flex;align-items:center;padding:0 12px;z-index:100;gap:6px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.toolbar .title{font-size:15px;font-weight:600;color:#1a1a1a;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toolbar button{padding:5px 10px;border:1px solid #d9d9d9;border-radius:6px;background:#fff;color:#555;font-size:12px;cursor:pointer;transition:all .15s;white-space:nowrap}
+.toolbar button:hover{border-color:#4096ff;color:#4096ff;background:#f0f5ff}
+.toolbar button:disabled{opacity:.4;cursor:not-allowed}
+.toolbar .sep{width:1px;height:24px;background:#e8e8e8;flex-shrink:0}
+.status{position:fixed;top:56px;right:16px;padding:4px 10px;border-radius:12px;font-size:11px;z-index:99;transition:all .3s}
+.status.connected{background:#f6ffed;color:#52c41a;border:1px solid #b7eb8f}
+.status.disconnected{background:#fff2f0;color:#ff4d4f;border:1px solid #ffccc7}
+#container{position:absolute;top:48px;left:0;right:0;bottom:0}
+.node-panel{position:fixed;top:56px;left:8px;background:#fff;border:1px solid #e8e8e8;border-radius:8px;padding:8px;z-index:99;box-shadow:0 2px 8px rgba(0,0,0,.08);display:flex;flex-direction:column;gap:4px;width:52px}
+.node-panel .panel-item{width:36px;height:36px;border:1px solid #e8e8e8;border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.node-panel .panel-item:hover{border-color:#4096ff;background:#f0f5ff}
+.node-panel .panel-item .shape-icon{width:24px;height:24px}
+.context-menu{display:none;position:fixed;background:#fff;border:1px solid #e8e8e8;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.12);z-index:200;min-width:150px;overflow:hidden;padding:4px 0}
+.context-menu.show{display:block}
+.context-menu button{display:block;width:100%;padding:8px 16px;border:none;background:none;text-align:left;font-size:12px;color:#555;cursor:pointer;white-space:nowrap}
+.context-menu button:hover{background:#f0f5ff;color:#4096ff}
+.context-menu .menu-sep{height:1px;background:#e8e8e8;margin:4px 0}
+.dropdown{position:relative;display:inline-block}
+.dropdown-menu{display:none;position:absolute;top:100%;right:0;margin-top:4px;background:#fff;border:1px solid #e8e8e8;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.1);z-index:200;min-width:140px;overflow:hidden}
+.dropdown-menu.show{display:block}
+.dropdown-menu button{display:block;width:100%;padding:8px 14px;border:none;background:none;text-align:left;font-size:12px;color:#555;cursor:pointer;white-space:nowrap}
+.dropdown-menu button:hover{background:#f0f5ff;color:#4096ff}
+.toast{position:fixed;bottom:60px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:6px 16px;border-radius:6px;font-size:12px;z-index:300;opacity:0;transition:opacity .3s}
+.toast.show{opacity:1}
+.zoom-indicator{position:fixed;bottom:16px;right:16px;background:#fff;border:1px solid #e8e8e8;border-radius:8px;padding:4px 10px;font-size:11px;color:#8c8c8c;z-index:99}
+.inline-editor-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.15);z-index:300;display:flex;align-items:center;justify-content:center}
+.inline-editor{background:#fff;border:1px solid #d9d9d9;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.15);padding:16px;min-width:280px;display:flex;flex-direction:column;gap:10px}
+.inline-editor label{font-size:13px;font-weight:500;color:#1a1a1a}
+.inline-editor input{padding:8px 12px;border:1px solid #d9d9d9;border-radius:6px;font-size:14px;outline:none;transition:border-color .2s}
+.inline-editor input:focus{border-color:#4096ff;box-shadow:0 0 0 2px rgba(64,150,255,.15)}
+.inline-editor .editor-btns{display:flex;gap:8px;justify-content:flex-end}
+.inline-editor .editor-btns button{padding:5px 14px;border-radius:6px;font-size:12px;cursor:pointer;border:1px solid #d9d9d9;background:#fff;color:#555;transition:all .15s}
+.inline-editor .editor-btns button.primary{background:#4096ff;color:#fff;border-color:#4096ff}
+.inline-editor .editor-btns button.primary:hover{background:#1677ff}
+.inline-editor .editor-btns button:hover{border-color:#4096ff}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <span class="title" id="diagramTitle">Interactive Diagram</span>
+  <div class="sep"></div>
+  <button id="btnUndo" onclick="doUndo()" disabled>↩ 撤销</button>
+  <button id="btnRedo" onclick="doRedo()" disabled>↪ 重做</button>
+  <div class="sep"></div>
+  <button onclick="zoomIn()">+ 放大</button>
+  <button onclick="zoomOut()">- 缩小</button>
+  <button onclick="resetView()">重置视图</button>
+  <button onclick="fitView()">适应画布</button>
+  <button onclick="autoLayout()">自动布局</button>
+  <div class="sep"></div>
+  <button onclick="exportPNG()">导出 PNG</button>
+  <button onclick="exportSVG()">导出 SVG</button>
+  <button onclick="exportJSON()">导出 JSON</button>
+  <div class="dropdown">
+    <button onclick="toggleDrawioMenu(event)">导出 Draw.io ▾</button>
+    <div class="dropdown-menu" id="drawioMenu">
+      <button onclick="drawioDownload()">下载文件</button>
+      <button onclick="drawioCopy()">复制 XML</button>
+    </div>
+  </div>
+</div>
+<div class="status disconnected" id="status">断开连接</div>
+<div class="node-panel" id="nodePanel">
+  <div class="panel-item" data-type="process" title="处理"><svg class="shape-icon" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3" fill="none" stroke="#4096ff" stroke-width="2"/></svg></div>
+  <div class="panel-item" data-type="decision" title="判断"><svg class="shape-icon" viewBox="0 0 24 24"><polygon points="12,2 22,12 12,22 2,12" fill="none" stroke="#faad14" stroke-width="2"/></svg></div>
+  <div class="panel-item" data-type="terminal" title="开始"><svg class="shape-icon" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="7" fill="none" stroke="#52c41a" stroke-width="2"/></svg></div>
+  <div class="panel-item" data-type="terminal-end" title="结束"><svg class="shape-icon" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="7" fill="none" stroke="#ff4d4f" stroke-width="2"/></svg></div>
+  <div class="panel-item" data-type="service" title="服务"><svg class="shape-icon" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="6" fill="none" stroke="#722ed1" stroke-width="2"/></svg></div>
+  <div class="panel-item" data-type="database" title="数据库"><svg class="shape-icon" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="9" ry="4" fill="none" stroke="#13c2c2" stroke-width="2"/><path d="M3 6v12c0 2.2 4 4 9 4s9-1.8 9-4V6" fill="none" stroke="#13c2c2" stroke-width="2"/></svg></div>
+  <div class="panel-item" data-type="success" title="成功"><svg class="shape-icon" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3" fill="none" stroke="#52c41a" stroke-width="2"/><polyline points="7,12 10,15 17,9" fill="none" stroke="#52c41a" stroke-width="2"/></svg></div>
+  <div class="panel-item" data-type="error" title="失败"><svg class="shape-icon" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3" fill="none" stroke="#ff4d4f" stroke-width="2"/><line x1="9" y1="9" x2="15" y2="15" stroke="#ff4d4f" stroke-width="2"/><line x1="15" y1="9" x2="9" y2="15" stroke="#ff4d4f" stroke-width="2"/></svg></div>
+  <div class="panel-item" data-type="container" title="容器"><svg class="shape-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="#f6f8fb" stroke="#8c8c8c" stroke-width="2" stroke-dasharray="3 2"/><path d="M3 9h18" stroke="#8c8c8c" stroke-width="2"/></svg></div>
+</div>
+<div class="context-menu" id="contextMenu">
+  <button onclick="cmEdit()">编辑标签</button>
+  <button onclick="cmDuplicate()">复制节点</button>
+  <div class="menu-sep"></div>
+  <button onclick="cmDelete()" style="color:#ff4d4f">删除</button>
+</div>
+<div class="context-menu" id="edgeContextMenu">
+  <button onclick="cmEdgeResetRoute()">重置为自动路由</button>
+  <div class="menu-sep"></div>
+  <button onclick="cmEdgeDelete()" style="color:#ff4d4f">删除</button>
+</div>
+<div id="container"></div>
+<div class="zoom-indicator" id="zoomIndicator">100%</div>
+
+<script>
+// ============================================================
+// State & Config
+// ============================================================
+const state = { direction: 'TB', hasGraphSnapshot: false, _isRestoring: false, _isApplyingCommand: false };
+let graph = null;
+let contextTarget = null;
+let clipboard = [];
+let graphSaveTimer = null;
+const PNG_EXPORT_DEFAULT_RATIO = Math.max(window.devicePixelRatio || 1, 2);
+const CONTAINER_DEFAULT_PADDING = 34;
+const CONTAINER_HEADER_HEIGHT = 30;
+
+const NODE_TYPES = {
+  'process':      { width: 120, height: 50, body: { fill: '#fff', stroke: '#4096ff', strokeWidth: 2, rx: 8, ry: 8 }, labelFill: '#1a1a1a' },
+  'decision':     { width: 130, height: 70, body: { fill: '#fff7e6', stroke: '#faad14', strokeWidth: 2, rx: 8, ry: 8 }, labelFill: '#1a1a1a' },
+  'terminal':     { width: 100, height: 50, body: { fill: '#52c41a', stroke: '#389e0d', strokeWidth: 0, rx: 25, ry: 25 }, labelFill: '#fff' },
+  'terminal-end': { width: 100, height: 50, body: { fill: '#ff4d4f', stroke: '#cf1322', strokeWidth: 0, rx: 25, ry: 25 }, labelFill: '#fff' },
+  'service':      { width: 120, height: 50, body: { fill: '#fff', stroke: '#722ed1', strokeWidth: 2, rx: 12, ry: 12 }, labelFill: '#1a1a1a' },
+  'database':     { width: 120, height: 50, body: { fill: '#fff', stroke: '#13c2c2', strokeWidth: 2, rx: 4, ry: 4 }, labelFill: '#1a1a1a' },
+  'success':      { width: 120, height: 50, body: { fill: '#fff', stroke: '#52c41a', strokeWidth: 2, rx: 8, ry: 8 }, labelFill: '#1a1a1a' },
+  'error':        { width: 120, height: 50, body: { fill: '#fff', stroke: '#ff4d4f', strokeWidth: 2, rx: 8, ry: 8 }, labelFill: '#1a1a1a' },
+  'container':    { width: 320, height: 220, body: { fill: '#f6f8fb', stroke: '#8c8c8c', strokeWidth: 2, rx: 10, ry: 10, strokeDasharray: '8 4' }, labelFill: '#42526e' },
+};
+
+const DEFAULT_LABELS = {
+  'process': '处理', 'decision': '判断?', 'terminal': '开始', 'terminal-end': '结束',
+  'service': '服务', 'database': '数据库', 'success': '成功', 'error': '失败',
+  'container': '容器',
+};
+
+function readNumber(value, fallback) {
+  const num = Number(value);
+  return Number.isFinite(num) ? num : fallback;
+}
+
+function parseChildren(value) {
+  return Array.isArray(value) ? value.map((id) => String(id)).filter(Boolean) : [];
+}
+
+function isContainerNode(node) {
+  return node?.getData?.()?.diagramType === 'container';
+}
+
+function getNodeIcon(value) {
+  return String(value || '').trim();
+}
+
+function getDisplayLabel(label, icon) {
+  const rawLabel = String(label ?? '');
+  const cleanIcon = getNodeIcon(icon);
+  return cleanIcon ? `${cleanIcon} ${rawLabel}`.trim() : rawLabel;
+}
+
+function getNodeRawLabel(node) {
+  const data = node.getData?.() || {};
+  if (data.rawLabel != null) return String(data.rawLabel);
+  const text = String(node.attr('label/text') || node.attr('text/text') || '');
+  const icon = getNodeIcon(data.icon);
+  return icon && text.startsWith(icon + ' ') ? text.slice(icon.length + 1) : text;
+}
+
+function setNodeLabel(node, rawLabel, icon = node.getData?.()?.icon) {
+  const cleanIcon = getNodeIcon(icon);
+  const nextLabel = String(rawLabel ?? '');
+  node.attr('label/text', getDisplayLabel(nextLabel, cleanIcon));
+  node.setData({ ...(node.getData() || {}), rawLabel: nextLabel, icon: cleanIcon });
+}
+
+function hasNodeStyleOptions(options = {}) {
+  return ['color', 'fill', 'stroke', 'textColor', 'labelColor', 'strokeWidth', 'strokeDasharray', 'dashed'].some((key) => options[key] != null);
+}
+
+function getNodeAppearance(type, options = {}) {
+  const t = NODE_TYPES[type] || NODE_TYPES['process'];
+  const body = { ...t.body };
+  const primaryColor = options.color;
+  const fillSource = options.fill || (body.strokeWidth === 0 ? primaryColor : null) || body.fill;
+  const strokeSource = options.stroke || (body.strokeWidth === 0 ? null : primaryColor) || body.stroke;
+  body.fill = normalizeDrawioColor(fillSource, body.fill);
+  body.stroke = normalizeDrawioColor(strokeSource, body.stroke);
+
+  if (options.strokeWidth != null) {
+    body.strokeWidth = Math.max(0, readNumber(options.strokeWidth, body.strokeWidth || 0));
+  }
+  if (options.strokeDasharray != null) body.strokeDasharray = String(options.strokeDasharray);
+  else if (options.dashed === true) body.strokeDasharray = '8 4';
+
+  return {
+    body,
+    labelFill: normalizeDrawioColor(options.textColor || options.labelColor, t.labelFill),
+  };
+}
+
+function applyNodeAppearance(node, type, options = {}) {
+  if (!hasNodeStyleOptions(options)) return;
+  const appearance = getNodeAppearance(type, options);
+  node.attr('body', { ...(node.attr('body') || {}), ...appearance.body });
+  node.attr('label/fill', appearance.labelFill);
+  if (type === 'database') {
+    node.attr('topBar/fill', appearance.body.stroke);
+    node.attr('topBar/stroke', appearance.body.stroke);
+  }
+}
+
+function getNodeStyleOptionsFromNode(node) {
+  return {
+    fill: node.attr('body/fill'),
+    stroke: node.attr('body/stroke'),
+    textColor: node.attr('label/fill'),
+    strokeWidth: node.attr('body/strokeWidth'),
+    strokeDasharray: node.attr('body/strokeDasharray'),
+  };
+}
+
+// ============================================================
+// Auto-fit node size based on label content
+// CJK chars ~14px wide, ASCII ~8px wide. Multi-line labels expand height.
+// ============================================================
+function calcNodeSize(label, type) {
+  const t = NODE_TYPES[type] || NODE_TYPES['process'];
+  const minW = t.width, minH = t.height;
+  const maxW = 260;
+  if (!label) return { width: minW, height: minH };
+
+  const lines = String(label).split('\n');
+  const widthOfLine = (line) => {
+    let w = 0;
+    for (const ch of line) {
+      // CJK / fullwidth punctuation ~14px, ASCII ~8px
+      const isCJK = /[　-〿一-鿿＀-￯]/.test(ch);
+      w += isCJK ? 14 : 8;
+    }
+    return w;
+  };
+  const longest = Math.max(...lines.map(widthOfLine));
+  // padding 32 horizontal, 22px line-height + 16 vertical padding
+  const w = Math.min(maxW, Math.max(minW, longest + 32));
+  const h = Math.max(minH, lines.length * 22 + 18);
+  return { width: w, height: h };
+}
+
+// ============================================================
+// Build node config for X6 addNode
+// ============================================================
+function buildNodeConfig(id, type, label, x, y, options = {}) {
+  const resolvedType = NODE_TYPES[type] ? type : 'process';
+  if (resolvedType === 'container') return buildContainerConfig(id, label, x, y, options);
+
+  const t = NODE_TYPES[resolvedType];
+  const icon = getNodeIcon(options.icon);
+  const displayLabel = getDisplayLabel(label, icon);
+  const appearance = getNodeAppearance(resolvedType, options);
+  let shape = 'rect';
+  if (resolvedType === 'decision') shape = 'polygon';
+  else if (resolvedType === 'terminal' || resolvedType === 'terminal-end') shape = 'ellipse';
+
+  const baseSize = calcNodeSize(label, resolvedType);
+  const sz = {
+    width: Math.max(40, readNumber(options.width, baseSize.width)),
+    height: Math.max(30, readNumber(options.height, baseSize.height)),
+  };
+
+  const config = {
+    id: id,
+    shape: shape,
+    x: x || 0,
+    y: y || 0,
+    width: sz.width,
+    height: sz.height,
+    label: displayLabel,
+    attrs: {
+      body: { ...appearance.body },
+      label: { text: displayLabel, fontSize: 13, fill: appearance.labelFill, textWrap: { width: sz.width - 20, height: sz.height - 12, ellipsis: false } },
+    },
+    ports: {
+      groups: {
+        top:    { position: 'top',    attrs: { circle: { r: 4, magnet: true, stroke: '#ccc', strokeWidth: 1, fill: '#fff' } } },
+        bottom: { position: 'bottom', attrs: { circle: { r: 4, magnet: true, stroke: '#ccc', strokeWidth: 1, fill: '#fff' } } },
+        left:   { position: 'left',   attrs: { circle: { r: 4, magnet: true, stroke: '#ccc', strokeWidth: 1, fill: '#fff' } } },
+        right:  { position: 'right',  attrs: { circle: { r: 4, magnet: true, stroke: '#ccc', strokeWidth: 1, fill: '#fff' } } },
+      },
+      items: [
+        { group: 'top', id: 'pt' },
+        { group: 'bottom', id: 'pb' },
+        { group: 'left', id: 'pl' },
+        { group: 'right', id: 'pr' },
+      ],
+    },
+    data: { diagramType: resolvedType, rawLabel: String(label || ''), icon: icon },
+  };
+  if (resolvedType === 'decision') {
+    config.attrs.body.refPoints = '0.5,0 1,0.5 0.5,1 0,0.5';
+  }
+  if (resolvedType === 'database') {
+    // Custom cylinder markup for database
+    config.shape = 'rect';
+    config.markup = [
+      { tagName: 'rect', selector: 'body' },
+      { tagName: 'rect', selector: 'topBar' },
+      { tagName: 'text', selector: 'label' },
+    ];
+    config.attrs.topBar = {
+      refWidth: '100%', height: 8, fill: appearance.body.stroke, stroke: appearance.body.stroke, rx: 4, ry: 4,
+    };
+    config.attrs.body.rx = 4;
+    config.attrs.body.ry = 4;
+  }
+  return config;
+}
+
+function buildContainerConfig(id, label, x, y, options = {}) {
+  const t = NODE_TYPES['container'];
+  const stroke = normalizeDrawioColor(options.color || options.stroke || t.body.stroke, t.body.stroke);
+  const fill = normalizeDrawioColor(options.fill || t.body.fill, t.body.fill);
+  const headerFill = normalizeDrawioColor(options.headerFill || '#eef4ff', '#eef4ff');
+  const width = Math.max(160, readNumber(options.width, t.width));
+  const height = Math.max(120, readNumber(options.height, t.height));
+  const padding = Math.max(8, readNumber(options.padding, CONTAINER_DEFAULT_PADDING));
+  const children = parseChildren(options.children);
+
+  return {
+    id: id,
+    shape: 'rect',
+    x: x || 0,
+    y: y || 0,
+    width: width,
+    height: height,
+    label: label || '',
+    markup: [
+      { tagName: 'rect', selector: 'body' },
+      { tagName: 'rect', selector: 'header' },
+      { tagName: 'text', selector: 'label' },
+    ],
+    attrs: {
+      body: { ...t.body, fill: fill, stroke: stroke },
+      header: { refWidth: '100%', height: CONTAINER_HEADER_HEIGHT, fill: headerFill, stroke: 'none', rx: t.body.rx, ry: t.body.ry },
+      label: { refX: 12, refY: 16, textAnchor: 'start', textVerticalAnchor: 'middle', fontSize: 13, fontWeight: 600, fill: t.labelFill },
+    },
+    data: { diagramType: 'container', children: children, padding: padding, headerFill: headerFill },
+    zIndex: 0,
+  };
+}
+
+// ============================================================
+// Init Graph
+// ============================================================
+function initGraph() {
+  const container = document.getElementById('container');
+  console.log('[diagram] initGraph, container size:', container.offsetWidth, container.offsetHeight);
+
+  graph = new X6.Graph({
+    container: container,
+    width: container.offsetWidth,
+    height: container.offsetHeight,
+    background: { color: '#f0f2f5' },
+    grid: { visible: true, type: 'dot', size: 15, args: { color: '#ddd' } },
+    panning: { enabled: true },
+    mousewheel: { enabled: true, zoomAtMousePosition: true, minScale: 0.2, maxScale: 3, factor: 1.02 },
+    connecting: {
+      router: { name: 'manhattan', args: { padding: 30, step: 15 } },
+      connector: { name: 'rounded', args: { radius: 8 } },
+      snap: { radius: 30 },
+      allowBlank: false,
+      allowLoop: false,
+      highlight: true,
+      createEdge() {
+        return graph.createEdge({
+          attrs: { line: { stroke: '#8c8c8c', strokeWidth: 2, targetMarker: { name: 'classic', size: 8 } } },
+        });
+      },
+      validateConnection({ sourceCell, targetCell }) {
+        return sourceCell !== targetCell;
+      },
+    },
+    highlighting: {
+      magnetAvailable: { name: 'stroke', args: { padding: 4, attrs: { strokeWidth: 2, stroke: '#47C769' } } },
+      magnetAdsorbed: { name: 'stroke', args: { padding: 4, attrs: { strokeWidth: 4, stroke: '#47C769' } } },
+    },
+  });
+
+  console.log('[diagram] graph created');
+
+  // Plugins
+  graph.use(new X6PluginSelection.Selection({ enabled: true, multiple: true, rubberband: true, modifiers: 'shift', showNodeSelectionBox: true, showEdgeSelectionBox: false }));
+  graph.use(new X6PluginHistory.History({ enabled: true }));
+  graph.use(new X6PluginSnapline.Snapline({ enabled: true }));
+  graph.use(new X6PluginExport.Export());
+  console.log('[diagram] plugins loaded');
+
+  // Port hover effect
+  graph.on('node:mouseenter', ({ node }) => {
+    const ports = node.getPorts();
+    ports.forEach(p => { node.setPortProp(p.id, 'attrs/circle/stroke', '#4096ff'); node.setPortProp(p.id, 'attrs/circle/r', 5); });
+  });
+  graph.on('node:mouseleave', ({ node }) => {
+    const ports = node.getPorts();
+    ports.forEach(p => { node.setPortProp(p.id, 'attrs/circle/stroke', '#ccc'); node.setPortProp(p.id, 'attrs/circle/r', 4); });
+  });
+
+  // Edge tools: segments (axis-constrained drag like draw.io) + arrowheads
+  function _getEdgeTools(edge) {
+    // Use segments tool for manual-routed edges, vertices for auto-routed
+    const isManual = edge._manualRoute;
+    const tools = [
+      { name: 'source-arrowhead', args: { attrs: { d: 'M 0 -5 L 10 0 L 0 5 Z', fill: '#4096ff', stroke: '#fff', strokeWidth: 1, cursor: 'move' } } },
+      { name: 'target-arrowhead', args: { attrs: { d: 'M 0 -5 L 10 0 L 0 5 Z', fill: '#4096ff', stroke: '#fff', strokeWidth: 1, cursor: 'move' } } },
+    ];
+    if (isManual) {
+      tools.unshift({ name: 'segments', args: {
+        attrs: { width: 16, height: 6, x: -8, y: -3, rx: 3, fill: '#4096ff', stroke: '#fff', strokeWidth: 1, cursor: 'move' },
+        threshold: 20, snapRadius: 10, removeRedundancies: true, stopPropagation: true,
+      }});
+    } else {
+      tools.unshift({ name: 'vertices', args: {
+        attrs: { r: 5, fill: '#4096ff', stroke: '#fff', strokeWidth: 2, cursor: 'move' },
+        addable: true, removable: true, stopPropagation: true,
+      }});
+    }
+    return tools;
+  }
+  graph.on('edge:mouseenter', ({ edge }) => { if (!edge.hasTools()) edge.addTools(_getEdgeTools(edge)); });
+  graph.on('edge:mouseleave', ({ edge }) => { if (!graph.isSelected(edge)) edge.removeTools(); });
+
+  // When user adds first vertex, bake manhattan path and switch to orth router
+  graph.on('edge:change:vertices', ({ edge }) => {
+    if (edge._manualRoute) return;
+    const verts = edge.getVertices();
+    if (verts && verts.length > 0) {
+      edge._manualRoute = true;
+      edge.setRouter('orth');
+      edge.setConnector('rounded', { radius: 8 });
+      // Refresh tools to switch from vertices to segments
+      edge.removeTools();
+      edge.addTools(_getEdgeTools(edge));
+      scheduleGraphSave('edge-route');
+    }
+  });
+  graph.on('edge:connected', () => scheduleGraphSave('edge-connected'));
+  graph.on('edge:change:source', () => scheduleGraphSave('edge-source'));
+  graph.on('edge:change:target', () => scheduleGraphSave('edge-target'));
+
+  // Edge click to select + highlight
+  graph.on('edge:click', ({ edge }) => { graph.cleanSelection(); graph.select(edge); });
+  graph.on('edge:selected', ({ edge }) => {
+    edge._origStroke = edge.attr('line/stroke');
+    edge._origWidth = edge.attr('line/strokeWidth');
+    edge.attr('line/strokeWidth', 3);
+    if (!edge.hasTools()) edge.addTools(_getEdgeTools(edge));
+  });
+  graph.on('edge:unselected', ({ edge }) => {
+    edge.attr('line/strokeWidth', edge._origWidth || 2);
+    edge.removeTools();
+  });
+
+  // Double-click edit node
+  graph.on('node:dblclick', ({ node }) => {
+    const text = getNodeRawLabel(node);
+    showInlineEditor('编辑节点标签', text, (newText) => {
+      setNodeLabel(node, newText);
+      scheduleGraphSave('node-label');
+    });
+  });
+
+  // Double-click edit edge
+  graph.on('edge:dblclick', ({ edge }) => {
+    const labels = edge.getLabels();
+    const text = labels.length > 0 ? (labels[0].attrs?.label?.text || '') : '';
+    showInlineEditor('编辑连线标签', text, (newText) => {
+      if (labels.length > 0) edge.setLabelAt(0, { attrs: { label: { text: newText } } });
+      else edge.appendLabel({ attrs: { label: { text: newText } } });
+      scheduleGraphSave('edge-label');
+    });
+  });
+
+  // Right-click context menu — nodes
+  graph.on('node:contextmenu', ({ node, e }) => {
+    e.preventDefault();
+    contextTarget = node;
+    hideEdgeContextMenu();
+    showContextMenu(e.clientX, e.clientY);
+  });
+  // Right-click context menu — edges
+  graph.on('edge:contextmenu', ({ edge, e }) => {
+    e.preventDefault();
+    contextEdge = edge;
+    hideContextMenu();
+    showEdgeContextMenu(e.clientX, e.clientY);
+  });
+  graph.on('blank:click', () => { hideContextMenu(); hideEdgeContextMenu(); });
+  graph.on('blank:contextmenu', ({ e }) => { e.preventDefault(); hideContextMenu(); hideEdgeContextMenu(); });
+
+  // Keyboard shortcuts (native, since bindKey requires keyboard plugin)
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    const mod = e.ctrlKey || e.metaKey;
+    if (e.key === 'Delete' || e.key === 'Backspace') { deleteSelected(); e.preventDefault(); }
+    else if (mod && e.key === 'z' && !e.shiftKey) { doUndo(); e.preventDefault(); }
+    else if (mod && e.key === 'z' && e.shiftKey) { doRedo(); e.preventDefault(); }
+    else if (mod && e.key === 'y') { doRedo(); e.preventDefault(); }
+    else if (mod && e.key === 'a') { graph.select(graph.getCells()); e.preventDefault(); }
+  });
+
+  // Save positions after user drags nodes
+  let _dragSaveTimer = null;
+  graph.on('node:moved', () => {
+    clearTimeout(_dragSaveTimer);
+    _dragSaveTimer = setTimeout(() => scheduleGraphSave('node-moved'), 500);
+  });
+
+  // Undo/redo button state
+  graph.on('history:change', updateUndoRedo);
+
+  // Zoom indicator
+  graph.on('scale', () => {
+    document.getElementById('zoomIndicator').textContent = Math.round(graph.zoom() * 100) + '%';
+  });
+
+  // Resize
+  window.addEventListener('resize', () => { graph.resize(container.offsetWidth, container.offsetHeight); });
+
+  console.log('[diagram] event bindigs done');
+}
+
+function deleteSelected() {
+  const cells = graph.getSelectedCells();
+  if (cells.length > 0) {
+    graph.removeCells(cells);
+    scheduleGraphSave('selection-delete');
+  }
+}
+
+// ============================================================
+// Undo / Redo
+// ============================================================
+function doUndo() { if (graph && graph.canUndo()) graph.undo(); }
+function doRedo() { if (graph && graph.canRedo()) graph.redo(); }
+function updateUndoRedo() {
+  document.getElementById('btnUndo').disabled = !graph.canUndo();
+  document.getElementById('btnRedo').disabled = !graph.canRedo();
+}
+
+// ============================================================
+// Zoom
+// ============================================================
+function zoomIn() { graph.zoom(0.15); }
+function zoomOut() { graph.zoom(-0.15); }
+function resetView() { graph.zoomTo(1); graph.centerContent(); }
+function fitView() { if (graph.getNodes().length > 0) graph.zoomToFit({ padding: 60, maxScale: 1.5 }); }
+
+// ============================================================
+// Auto layout with dagre
+// ============================================================
+function autoLayout(options = {}) {
+  const persist = options.persist || (state._isRestoring ? 'none' : (state._isApplyingCommand ? 'positions' : 'snapshot'));
+  const nodes = graph.getNodes().filter(n => !isContainerNode(n));
+  const edges = graph.getEdges();
+  if (nodes.length === 0) {
+    syncContainers();
+    if (persist === 'snapshot') scheduleGraphSave('layout');
+    return;
+  }
+  console.log('[diagram] autoLayout:', nodes.length, 'nodes,', edges.length, 'edges');
+  const g = new dagre.graphlib.Graph();
+  g.setGraph({ rankdir: state.direction || 'TB', nodesep: 100, ranksep: 90, marginx: 60, marginy: 60, align: 'DL' });
+  g.setDefaultEdgeLabel(() => ({}));
+  nodes.forEach(n => {
+    const size = n.getSize();
+    g.setNode(n.id, { width: size.width, height: size.height });
+  });
+  edges.forEach(e => {
+    const src = e.getSourceCellId();
+    const tgt = e.getTargetCellId();
+    const srcNode = graph.getCellById(src);
+    const tgtNode = graph.getCellById(tgt);
+    if (src && tgt && !isContainerNode(srcNode) && !isContainerNode(tgtNode)) g.setEdge(src, tgt);
+  });
+  dagre.layout(g);
+  const isVertical = (state.direction || 'TB') === 'TB' || state.direction === 'BT';
+
+  // Post-layout: move decision branch targets to the SAME rank as their decision parent
+  // This makes "格式正确? → 否 → 格式错误提示" appear at the same horizontal level
+  const branchNodes = new Set();
+  nodes.forEach(n => {
+    if (n.getData()?.diagramType !== 'decision') return;
+    const outEdges = graph.getOutgoingEdges(n) || [];
+    if (outEdges.length < 2) return;
+    const decPos = g.node(n.id);
+    if (!decPos) return;
+    // First outgoing edge = main flow (stays at dagre position), rest = branches
+    for (let i = 1; i < outEdges.length; i++) {
+      const tgtId = outEdges[i].getTargetCellId();
+      const tgtPos = g.node(tgtId);
+      if (!tgtPos) continue;
+      if (isVertical) {
+        tgtPos.y = decPos.y; // Same Y = same horizontal level
+        // Push to the right of the decision, with gap
+        if (tgtPos.x <= decPos.x) tgtPos.x = decPos.x + decPos.width + 120;
+      } else {
+        tgtPos.x = decPos.x;
+        if (tgtPos.y <= decPos.y) tgtPos.y = decPos.y + decPos.height + 120;
+      }
+      branchNodes.add(tgtId);
+    }
+  });
+
+  graph.startBatch('layout');
+  nodes.forEach(n => {
+    const pos = g.node(n.id);
+    if (pos) n.position(pos.x - pos.width / 2, pos.y - pos.height / 2);
+  });
+
+  syncContainers();
+  assignEdgePorts();
+
+  graph.stopBatch('layout');
+  setTimeout(() => fitView(), 100);
+  if (persist === 'positions') saveNodePositions();
+  else if (persist === 'snapshot') scheduleGraphSave('layout');
+}
+
+function assignEdgePorts() {
+  const edges = graph.getEdges();
+  const isVert = (state.direction || 'TB') === 'TB' || state.direction === 'BT';
+  // Step 1: Assign ports based on relative node positions
+  edges.forEach(e => {
+    const srcNode = graph.getCellById(e.getSourceCellId());
+    const tgtNode = graph.getCellById(e.getTargetCellId());
+    if (!srcNode || !tgtNode) return;
+    if (isContainerNode(srcNode) || isContainerNode(tgtNode)) return;
+    const sp = srcNode.getPosition(), ss = srcNode.getSize();
+    const tp = tgtNode.getPosition(), ts = tgtNode.getSize();
+    const scx = sp.x + ss.width / 2, scy = sp.y + ss.height / 2;
+    const tcx = tp.x + ts.width / 2, tcy = tp.y + ts.height / 2;
+    const dx = tcx - scx, dy = tcy - scy;
+    let srcPort, tgtPort;
+    const absDx = Math.abs(dx), absDy = Math.abs(dy);
+    const isBackEdge = isVert ? (dy < -30) : (dx < -30);
+    if (isBackEdge) {
+      if (isVert) { srcPort = 'pt'; tgtPort = dx > 0 ? 'pl' : 'pr'; }
+      else { srcPort = 'pl'; tgtPort = dy > 0 ? 'pt' : 'pb'; }
+    } else if (absDy < 20 && absDx > 30) {
+      srcPort = dx > 0 ? 'pr' : 'pl'; tgtPort = dx > 0 ? 'pl' : 'pr';
+    } else if (absDx < 20 && absDy > 30) {
+      srcPort = dy > 0 ? 'pb' : 'pt'; tgtPort = dy > 0 ? 'pt' : 'pb';
+    } else if (absDy > absDx) {
+      srcPort = dy > 0 ? 'pb' : 'pt'; tgtPort = dy > 0 ? 'pt' : 'pb';
+    } else {
+      srcPort = dx > 0 ? 'pr' : 'pl'; tgtPort = dx > 0 ? 'pl' : 'pr';
+    }
+    e.prop('source/port', srcPort);
+    e.prop('target/port', tgtPort);
+  });
+  // Step 2: Fix in/out conflicts — outgoing edge must not share port with incoming edge
+  const altPorts = { pb: 'pr', pt: 'pl', pl: 'pb', pr: 'pt' };
+  const nodePortUsage = {};
+  edges.forEach(e => {
+    const sId = e.getSourceCellId(), sPort = e.getSourcePortId();
+    const tId = e.getTargetCellId(), tPort = e.getTargetPortId();
+    if (sId && sPort) {
+      const u = (nodePortUsage[sId] = nodePortUsage[sId] || {});
+      (u[sPort] = u[sPort] || { in: false, out: false }).out = true;
+    }
+    if (tId && tPort) {
+      const u = (nodePortUsage[tId] = nodePortUsage[tId] || {});
+      (u[tPort] = u[tPort] || { in: false, out: false }).in = true;
+    }
+  });
+  edges.forEach(e => {
+    const sId = e.getSourceCellId(), sPort = e.getSourcePortId();
+    if (!sId || !sPort) return;
+    const usage = nodePortUsage[sId]?.[sPort];
+    if (usage && usage.in && usage.out) {
+      const alt = altPorts[sPort];
+      if (alt) e.prop('source/port', alt);
+    }
+  });
+}
+
+function syncContainers() {
+  const containers = graph.getNodes().filter(isContainerNode);
+  containers.forEach(container => {
+    const data = container.getData() || {};
+    const children = parseChildren(data.children);
+    if (children.length > 0) {
+      const childNodes = children
+        .map(id => graph.getCellById(id))
+        .filter(node => node && node.isNode?.() && !isContainerNode(node));
+      if (childNodes.length > 0) {
+        const padding = Math.max(8, readNumber(data.padding, CONTAINER_DEFAULT_PADDING));
+        let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+        childNodes.forEach(node => {
+          const pos = node.getPosition();
+          const size = node.getSize();
+          minX = Math.min(minX, pos.x);
+          minY = Math.min(minY, pos.y);
+          maxX = Math.max(maxX, pos.x + size.width);
+          maxY = Math.max(maxY, pos.y + size.height);
+        });
+        const nextX = Math.round(minX - padding);
+        const nextY = Math.round(minY - padding - CONTAINER_HEADER_HEIGHT);
+        const nextWidth = Math.round(maxX - minX + padding * 2);
+        const nextHeight = Math.round(maxY - minY + padding * 2 + CONTAINER_HEADER_HEIGHT);
+        container.position(nextX, nextY);
+        container.resize(nextWidth, nextHeight);
+      }
+    }
+    container.toBack();
+  });
+}
+
+function restoreGraphRuntimeState() {
+  graph.getNodes().forEach(node => {
+    if (isContainerNode(node)) node.toBack();
+  });
+  graph.getEdges().forEach(edge => {
+    const vertices = edge.getVertices();
+    const router = edge.getRouter();
+    const routerName = typeof router === 'string' ? router : router?.name;
+    if ((vertices && vertices.length > 0) || routerName === 'orth') {
+      edge._manualRoute = true;
+    }
+  });
+}
+
+function saveNodePositions() {
+  if (!_sseSession) return;
+  const positions = {};
+  graph.getNodes().forEach(n => {
+    const pos = n.getPosition();
+    positions[n.id] = { x: Math.round(pos.x), y: Math.round(pos.y) };
+  });
+  fetch('/save-positions?s=' + _sseSession, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(positions),
+  }).catch(() => {});
+}
+
+function scheduleGraphSave(reason = 'edit') {
+  if (!_sseSession || state._isRestoring || state._isApplyingCommand) return;
+  clearTimeout(graphSaveTimer);
+  graphSaveTimer = setTimeout(() => saveGraphSnapshot(reason), 500);
+}
+
+function saveGraphSnapshot(reason = 'edit') {
+  if (!_sseSession || !graph) return;
+  state.hasGraphSnapshot = true;
+  const payload = {
+    title: document.getElementById('diagramTitle')?.textContent || '',
+    direction: state.direction || 'TB',
+    reason,
+    graph: graph.toJSON(),
+  };
+  fetch('/save-graph?s=' + _sseSession, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  }).catch(err => console.error('[diagram] save-graph failed:', err));
+}
+
+// ============================================================
+// Node panel click to add
+// ============================================================
+function setupNodePanel() {
+  document.querySelectorAll('.panel-item').forEach(item => {
+    item.addEventListener('click', () => {
+      const type = item.dataset.type;
+      const label = DEFAULT_LABELS[type] || '节点';
+      const area = graph.getContentArea();
+      const cx = (area.x || 200) + Math.random() * 100;
+      const cy = (area.y || 200) + Math.random() * 100;
+      const node = graph.addNode(buildNodeConfig('n_' + Date.now(), type, label, cx, cy));
+      if (type === 'container') node.toBack();
+      scheduleGraphSave('panel-add');
+      console.log('[diagram] added node from panel:', type);
+    });
+  });
+}
+
+// ============================================================
+// Context menu
+// ============================================================
+function showContextMenu(x, y) {
+  const menu = document.getElementById('contextMenu');
+  menu.style.left = x + 'px';
+  menu.style.top = y + 'px';
+  menu.classList.add('show');
+}
+function hideContextMenu() {
+  document.getElementById('contextMenu').classList.remove('show');
+  contextTarget = null;
+}
+function cmEdit() {
+  if (!contextTarget) return;
+  const node = contextTarget;
+  const text = getNodeRawLabel(node);
+  hideContextMenu();
+  showInlineEditor('编辑节点标签', text, (newText) => {
+    setNodeLabel(node, newText);
+    scheduleGraphSave('node-label');
+  });
+}
+function cmDuplicate() {
+  if (!contextTarget) return;
+  const pos = contextTarget.getPosition();
+  const size = contextTarget.getSize();
+  const data = contextTarget.getData() || {};
+  const type = data.diagramType || 'process';
+  const label = getNodeRawLabel(contextTarget) + ' (副本)';
+  const config = buildNodeConfig('n_' + Date.now(), type, label, pos.x + 30, pos.y + 30, {
+    ...getNodeStyleOptionsFromNode(contextTarget),
+    width: size.width,
+    height: size.height,
+    icon: data.icon,
+  });
+  const node = graph.addNode(config);
+  if (type === 'container') node.toBack();
+  hideContextMenu();
+  scheduleGraphSave('node-duplicate');
+}
+function cmDelete() {
+  if (!contextTarget) return;
+  graph.removeCell(contextTarget);
+  hideContextMenu();
+  scheduleGraphSave('node-delete');
+}
+
+// Edge context menu
+let contextEdge = null;
+function showEdgeContextMenu(x, y) {
+  const menu = document.getElementById('edgeContextMenu');
+  menu.style.left = x + 'px'; menu.style.top = y + 'px';
+  menu.classList.add('show');
+}
+function hideEdgeContextMenu() {
+  document.getElementById('edgeContextMenu').classList.remove('show');
+  contextEdge = null;
+}
+function cmEdgeResetRoute() {
+  if (!contextEdge) return;
+  contextEdge._manualRoute = false;
+  contextEdge.setVertices([]);
+  contextEdge.setRouter('manhattan', { padding: 30, step: 15 });
+  contextEdge.setConnector('rounded', { radius: 8 });
+  contextEdge.removeTools();
+  hideEdgeContextMenu();
+  scheduleGraphSave('edge-route-reset');
+}
+function cmEdgeDelete() {
+  if (!contextEdge) return;
+  graph.removeCell(contextEdge);
+  hideEdgeContextMenu();
+  scheduleGraphSave('edge-delete');
+}
+
+// Close context menus on outside click
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.context-menu')) { hideContextMenu(); hideEdgeContextMenu(); }
+});
+
+// ============================================================
+// SSE Connection
+// ============================================================
+let _eventSource = null;
+let _sseSession = null;
+let _reconnectTimer = null;
+let _stateRestored = false;
+
+function connectSSE() {
+  // Close existing connection first
+  if (_eventSource) {
+    _eventSource.close();
+    _eventSource = null;
+  }
+  if (_reconnectTimer) {
+    clearTimeout(_reconnectTimer);
+    _reconnectTimer = null;
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const session = params.get('s') || 'default';
+  _sseSession = session;
+  const statusEl = document.getElementById('status');
+  console.log('[diagram] connecting SSE, session:', session);
+
+  // Restore state (only on first connect or if graph is empty)
+  if (!_stateRestored) {
+    fetch('/state?s=' + session)
+      .then(r => r.json())
+      .then(cmds => {
+        console.log('[diagram] restoring', cmds.length, 'commands');
+        state._isRestoring = true;
+        // Check if any node has saved positions (user has dragged before)
+        const hasPositions = cmds.some(c => (c.cmd === 'node' || c.cmd === 'container') && c._x != null);
+        const hasGraphSnapshot = cmds.some(c => c.cmd === 'graph');
+        cmds.forEach(cmd => handleCommand(cmd));
+        state._isRestoring = false;
+        _stateRestored = true;
+        // Only auto-layout if no saved positions exist
+        if (hasGraphSnapshot) { restoreGraphRuntimeState(); fitView(); }
+        else if (graph.getNodes().length > 0 && !hasPositions) autoLayout({ persist: 'positions' });
+        else if (graph.getNodes().length > 0) { syncContainers(); assignEdgePorts(); fitView(); }
+      })
+      .catch(err => console.error('[diagram] restore error:', err));
+  }
+
+  // SSE stream
+  const es = new EventSource('/events?s=' + session);
+  _eventSource = es;
+  es.onopen = () => {
+    statusEl.className = 'status connected';
+    statusEl.textContent = '已连接';
+    console.log('[diagram] SSE connected');
+  };
+  es.onerror = () => {
+    statusEl.className = 'status disconnected';
+    statusEl.textContent = '断开连接';
+    es.close();
+    _eventSource = null;
+    // Only auto-reconnect if page is visible
+    if (!document.hidden) {
+      _reconnectTimer = setTimeout(() => connectSSE(), 2000);
+    }
+  };
+  es.onmessage = (e) => {
+    try {
+      const cmd = JSON.parse(e.data);
+      console.log('[diagram] SSE cmd:', cmd.cmd);
+      handleCommand(cmd);
+    } catch (err) { console.error('[diagram] SSE parse error:', err); }
+  };
+}
+
+function disconnectSSE() {
+  if (_eventSource) {
+    _eventSource.close();
+    _eventSource = null;
+    console.log('[diagram] SSE disconnected (page hidden)');
+  }
+  if (_reconnectTimer) {
+    clearTimeout(_reconnectTimer);
+    _reconnectTimer = null;
+  }
+  const statusEl = document.getElementById('status');
+  statusEl.className = 'status disconnected';
+  statusEl.textContent = '后台暂停';
+}
+
+// ============================================================
+// Cross-tab SSE coordination via BroadcastChannel
+// Only the most recently active tab keeps its SSE connection.
+// This ensures at most 1 SSE connection exists across all tabs,
+// preventing browser's per-domain connection limit (6) from being exhausted.
+// ============================================================
+const _tabId = Math.random().toString(36).slice(2);
+// GLOBAL channel across all sessions — ensures only 1 tab holds SSE at a time
+const _bc = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('diagram-sse') : null;
+let _hideTimer = null;
+
+if (_bc) {
+  _bc.onmessage = (e) => {
+    if (e.data.type === 'claim-sse' && e.data.tabId !== _tabId) {
+      // Another tab (any session) is claiming SSE, yield ours immediately
+      disconnectSSE();
+    }
+  };
+}
+
+function claimSSE() {
+  if (_bc) _bc.postMessage({ type: 'claim-sse', tabId: _tabId });
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) {
+    // This tab became visible — claim SSE, all other tabs yield
+    if (_hideTimer) { clearTimeout(_hideTimer); _hideTimer = null; }
+    claimSSE();
+    if (!_eventSource) {
+      _stateRestored = false;
+      connectSSE();
+    }
+  } else {
+    // Hidden — disconnect SSE after 5s to free connection slot.
+    // Delay allows brief terminal switches (e.g. for export) to keep working.
+    _hideTimer = setTimeout(() => { disconnectSSE(); _hideTimer = null; }, 5000);
+  }
+});
+
+// ============================================================
+// Handle SSE commands
+// ============================================================
+let layoutTimer = null;
+function handleCommand(cmd) {
+  const wasApplyingCommand = state._isApplyingCommand;
+  state._isApplyingCommand = true;
+  try {
+    switch (cmd.cmd) {
+      case 'init':
+        clearTimeout(graphSaveTimer);
+        graph.clearCells();
+        state.hasGraphSnapshot = false;
+        if (cmd.title) document.getElementById('diagramTitle').textContent = cmd.title;
+        if (cmd.direction) state.direction = cmd.direction;
+        break;
+      case 'graph':
+        graph.clearCells();
+        if (cmd.title) document.getElementById('diagramTitle').textContent = cmd.title;
+        if (cmd.direction) state.direction = cmd.direction;
+        if (cmd.data) {
+          state.hasGraphSnapshot = true;
+          graph.fromJSON(cmd.data);
+          restoreGraphRuntimeState();
+        }
+        break;
+      case 'node': {
+        const type = cmd.type || 'process';
+        const existing = graph.getCellById(cmd.id);
+        if (existing) {
+          if (cmd.label != null || cmd.icon != null) setNodeLabel(existing, cmd.label != null ? cmd.label : getNodeRawLabel(existing), cmd.icon != null ? cmd.icon : existing.getData()?.icon);
+          applyNodeAppearance(existing, type, cmd);
+          if (cmd.width != null || cmd.height != null) {
+            const size = existing.getSize();
+            existing.resize(
+              Math.max(40, readNumber(cmd.width, size.width)),
+              Math.max(30, readNumber(cmd.height, size.height)),
+            );
+          }
+          if (cmd._x != null) existing.position(cmd._x, cmd._y);
+          if (type === 'container') {
+            const data = existing.getData() || {};
+            existing.setData({
+              ...data,
+              diagramType: 'container',
+              children: cmd.children != null ? parseChildren(cmd.children) : parseChildren(data.children),
+              padding: cmd.padding != null ? Math.max(8, readNumber(cmd.padding, CONTAINER_DEFAULT_PADDING)) : data.padding,
+            });
+            if (cmd.width != null || cmd.height != null) {
+              const size = existing.getSize();
+              existing.resize(
+                Math.max(160, readNumber(cmd.width, size.width)),
+                Math.max(120, readNumber(cmd.height, size.height)),
+              );
+            }
+            if (cmd.headerFill != null) {
+              const headerFill = normalizeDrawioColor(cmd.headerFill, existing.attr('header/fill') || '#eef4ff');
+              existing.attr('header/fill', headerFill);
+              existing.setData({ ...(existing.getData() || {}), headerFill });
+            }
+          }
+        } else {
+          const nx = cmd._x != null ? cmd._x : (cmd.x || 0);
+          const ny = cmd._x != null ? cmd._y : (cmd.y || 0);
+          const config = buildNodeConfig(cmd.id, type, cmd.label || '', nx, ny, cmd);
+          const node = graph.addNode(config);
+          if (type === 'container') node.toBack();
+        }
+        if (type === 'container') syncContainers();
+        else if (!state._isRestoring) debounceLayout();
+        break;
+      }
+      case 'container': {
+        handleCommand({ ...cmd, cmd: 'node', type: 'container' });
+        break;
+      }
+      case 'edge': {
+        const stroke = normalizeDrawioColor(cmd.color || cmd.stroke, '#8c8c8c');
+        const strokeWidth = Math.max(1, readNumber(cmd.width || cmd.strokeWidth, 2));
+        const edgeConfig = {
+          source: cmd.sourcePort ? { cell: cmd.from, port: cmd.sourcePort } : cmd.from,
+          target: cmd.targetPort ? { cell: cmd.to, port: cmd.targetPort } : cmd.to,
+          attrs: { line: { stroke: stroke, strokeWidth: strokeWidth, targetMarker: { name: 'classic', size: 8 } } },
+        };
+        if (Array.isArray(cmd.vertices)) edgeConfig.vertices = cmd.vertices;
+        if (cmd.label) {
+          edgeConfig.labels = [{ attrs: { label: { text: cmd.label, fill: '#666', fontSize: 11 }, rect: { fill: '#f0f2f5', stroke: 'none' } } }];
+        }
+        graph.addEdge(edgeConfig);
+        break;
+      }
+      case 'remove': {
+        const cell = graph.getCellById(cmd.id);
+        if (cell) graph.removeCell(cell);
+        break;
+      }
+      case 'layout':
+        autoLayout({ persist: 'positions' });
+        break;
+      case 'clear':
+        clearTimeout(graphSaveTimer);
+        graph.clearCells();
+        state.hasGraphSnapshot = false;
+        break;
+      case 'title':
+        if (cmd.text) document.getElementById('diagramTitle').textContent = cmd.text;
+        break;
+      case 'batch':
+        if (cmd.nodes) cmd.nodes.forEach(n => handleCommand({ cmd: 'node', ...n }));
+        if (cmd.containers) cmd.containers.forEach(c => handleCommand({ cmd: 'container', ...c }));
+        if (cmd.edges) cmd.edges.forEach(e => handleCommand({ cmd: 'edge', ...e }));
+        autoLayout();
+        break;
+      case 'export':
+        if (cmd.format === 'png') exportPNG(cmd);
+        else if (cmd.format === 'svg') exportSVG();
+        else if (cmd.format === 'drawio') drawioDownload();
+        else exportJSON();
+        break;
+      case 'export-to-server':
+        exportToServer(cmd.format, cmd.requestId, cmd);
+        break;
+    }
+  } catch (err) {
+    console.error('[diagram] handleCommand error:', cmd, err);
+  } finally {
+    state._isApplyingCommand = wasApplyingCommand;
+  }
+}
+
+function debounceLayout() {
+  clearTimeout(layoutTimer);
+  layoutTimer = setTimeout(() => autoLayout({ persist: state.hasGraphSnapshot ? 'snapshot' : 'positions' }), 300);
+}
+
+// ============================================================
+// Export
+// ============================================================
+function _buildPngOptions(options = {}) {
+  const ratio = Number(options.ratio);
+  const padding = Number(options.padding);
+  return {
+    backgroundColor: options.backgroundColor || '#f0f2f5',
+    padding: Number.isFinite(padding) && padding >= 0 ? padding : 20,
+    ratio: Number.isFinite(ratio) && ratio > 0 ? ratio : PNG_EXPORT_DEFAULT_RATIO,
+  };
+}
+
+function _exportPngWithCallback(options, callback) {
+  // Save viewport, reset to 1:1 for correct export, then restore
+  const currentZoom = graph.zoom();
+  const currentTranslate = graph.translate();
+  graph.zoomTo(1);
+  graph.translate(0, 0);
+  const exportOpts = _buildPngOptions(options);
+  console.log('[diagram] PNG export options:', JSON.stringify(exportOpts));
+  graph.toPNG((dataUri) => {
+    graph.zoomTo(currentZoom);
+    graph.translate(currentTranslate.tx, currentTranslate.ty);
+    callback(dataUri);
+  }, exportOpts);
+}
+
+function exportPNG(options = {}) {
+  _exportPngWithCallback(options, (dataUri) => {
+    const a = document.createElement('a'); a.download = 'diagram.png'; a.href = dataUri; a.click();
+  });
+}
+function exportSVG() {
+  graph.toSVG((svg) => {
+    const blob = new Blob([svg], { type: 'image/svg+xml' });
+    const a = document.createElement('a'); a.download = 'diagram.svg'; a.href = URL.createObjectURL(blob); a.click();
+  }, { padding: 20 });
+}
+function exportJSON() {
+  const data = graph.toJSON();
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.download = 'diagram.json'; a.href = URL.createObjectURL(blob); a.click();
+}
+
+function exportToServer(format, requestId, options = {}) {
+  const sendResult = (data, error) => {
+    fetch('/export-result', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ requestId, data, error }),
+    }).catch(err => console.error('[diagram] export-result POST failed:', err));
+  };
+  try {
+    if (format === 'png') {
+      _exportPngWithCallback(options, (dataUri) => { sendResult(dataUri, null); });
+    } else if (format === 'svg') {
+      graph.toSVG((svg) => { sendResult(svg, null); }, { padding: 20 });
+    } else if (format === 'drawio') {
+      const xml = generateDrawioXml();
+      sendResult(xml || '', xml ? null : 'No nodes to export');
+    } else {
+      const data = JSON.stringify(graph.toJSON(), null, 2);
+      sendResult(data, null);
+    }
+  } catch (err) {
+    sendResult(null, err.message || 'Export failed');
+  }
+}
+
+const DRAWIO_COLOR_ALIASES = {
+  blue: '#4096ff',
+  green: '#52c41a',
+  red: '#ff4d4f',
+  purple: '#722ed1',
+  cyan: '#13c2c2',
+  orange: '#faad14',
+  yellow: '#faad14',
+  black: '#000000',
+  white: '#ffffff',
+  gray: '#8c8c8c',
+  grey: '#8c8c8c',
+};
+
+function escXmlAttr(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function normalizeDrawioColor(value, fallback = '#8c8c8c') {
+  const color = String(value || '').trim();
+  if (!color) return fallback;
+
+  const lower = color.toLowerCase();
+  if (DRAWIO_COLOR_ALIASES[lower]) return DRAWIO_COLOR_ALIASES[lower];
+
+  if (/^#[0-9a-f]{6}$/i.test(color)) return color;
+  if (/^#[0-9a-f]{3}$/i.test(color)) {
+    const [, r, g, b] = color;
+    return `#${r}${r}${g}${g}${b}${b}`;
+  }
+
+  const rgb = color.match(/^rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})(?:\s*,\s*(?:0|1|0?\.\d+))?\s*\)$/i);
+  if (rgb) {
+    const parts = rgb.slice(1, 4).map((part) => Math.max(0, Math.min(255, Number(part))));
+    return '#' + parts.map((part) => part.toString(16).padStart(2, '0')).join('');
+  }
+
+  return fallback;
+}
+
+function getDrawioEdgeStyle(edge) {
+  const strokeColor = normalizeDrawioColor(edge.attr('line/stroke'));
+  const strokeWidth = Number(edge.attr('line/strokeWidth'));
+  const widthStyle = Number.isFinite(strokeWidth) && strokeWidth > 0 ? `strokeWidth=${strokeWidth};` : '';
+  return `edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=${strokeColor};${widthStyle}endArrow=classic;endFill=1;`;
+}
+
+function getDrawioNodeStyle(node) {
+  const type = node.getData()?.diagramType || 'process';
+  if (type === 'container') {
+    const fillColor = normalizeDrawioColor(node.attr('body/fill'), '#f6f8fb');
+    const strokeColor = normalizeDrawioColor(node.attr('body/stroke'), '#8c8c8c');
+    const headerFill = normalizeDrawioColor(node.attr('header/fill') || node.getData()?.headerFill, '#eef4ff');
+    return `swimlane;whiteSpace=wrap;html=1;rounded=1;fillColor=${fillColor};swimlaneFillColor=${headerFill};strokeColor=${strokeColor};dashed=1;startSize=${CONTAINER_HEADER_HEIGHT};`;
+  }
+
+  const shapeStyles = {
+    'terminal': 'ellipse;whiteSpace=wrap;html=1;',
+    'terminal-end': 'ellipse;whiteSpace=wrap;html=1;',
+    'process': 'rounded=1;whiteSpace=wrap;html=1;',
+    'decision': 'rhombus;whiteSpace=wrap;html=1;',
+    'service': 'rounded=1;whiteSpace=wrap;html=1;',
+    'database': 'shape=cylinder3;whiteSpace=wrap;html=1;',
+    'success': 'rounded=1;whiteSpace=wrap;html=1;',
+    'error': 'rounded=1;whiteSpace=wrap;html=1;',
+  };
+  const defaults = NODE_TYPES[type] || NODE_TYPES['process'];
+  const fillColor = normalizeDrawioColor(node.attr('body/fill'), defaults.body.fill);
+  const strokeColor = normalizeDrawioColor(node.attr('body/stroke'), defaults.body.stroke);
+  const fontColor = normalizeDrawioColor(node.attr('label/fill'), defaults.labelFill);
+  const strokeWidth = Number(node.attr('body/strokeWidth'));
+  const widthStyle = Number.isFinite(strokeWidth) ? `strokeWidth=${strokeWidth};` : '';
+  const dashStyle = node.attr('body/strokeDasharray') ? 'dashed=1;' : '';
+  return `${shapeStyles[type] || shapeStyles.process}fillColor=${fillColor};strokeColor=${strokeColor};fontColor=${fontColor};${widthStyle}${dashStyle}`;
+}
+
+function generateDrawioXml() {
+  const nodes = graph.getNodes().sort((a, b) => Number(isContainerNode(b)) - Number(isContainerNode(a)));
+  if (nodes.length === 0) return null;
+  let cellId = 2;
+  const idMap = {};
+  let cells = '';
+  nodes.forEach(n => {
+    const mid = cellId++;
+    idMap[n.id] = mid;
+    const style = getDrawioNodeStyle(n);
+    const pos = n.getPosition();
+    const size = n.getSize();
+    const label = escXmlAttr(n.attr('label/text') || n.attr('text/text') || '');
+    cells += `        <mxCell id="${mid}" value="${label}" style="${escXmlAttr(style)}" vertex="1" parent="1"><mxGeometry x="${Math.round(pos.x)}" y="${Math.round(pos.y)}" width="${size.width}" height="${size.height}" as="geometry"/></mxCell>\n`;
+  });
+  graph.getEdges().forEach(e => {
+    const mid = cellId++;
+    const src = idMap[e.getSourceCellId()];
+    const tgt = idMap[e.getTargetCellId()];
+    if (!src || !tgt) return;
+    const labels = e.getLabels();
+    const lt = labels.length > 0 ? (labels[0].attrs?.label?.text || labels[0].attrs?.text?.text || '') : '';
+    const la = lt ? ` value="${escXmlAttr(lt)}"` : '';
+    const style = getDrawioEdgeStyle(e);
+    const vertices = e.getVertices();
+    const points = vertices && vertices.length > 0
+      ? `<Array as="points">${vertices.map(p => `<mxPoint x="${Math.round(p.x)}" y="${Math.round(p.y)}"/>`).join('')}</Array>`
+      : '';
+    cells += `        <mxCell id="${mid}"${la} style="${escXmlAttr(style)}" edge="1" source="${src}" target="${tgt}" parent="1"><mxGeometry relative="1" as="geometry">${points}</mxGeometry></mxCell>\n`;
+  });
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<mxfile><diagram name="Diagram"><mxGraphModel><root>\n        <mxCell id="0"/>\n        <mxCell id="1" parent="0"/>\n${cells}</root></mxGraphModel></diagram></mxfile>`;
+}
+
+function drawioDownload() {
+  const xml = generateDrawioXml(); if (!xml) return;
+  const blob = new Blob([xml], { type: 'application/xml' });
+  const a = document.createElement('a'); a.download = 'diagram.drawio'; a.href = URL.createObjectURL(blob); a.click();
+  closeDrawioMenu();
+}
+function drawioCopy() {
+  const xml = generateDrawioXml(); if (!xml) return;
+  navigator.clipboard.writeText(xml).then(() => showToast('已复制 XML 到剪贴板'));
+  closeDrawioMenu();
+}
+function toggleDrawioMenu(e) { e.stopPropagation(); document.getElementById('drawioMenu').classList.toggle('show'); }
+function closeDrawioMenu() { document.getElementById('drawioMenu').classList.remove('show'); }
+document.addEventListener('click', (e) => { if (!e.target.closest('.dropdown')) closeDrawioMenu(); });
+
+// ============================================================
+// Util
+// ============================================================
+function escHtml(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+function showInlineEditor(title, value, onConfirm) {
+  const overlay = document.createElement('div');
+  overlay.className = 'inline-editor-overlay';
+  overlay.innerHTML = '<div class="inline-editor"><label>' + escHtml(title) + '</label><input type="text" value="' + escHtml(value) + '"><div class="editor-btns"><button class="cancel">取消</button><button class="primary confirm">确定</button></div></div>';
+  document.body.appendChild(overlay);
+  const input = overlay.querySelector('input');
+  input.focus();
+  input.select();
+  const close = () => { overlay.remove(); };
+  const confirm = () => { onConfirm(input.value); close(); };
+  overlay.querySelector('.cancel').onclick = close;
+  overlay.querySelector('.confirm').onclick = confirm;
+  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') confirm(); else if (e.key === 'Escape') close(); });
+  overlay.addEventListener('mousedown', (e) => { if (e.target === overlay) close(); });
+}
+function showToast(msg) {
+  let t = document.getElementById('toast');
+  if (!t) { t = document.createElement('div'); t.id = 'toast'; t.className = 'toast'; document.body.appendChild(t); }
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 1500);
+}
+
+// ============================================================
+// Boot
+// ============================================================
+window.addEventListener('DOMContentLoaded', () => {
+  const missing = [];
+  if (typeof X6 === 'undefined') missing.push('X6');
+  if (typeof dagre === 'undefined') missing.push('dagre');
+  if (missing.length > 0) {
+    document.getElementById('container').innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;flex-direction:column;gap:12px;color:#ff4d4f"><div style="font-size:18px;font-weight:600">依赖加载失败</div><div style="color:#8c8c8c;font-size:13px">无法加载: ' + missing.join(', ') + '。请检查网络连接后刷新页面。</div></div>';
+    return;
+  }
+  console.log('[diagram] DOMContentLoaded');
+  initGraph();
+  setupNodePanel();
+  connectSSE();
+});
+</script>
+</body>
+</html>

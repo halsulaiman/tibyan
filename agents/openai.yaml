@@ -1,0 +1,7 @@
+interface:
+  display_name: "Tibyan | تِبيان"
+  short_description: "Bilingual study maps, infographics and editable slides"
+  brand_color: "#006F65"
+  default_prompt: "Use $tibyan to turn my lecture into visual notes with English terms, Arabic explanations in Cairo and editable PowerPoint slides."
+policy:
+  allow_implicit_invocation: true

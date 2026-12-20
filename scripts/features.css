@@ -1,0 +1,39 @@
+[dir=rtl],[lang=ar],textarea[lang=ar],#gloss,#gloss p,#gloss strong,#rationale,#ar,dialog p[lang=ar],#review [lang=ar],#mark,#branchName,#caption{font-family:Cairo,Arial,sans-serif!important}
+#gloss p{margin:0;font-size:17px;line-height:1.87}#gloss strong{font-size:15px}
+#atlasPage,#connectPreview,#mapPreview{width:100%;max-width:1060px;margin:auto;min-width:690px;background:white}
+#atlasPage svg,#mapPreview svg,#connectPreview svg{width:100%;height:auto;display:block}
+.mapScroll{overflow:auto;background:#ecf2f6;padding:10px}
+#connectPreview,#mapPreview{max-width:min(1060px,105vh)}
+#atlasList{display:flex;gap:5px;flex-wrap:wrap;padding:12px}
+#atlasList button{font-size:12px;padding:6px}
+.mapScroll [data-jump],.mapScroll [data-branch]{cursor:pointer}
+.mapScroll [data-jump]:hover,.mapScroll [data-branch]:hover{filter:drop-shadow(0 0 4px #256bd899)}
+#edgeGrid label{font-size:15px;padding:7px 10px;background:#ebf4f5;border-radius:5px}
+#branch,#branchParent{max-width:230px}
+#mapIssue{color:#a53318}#branchName{flex:1;min-width:160px}
+#course{margin-left:auto}#find{font-family:Cairo,Arial,sans-serif}
+#iconFind{width:144px}#iconTray{display:flex;overflow:auto;padding:6px 14px;gap:4px;border-bottom:1px solid #c5d4de}#iconTray svg{width:24px;height:24px;display:block}#iconTray button{flex:none;padding:5px 8px;border-radius:6px}#designBar .mode{gap:6px}
+#structure{border-color:#00766c;color:#006a62}#samples .suggestion{color:#006d60;font-weight:700}
+#edgeAlert{color:#912f0e;font-size:15px;padding:9px 16px;background:#fff2db}
+@media print{#course,#edgeAlert{display:none!important}#review article p[lang=ar]{font-family:Cairo!important}}
+
+#posterFrame{background:#edf2f6;padding:8px;overflow:auto}#posterArt{display:block;width:min(100%,118vh);min-width:640px;height:auto;margin:auto}
+#postList{max-width:min(84vw,410px)}#postDlg summary{margin:8px 16px 16px;cursor:pointer;font-weight:600;color:#01645a}
+#postNote{background:#ebf6f2;padding:8px 16px;border-radius:8px}
+#postData{margin:0 2%;width:96%;font:14px/1.7 ui-monospace,Cairo,monospace}
+#postList,#postPalette,#orientation,#branch,#branchParent{background:white;border:1px solid #b6c5d4;padding:8px 10px;border-radius:6px;color:#142942;font-family:Arial,Cairo,sans-serif}
+#posters{margin-left:auto}#course{margin-left:0}#postMsg{color:#a52027}
+@media print{#posters{display:none!important}}
+
+#teachBar{display:flex;gap:5px;align-items:center;flex-wrap:wrap;padding:10px 14px;background:#f3f8f8;border-bottom:1px solid #dae6e9}
+#teachBar[hidden],#teachBar [hidden]{display:none!important}
+#teachBar button{padding:7px 13px;font-size:13px;background:transparent;border-color:transparent;color:#233b50}
+#teachBar button[aria-pressed=true]{color:white;background:#006c62}
+#teachBar button:enabled:hover{border-color:#158678}
+#teachBar #teachAuto{border-right:1px solid #bed4d5;border-radius:0;padding-left:2px}
+#teachBar #methodNote{font-size:14px;font-weight:700;color:#1d5854;margin-left:auto}
+@media(max-width:700px){#teachBar{gap:2px;padding:6px}#teachBar button{padding:6px 8px;font-size:12px}#methodNote{display:none}}
+@media print{#teachBar{display:none!important}}
+
+
+#moreExplanation{padding-top:5px;font-family:Cairo,sans-serif}#moreExplanation summary{color:#126056;font-weight:bold;cursor:pointer;font-size:14px}#moreExplanation p{margin-top:6px}#moreExplanation[hidden]{display:none!important}
